@@ -8,6 +8,7 @@ However, deaf individuals who use sign language as their main language, especial
 
 When hearing individuals read written language, speech is a significant tool that allows the reader to retrieve the meaning of the word. However, deaf readers cannot use speech, and instead will need to try and associate each written word with the signed word, making communication unnecessarily frustrating (Ludden, 2015). To address these challenges and make communication smoother, our web application focuses on converting text or speech inputs into sign language gloss.
 
+
 ## Our Solution: [APP NAME TBD] ##
 In everyday situations like banking, hospitals, or classrooms, Deaf and hearing individuals often struggle to communicate effectively. The team, in collaboration with DeafTouch, aims to bridge this gap with an intuitive web application.
 
@@ -21,7 +22,7 @@ Our application is designed to serve both Deaf and hearing users, bridging commu
 1. __Hearing individuals__ who wish to communicate with Deaf individuals more effectively but do not know sign language. This group includes friends, family members, colleagues, and service providers. They often face frustration when instructions or messages are misunderstood due to a lack of a shared communication medium. Our app helps them convey their messages clearly in SASL.
 2. __Deaf individuals__ who rely on South African Sign Language (SASL) as their primary means of communication. These individuals frequently encounter barriers in daily interactions, particularly with hearing individuals unfamiliar with SASL, which can make simple tasks like banking, attending classes, or visiting hospitals time-consuming or stressful. Our app provides translation and a smoother way to understand messages from hearing individuals.
 
-## Features ##
+## Features and Prioritization Rationales ##
 ### Must-Haves ###
 These features are essential to the core purpose of the app and enable real-time translations to emotionally expressive sign language outputs, facilitating communication between hearing and Deaf users.
 - __Recording Speech__: Hearing user must be able to record a short sentence on the app (there should also be an option to type instead of speaking if preferred)
