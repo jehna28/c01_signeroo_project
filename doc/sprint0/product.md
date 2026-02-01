@@ -1,5 +1,14 @@
 # [APP NAME TBD] #
-## Product Description ##
+## Problem Space ##
+Effective communication is a fundamental need, yet Deaf and hard-of-hearing individuals often face barriers in daily interactions with hearing individuals who do not know sign language. In South Africa, this communication barrier affects millions of people.
+
+According to the National Council of and for Persons with Disabilities (NCPD) and the World Report on Hearing 2021 published by the World Health Organization (WHO), roughly 20% (12.4m) of the South African population experiences hearing loss with severity ranging from mild to complete loss (National Council of and for Persons with Disabilities [NCPD], 2025). Many of these individuals face difficulty communicating with hearing individuals in their everyday lives, and may rely on other forms of communication such as text.
+
+However, deaf individuals who use sign language as their main language, especially those who have been deaf from birth and/or have not had significant exposure to spoken language, can experience difficulty processing plain language as sign language is an independent language with its own syntax and grammatical rules (Sign Solutions, 2021).
+
+When hearing individuals read written language, speech is a significant tool that allows the reader to retrieve the meaning of the word. However, deaf readers cannot use speech, and instead will need to try and associate each written word with the signed word, making communication unnecessarily frustrating (Ludden, 2015). To address these challenges and make communication smoother, our web application focuses on converting text or speech inputs into sign language gloss.
+
+## Our Solution: [APP NAME TBD] ##
 In everyday situations like banking, hospitals, or classrooms, Deaf and hearing individuals often struggle to communicate effectively. The team, in collaboration with DeafTouch, aims to bridge this gap with an intuitive web application.
 
 This app, [app name TBD], is designed to bridge the communication gap between hearing and Deaf users in everyday interactions. A hearing user opens the DeafTouch app on their mobile device and records a short spoken message. The mobile-friendly web-app converts the speech into editable text, allowing the user to ensure accuracy, and then prompts them to select the intended emotional tone. The finalized message is translated into sign language through an AI-powered avatar that conveys both the content and emotion.
@@ -32,14 +41,7 @@ These features provide user personalization and enhance user experience, but are
 - __Help page__: tutorials and guidelines
 - Users should be able to customize and __personalize__ their avatars
 
-## Problem Space ##
-Effective communication is a fundamental need, yet Deaf and hard-of-hearing individuals often face barriers in daily interactions with hearing individuals who do not know sign language. In South Africa, this communication barrier affects millions of people.
 
-According to the National Council of and for Persons with Disabilities (NCPD) and the World Report on Hearing 2021 published by the World Health Organization (WHO), roughly 20% (12.4m) of the South African population experiences hearing loss with severity ranging from mild to complete loss (National Council of and for Persons with Disabilities [NCPD], 2025). Many of these individuals face difficulty communicating with hearing individuals in their everyday lives, and may rely on other forms of communication such as text.
-
-However, deaf individuals who use sign language as their main language, especially those who have been deaf from birth and/or have not had significant exposure to spoken language, can experience difficulty processing plain language as sign language is an independent language with its own syntax and grammatical rules (Sign Solutions, 2021).
-
-When hearing individuals read written language, speech is a significant tool that allows the reader to retrieve the meaning of the word. However, deaf readers cannot use speech, and instead will need to try and associate each written word with the signed word, making communication unnecessarily frustrating (Ludden, 2015). To address these challenges and make communication smoother, our web application focuses on converting text or speech inputs into sign language gloss.
 
 ## Market Research & Competition ##
 Existing sign-language translation applications that translate from speech/text to sign language animations demonstrate the strong global demand for applications like our own. For example, competitors like [HandTalk](https://play.google.com/store/apps/details?id=br.com.handtalk&hl=en_CA) have over 5 million downloads and over 65k reviews on Google Play, while competitors like [Sign.MT](https://sign.mt/) report thousands of users globally and over 106k Google impressions despite lacking a dedicated marketing team (Moryossef, 2024). Similarly, [Signvrse](https://signvrse.com/) had over 2000 users on its web platform as of August 2025 and has piloted in 2+ countries (MultiLingual, 2025). Together, these applications demonstrate not only the market demand but the practicality of a speech/text to sign-language translator.
