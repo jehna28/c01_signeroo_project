@@ -76,3 +76,20 @@ Jira is the primary tool we are using to track tickets on features, bug reports,
 4. Move your ticket to IN PROGRESS on Jira.
 5. Once you've completed your changes, create a pull request for the team to review.
 6. After PR approval and successful merge into `develop`, move your ticket to DONE on Jira.
+
+## Tech Stack ##
+### Frontend (Web App) ###
+- __Tech__: React.js (Vite), Tailwind CSS, Web Speech API (Chrome)
+- __Responsibilities__: Capture speech or text inputs, allow for text-editing and emotion selection, send inputs to the backend for processing, display translated sign language output
+
+### Backend (API Layer) ###
+- __Tech__: Node.js, Express.js, Render, LLM API [TBD]
+- __Responsibilities__: Manage users and saved messages, receive input from front-end, call LLM API to convert to gloss, validate gloss output against supported signs, return ordered sign sequence and gloss to frontend
+
+### Database & User Authorization ###
+- __Tech__: Supabase Auth, PostgreSQL database hosted on Supabase
+- __Responsibilities__: Store users, saved messages, and message history
+
+### Asset Storage ###
+- __Tech__: Supabase Storage
+- __Responsibilities__: Store pre-rendered sign animation clips (MP4/WebM) indexed by gloss
