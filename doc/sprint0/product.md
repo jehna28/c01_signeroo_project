@@ -9,8 +9,8 @@ The experience is designed to be simple, user-friendly, and accessible. Users ca
 
 ## Target Users ##
 Our application is designed to serve both Deaf and hearing users, bridging communication gaps in everyday interactions.
-1. Hearing individuals who wish to communicate with Deaf individuals more effectively but do not know sign language. This group includes friends, family members, colleagues, and service providers. They often face frustration when instructions or messages are misunderstood due to a lack of a shared communication medium. Our app helps them convey their messages clearly in SASL.
-2. Deaf individuals who rely on South African Sign Language (SASL) as their primary means of communication. These individuals frequently encounter barriers in daily interactions, particularly with hearing individuals unfamiliar with SASL, which can make simple tasks like banking, attending classes, or visiting hospitals time-consuming or stressful. Our app provides translation and a smoother way to understand messages from hearing individuals.
+1. __Hearing individuals__ who wish to communicate with Deaf individuals more effectively but do not know sign language. This group includes friends, family members, colleagues, and service providers. They often face frustration when instructions or messages are misunderstood due to a lack of a shared communication medium. Our app helps them convey their messages clearly in SASL.
+2. __Deaf individuals__ who rely on South African Sign Language (SASL) as their primary means of communication. These individuals frequently encounter barriers in daily interactions, particularly with hearing individuals unfamiliar with SASL, which can make simple tasks like banking, attending classes, or visiting hospitals time-consuming or stressful. Our app provides translation and a smoother way to understand messages from hearing individuals.
 
 ## Features ##
 ### Must-Haves ###
