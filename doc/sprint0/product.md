@@ -1,4 +1,5 @@
-# [APP NAME TBD] #
+# Signeroo #
+
 ## Problem Space ##
 Effective communication is a fundamental need, yet Deaf and hard-of-hearing individuals often face barriers in daily interactions with hearing individuals who do not know sign language. In South Africa, this communication barrier affects millions of people.
 
@@ -9,10 +10,10 @@ However, deaf individuals who use sign language as their main language, especial
 When hearing individuals read written language, speech is a significant tool that allows the reader to retrieve the meaning of the word. However, deaf readers cannot use speech, and instead will need to try and associate each written word with the signed word, making communication unnecessarily frustrating (Ludden, 2015). To address these challenges and make communication smoother, our web application focuses on converting text or speech inputs into sign language gloss.
 
 
-## Our Solution: [APP NAME TBD] ##
+## Our Solution: Signeroo ##
 In everyday situations like banking, hospitals, or classrooms, Deaf and hearing individuals often struggle to communicate effectively. The team, in collaboration with DeafTouch, aims to bridge this gap with an intuitive web application.
 
-This app, [app name TBD], is designed to bridge the communication gap between hearing and Deaf users in everyday interactions. A hearing user opens the DeafTouch app on their mobile device and records a short spoken message. The mobile-friendly web-app converts the speech into editable text, allowing the user to ensure accuracy, and then prompts them to select the intended emotional tone. The finalized message is translated into sign language through an AI-powered avatar that conveys both the content and emotion.
+This app, Signeroo, is designed to bridge the communication gap between hearing and Deaf users in everyday interactions. A hearing user opens the DeafTouch app on their mobile device and records a short spoken message. The mobile-friendly web-app converts the speech into editable text, allowing the user to ensure accuracy, and then prompts them to select the intended emotional tone. The finalized message is translated into sign language through an AI-powered avatar that conveys both the content and emotion.
 [Please note: The implementation of an expressive avatar is a potential enhancement rather than a guaranteed feature]
 
 The experience is designed to be simple, user-friendly, and accessible. Users can personalize their profile, save and replay translated messages, and use shortcuts for frequently spoken phrases. These features support faster and controlled communication.

@@ -1,9 +1,9 @@
-# [App Name TBD] — CoreDevs
+# Signeroo — CoreDevs
 
 ## Project Overview
 For deaf individals in South Africa, everyday conversations with hearing individuals can be difficult due to the lack of translation support for South African Sign Language (SASL), which has its own nuances compared to other predominant sign languages.
 
-[App name TBD] is a full-stack application developed in collaboration with Deaftouch to translate text or speech into SASL. This project is built using a React + Vite frontend and a Express.js backend.
+Signeroo is a full-stack application developed in collaboration with Deaftouch to translate text or speech into SASL. This project is built using a React + Vite frontend and a Express.js backend.
 
 ## Installation Instructions (for development)
 
