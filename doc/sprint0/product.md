@@ -41,6 +41,11 @@ These features provide user personalization and enhance user experience, but are
 - __Help page__: tutorials and guidelines
 - Users should be able to customize and __personalize__ their avatars
 
+## Future Enhancements ##
+While not part of the application’s initial MVP, the following features highlight significant next steps for possible future development.
+- __Custom Translation Model__: Replace third-party LLMs with an SASL-trained machine learning model for text-to-gloss translation, improving accuracy and handling of linguistic nuances
+- __Translation API for Public Use__: Extract the translation logic to create a developer-friendly API, allowing other applications and services to integrate SASL translation
+- __Multilingual Support__: Extend the application to support additional sign languages beyond SASL, increasing accessibility for other sign language users
 
 
 ## Market Research & Competition ##
