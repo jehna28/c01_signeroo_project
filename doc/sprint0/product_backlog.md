@@ -1,5 +1,7 @@
 # Product Backlog
 
+20–25 user stories with acceptance criteria
+
 ---
 
 ## Core Translation Features
