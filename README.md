@@ -11,7 +11,6 @@ For deaf individals in South Africa, everyday conversations with hearing individ
 
 - Node.js (LTS recommended)
 - npm (comes with Node.js)
-- Python 3.11+ (recommended)
 
 ### Setup
 
@@ -29,19 +28,16 @@ cd term-group-project-c01-coredevs
 # Change to backend directory
 cd backend
 
-# Optional but recommended
-## Create Python virtual environment
-python3 -m venv .venv
-
-## Activate virtual environment
-source .venv/bin/activate
-
 # Install dependencies
-pip install "fastapi[standard]"
+npm install
+
+# Setup environment variables
+# See .env.example for more instructions
+cp .env.example .env
 
 # Run backend server
-# Hosted on http://localhost:8000
-fastapi dev main.py
+# Hosted on http://localhost:3000
+npm run dev
 ```
 
 3. Setup frontend:
