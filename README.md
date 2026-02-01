@@ -36,7 +36,7 @@ npm install
 # See .env.example for more instructions
 cp .env.example .env
 
-# Run backend server
+# Run backend server for development
 # Hosted on http://localhost:3000
 npm run dev
 ```
