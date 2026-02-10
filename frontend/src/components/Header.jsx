@@ -10,13 +10,14 @@ export function Header({ isLoggedIn, handleLogout }) {
         { link: '/support', label: 'Support', className: 'hover:text-[#13538b]'},
         { link: '/contact', label: 'Contact', className: 'hover:text-[#13538b]'},
         { link: '/about', label: 'About', className: 'hover:text-[#13538b]'},
-        { link: '/demo', label: 'Demo', className: 'hover:text-[#13538b]' }
     ];
 
     if (isLoggedIn) {
+        navlinks.push({ link: '/translate', label: 'Translate', className: 'hover:text-[#13538b]' })
         navlinks.push({ onClick: handleLogout , label: 'Logout', className: 'py-2 px-7 rounded-[25px] text-black outline-2 outline-[#1469b1] hover:bg-[#1469b1] hover:text-white hover:outline-2 hover:outline-[#1469b1]' })
         
     } else {
+        navlinks.push({ link: '/demo', label: 'Demo', className: 'hover:text-[#13538b]' })
         navlinks.push({ link: '/login', label: 'Login', className: 'py-2 px-7 rounded-[25px] text-black outline-2 outline-[#1469b1] hover:bg-[#1469b1] hover:text-white hover:outline-2 hover:outline-[#1469b1]' }),
         navlinks.push({ link: '/registration', label: 'Register', className: 'py-2 px-7 rounded-[25px] text-black outline-2 outline-[#1469b1] hover:bg-[#1469b1] hover:text-white hover:outline-2 hover:outline-[#1469b1]' })
     }
