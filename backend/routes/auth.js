@@ -3,10 +3,11 @@ import AuthController from "../controllers/AuthController.js";
 
 const router = express.Router();
 
-// Register user
+// Local auth
 router.post("/register", AuthController.register);
-
-// User login
 router.post("/login", AuthController.login);
+
+// Google auth
+router.post("/google", AuthController.googleLogin);
 
 export default router;
