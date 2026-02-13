@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { loginUser } from '../services/api';
+import { loginUser, loginWithGoogle } from '../services/api';
+import { GoogleLogin } from '@react-oauth/google';
 
 function Login({ onLoginSuccess, onSwitchToRegister }) {
   const [username, setUsername] = useState('');
@@ -7,6 +8,7 @@ function Login({ onLoginSuccess, onSwitchToRegister }) {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
+  // Local username/password login
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
@@ -14,6 +16,27 @@ function Login({ onLoginSuccess, onSwitchToRegister }) {
 
     try {
       const result = await loginUser(username, password);
+      onLoginSuccess(result.user, result.token);
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  // Google login
+  const handleGoogleLogin = async (credentialResponse) => {
+    if (!credentialResponse?.credential) {
+      setError('Google login failed');
+      return;
+    }
+
+    setError('');
+    setLoading(true);
+
+    try {
+      // Send Google ID token to backend
+      const result = await loginWithGoogle(credentialResponse.credential);
       onLoginSuccess(result.user, result.token);
     } catch (err) {
       setError(err.message);
@@ -33,6 +56,7 @@ function Login({ onLoginSuccess, onSwitchToRegister }) {
           </div>
         )}
 
+        {/* Local login form */}
         <form onSubmit={handleSubmit}>
           <div className="mb-4">
             <label className="block text-sm font-medium text-gray-700 mb-2">
@@ -70,6 +94,16 @@ function Login({ onLoginSuccess, onSwitchToRegister }) {
             {loading ? 'Logging in...' : 'Login'}
           </button>
         </form>
+
+        <div className="my-4 text-center text-gray-500">OR</div>
+
+        {/* Google login */}
+        <div className="flex justify-center">
+          <GoogleLogin
+            onSuccess={handleGoogleLogin}
+            onError={() => setError('Google login failed')}
+          />
+        </div>
 
         <p className="text-center text-sm text-gray-600 mt-4">
           Don't have an account?{' '}
