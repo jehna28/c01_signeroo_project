@@ -33,9 +33,6 @@ function App() {
       <Header isLoggedIn={isLoggedIn} handleLogout={handleLogout} />
       <Routes>
         <Route path="/landing" exact element={<Landing />} />
-
-        {/* TODO: modify so it automatically goes to /translate when handleLoginSuccess is called */}
-        {/* TODO: modify so it automatically goes to /login when logging out */}
         <Route
           path="/login"
           exact
