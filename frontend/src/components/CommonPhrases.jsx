@@ -1,16 +1,26 @@
-import { useState } from 'react';
-import { COMMON_PHRASES } from '../constants/common-phrases.js';
+import { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { useContext } from 'react';
+import { CommonPhraseContext } from '../context/CommonPhraseContext.jsx';
 import '../styles/common-phrases.css';
 
 function CommonPhrases() {
-  const [selectedCategory, setSelectedCategory] = useState('Greetings');
+  const navigate = useNavigate();
+  const { categories, commonPhrases } = useContext(CommonPhraseContext);
+  const [selectedCategory, setSelectedCategory] = useState(null);
 
-  const categories = Object.keys(COMMON_PHRASES);
-  const currentPhrases = COMMON_PHRASES[selectedCategory];
+
+  useEffect(() => {
+    if (categories.length > 0 && !selectedCategory) {
+      setSelectedCategory(categories[0].category);
+    }
+  }, [categories]);
+
+  const currentPhrases = commonPhrases[selectedCategory] || [];
 
   const handlePhraseClick = (phrase) => {
-    // Placeholder for future implementation
-    console.log('Phrase selected:', phrase);
+    console.log("Selected phrase:", phrase);
+    navigate(`/translation/${phrase.phrase}`);
   };
 
   return (
@@ -28,15 +38,15 @@ function CommonPhrases() {
             <div className="space-y-2">
               {categories.map((category) => (
                 <button
-                  key={category}
-                  onClick={() => setSelectedCategory(category)}
+                  key={category.category}
+                  onClick={() => setSelectedCategory(category.category)}
                   className={`w-full text-left px-3 py-2 rounded-lg font-semibold text-sm ${
-                    selectedCategory === category
+                    selectedCategory === category.category
                       ? 'bg-cyan-500 text-white'
                       : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
                   }`}
                 >
-                  {category}
+                  {category.category}
                 </button>
               ))}
             </div>
@@ -44,14 +54,14 @@ function CommonPhrases() {
         </div>
         <div className="flex-1 overflow-y-auto p-5">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 max-h-50 overflow-y-auto scrollbar">
-            {currentPhrases.map((phrase, index) => (
+            {currentPhrases.map((phrase) => (
               <button
-                key={index}
+                key={phrase.phrase}
                 onClick={() => handlePhraseClick(phrase)}
                 className="border-2 border-sky-600 rounded-lg p-3 bg-white hover:border-cyan-400 cursor-pointer group"
               >
                 <p className="font-semibold text-blue-950 text-base group-hover:text-cyan-400">
-                  {phrase}
+                  {phrase.phrase}
                 </p>
               </button>
             ))}

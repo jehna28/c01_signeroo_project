@@ -1,5 +1,6 @@
 import { useState } from "react";
 import TranslateHeader from "../components/TranslateHeader";
+import CommonPhrases from "../components/CommonPhrases";
 
 function Dashboard() {
   return (
@@ -35,9 +36,8 @@ function Dashboard() {
             </button>
           </div>
         </div>
-        {/*once the component for the common phrases is implemented, we can replace the div below with it*/}
-        <div className="mt-15 w-full h-40 rounded-xl bg-white/40 flex items-center justify-center  italic">
-          Place common phrases component here.
+        <div className="mt-15 w-full max-w-4xl mx-auto flex items-center justify-center">
+          <CommonPhrases />
         </div>
       </div>
     </div>
