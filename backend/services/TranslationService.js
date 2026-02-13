@@ -6,10 +6,13 @@ class TranslationService {
   }
 
   async translatePhrase(text) {
-      // Return video URL of signing for common phrases
-      if (await this.commonPhraseRepository.isCommonPhrase(text)) {
-        const videoUrl = await this.commonPhraseRepository
-                                   .fetchCommonPhraseUrl(text);
+    
+      // If text is common phrase, return video URL of its signing if any
+      const commonPhrase = await this.commonPhraseRepository
+                                     .getCommonPhrase(text);
+      if (commonPhrase) {
+        const videoUrl = this.commonPhraseRepository
+                             .getVideoUrl(commonPhrase.videoUrl);
         return { videoUrl: videoUrl };
       }
 

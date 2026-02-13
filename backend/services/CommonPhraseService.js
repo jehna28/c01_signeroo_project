@@ -17,7 +17,7 @@ class CommonPhraseService {
 
   // Add new common phrase
   async addPhrase(phrase, category, videoUrl = null) {
-    if (await this.commonPhraseRepository.isCommonPhrase(phrase.trim()))
+    if (await this.commonPhraseRepository.getCommonPhrase(phrase.trim()))
       throw new ExistsError("Phrase already exists");
     
     return await this.commonPhraseRepository

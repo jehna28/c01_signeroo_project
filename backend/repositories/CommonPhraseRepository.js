@@ -1,4 +1,5 @@
 import supabase from "../supabase.js";
+import CommonPhrase from "../models/CommonPhrase.js";
 import { NotFoundError, DatabaseError } from "../errors/AppErrors.js";
 
 class CommonPhraseRepository {
@@ -16,13 +17,16 @@ class CommonPhraseRepository {
 
   // Add new common phrase
   async addCommonPhrase(phrase, category, videoFile = null) {
-    const { error } = await supabase
+    const { data, error } = await supabase
       .from('common_phrases')
       .insert({ phrase: phrase, category: category, video_file: videoFile })
-      .select();
+      .select()
+      .single();
 
     if (error)
       throw new DatabaseError("Failed to add common phrase");
+    
+    return new CommonPhrase(data.phrase, data.category, data.video_file);
   }
 
   // Fetch common phrase categories
@@ -41,25 +45,19 @@ class CommonPhraseRepository {
       .select()
       .eq('category', category);
 
-    return data;
+    return data.map(row => new CommonPhrase(row.phrase, row.category,
+                                            row.video_file));
   }
 
-  // Fetches video URL of the signing of common phrase
-  async fetchCommonPhraseUrl(commonPhrase) {
-    // get common phrase record to get video file name
-    const { data: phraseData } = await supabase
-      .from('common_phrases')
-      .select()
-      .eq('phrase', commonPhrase.trim())
-      .single();
-
-    if (phraseData.video_file == null)
+  // Fetch url of signing from storage
+  getVideoUrl(videoFileName) {
+    if (!videoFileName)
       throw new NotFoundError("Phrase does not have a signing video");
 
     const { data } = supabase
       .storage
       .from('common-phrases')
-      .getPublicUrl(phraseData.video_file);
+      .getPublicUrl(videoFileName);
 
     if (!data || !data.publicUrl)
       throw new NotFoundError("Signing video not found");
@@ -74,18 +72,20 @@ class CommonPhraseRepository {
       .select()
       .eq('category', categoryName)
       .single();
-      console.log(data)
     return !!data;
   }
 
-  // Returns true if the phrase is a common phrase
-  async isCommonPhrase(phrase) {
+  // Returns CommonPhrase object if common phrase, null otherwise
+  async getCommonPhrase(phrase) {
     const { data } = await supabase
       .from('common_phrases')
       .select()
       .eq('phrase', phrase)
       .single();
-    return !!data;
+    
+    if (!data) return null;
+    
+    return new CommonPhrase(data.phrase, data.category, data.video_file);
   }
 }
 

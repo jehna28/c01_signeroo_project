@@ -1,6 +1,7 @@
 import { ExistsError } from "../errors/AppErrors.js";
 
 class CommonPhraseController {
+  
   constructor(commonPhraseService) {
     this.commonPhraseService = commonPhraseService;
   }
@@ -35,10 +36,11 @@ class CommonPhraseController {
         return res.status(400)
                   .json({ error: "Phrase and category are required" });
 
-      await this.commonPhraseService
+      const commonPhrase = await this.commonPhraseService
                              .addPhrase(phrase, category, videoFile);
       res.status(201).json({
-        message: `Phrase '${phrase}' added successfully`
+        message: `Phrase '${phrase}' added successfully`,
+        phrase: commonPhrase
       });
     }
     catch (error) {
