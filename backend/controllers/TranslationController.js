@@ -9,7 +9,7 @@ class TranslationController {
   // Translate text to sign language
   async translate(req, res) {
     try {
-      const { text } = req.body;
+      const { text, emotion } = req.body;
       
       if (!text)
         return res.status(400).json({ error: "Text input is required" });
