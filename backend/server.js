@@ -1,6 +1,8 @@
 import express from "express";
 import cors from "cors";
 import authRoute from "./routes/auth.js";
+import translateRoute from "./routes/translate.js";
+import commonPhraseRoute from "./routes/common-phrases.js";
 
 const PORT = 3000;
 
@@ -18,6 +20,8 @@ app.listen(PORT, () => {
 // Middleware
 app.use(express.json());
 app.use("/auth", authRoute);
+app.use("/translate", translateRoute);
+app.use("/common-phrases", commonPhraseRoute);
 
 // Health check endpoint
 app.get("/health", (req, res) => {
