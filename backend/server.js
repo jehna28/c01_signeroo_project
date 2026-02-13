@@ -1,27 +1,25 @@
 import express from "express";
 import cors from "cors";
 import authRoute from "./routes/auth.js";
+import messagesRoute from "./routes/messages.js";
+import translateRoute from "./routes/translate.js";
 
 const PORT = 3000;
-
-// Initialize server
 const app = express();
 
-// Add Access-Control-Allow-Origin headers
-app.use(cors())
-
-// Open Port
-app.listen(PORT, () => {
-    console.log(`Server is running on http://localhost:${PORT}`);
-  });
-
-// Middleware
+app.use(cors());
 app.use(express.json());
-app.use("/auth", authRoute);
 
-// Health check endpoint
+// Routes
+app.use("/auth", authRoute);
+app.use("/messages", messagesRoute);
+app.use("/translate", translateRoute);
+
+// Health check
 app.get("/health", (req, res) => {
-  res.json({ 
-    response: "API is healthy", 
-  });
+  res.json({ response: "API is healthy" });
+});
+
+app.listen(PORT, () => {
+  console.log(`Server running at http://localhost:${PORT}`);
 });

@@ -43,3 +43,23 @@ export const loginUser = async (username, password) => {
     throw error;
   }
 };
+
+export const loginWithGoogle = async (tokenId) => {
+  try {
+    const response = await fetch(`${API_BASE_URL}/auth/google`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ tokenId }),
+    });
+
+    if (!response.ok) {
+      const error = await response.json();
+      throw new Error(error.error || `error status: ${response.status}`);
+    }
+
+    return await response.json();
+  } catch (error) {
+    console.error("Google login error:", error);
+    throw error;
+  }
+};
