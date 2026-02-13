@@ -1,9 +1,11 @@
 import { useState } from "react";
 import TranslateHeader from "../components/TranslateHeader";
+import { translateMsg, saveMsg } from "../services/api";
 
-function TextInput() {
+function TextInput({ token }) {
   const [text, setText] = useState("");
   const [emotion, setEmotion] = useState("");
+  const [status, setStatus] = useState("");
 
   const emotions = [
     { value: "Happy", emoji: "😀" },
@@ -14,13 +16,25 @@ function TextInput() {
     { value: "Confused", emoji: "😕" },
   ];
 
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    try {
+      const translatedRes = await translateMsg(text, emotion);
+      const gloss = translatedRes.gloss_sequence;
+      const savedRes = await saveMsg(text, gloss, emotion, token);
+    } catch (err) {
+      setStatus(err.message);
+    }
+  };
+
+  // TODO: modify styling to be consistent with landing page
   return (
     <div className="flex items-center justify-center min-h-screen bg-radial from-[#7ab9ea] to-[#cee2f2]">
       <div className="flex flex-col justify-center items-center">
         <TranslateHeader />
         <div className="flex gap-10">
           <div className="max-w-xl">
-            <form /*TODO onSubmit={handleSubmit()}*/>
+            <form onSubmit={handleSubmit}>
               <label
                 htmlFor="message"
                 className="block italic font-medium text-[#083a66] mb-2 text-2xl"
