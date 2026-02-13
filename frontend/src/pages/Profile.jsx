@@ -1,0 +1,101 @@
+import { useState } from 'react'
+import { Link } from 'react-router-dom'
+import help from '../assets/help.svg';
+import defaultProfile from '../assets/default-profile.svg'
+import femaleProfile from '../assets/profile-photo.svg'
+import edit from '../assets/Edit.svg'
+import maleProfile from '../assets/male.PNG'
+
+function Profile() {
+    const [avatar, setAvatar] = useState(defaultProfile);
+    const [avatarMenuOpen, setAvatarMenuOpen] = useState(false)
+    const [name, setName] = useState("Tooba Jalal")
+    const [email, setEmail] = useState("toobajalal9@gmail.com")
+    const [password, setPassword] = useState("*********")
+    const [editName, setEditName] = useState(false)
+    const [editEmail, setEditEmail] = useState(false)
+    const [editPassword, setEditPassword] = useState(false)
+
+    function displayRows(editField, setField, setEditField, field) {
+        if (editField) {
+            return (
+                <div className='flex justify-between'> 
+                    <input
+                        type="text"
+                        value={field}
+                        onChange={(e) => setField(e.target.value)}
+                        className="text-sm outline-none md:text-base text-gray-800 px-3 py-1"
+                    />
+                    <button onClick={() => setEditField(false)} className='text-sm md:text-base text-white bg-[#2778aa] px-4 py-1 hover:bg-sky-800 rounded-lg'>
+                        Confirm
+                    </button>
+                </div>
+            );
+        } else {
+            return (
+                <div className='flex justify-between'>
+                    <p className="text-sm md:text-base text-gray-400 px-3 py-1">{field}</p>
+                    <img onClick={() => setEditField(true)} className='scale-85'src={edit}></img>
+                </div>
+            );
+        }
+    }
+    
+
+    return (
+        <div className='bg-radial from-[#68b0e9] to-[#e2ecf4]'>
+            <div className='flex justify-between items-center p-4 md:px-20'>
+                <h1 className='text-[25px] font-bold md:text-[35px] bg-gradient-to-r from-[#1469b1] to-[#532789] bg-clip-text text-transparent'>Profile Page</h1>
+                <Link to='/support' >
+                    <img className='w-[50px]' src={help} alt="Help page icon link"/>
+                </Link>
+            </div>
+            <div className='relative flex flex-col md:flex-row items-center md:items-start p-4 md:pl-25 gap-10 md:gap-55'>
+                <div className='flex flex-col justify-center items-center gap-6'>
+                    <img className='w-[150px]' src={avatar} alt="Profile photo"></img>
+                    <button onClick={() => setAvatarMenuOpen(true)} className='text-[12px] md:text-[14px] italic text-center flex justify-center px-7 py-3 rounded-[15px] bg-[#0e3f69] text-white hover:bg-gradient-to-r from-[#1469b1] to-[#532789] cursor-pointer'>
+                        <p><span className="inline-block scale-x-[-1]">✎</span> Change avatar</p>
+                    </button>
+                </div>
+                {avatarMenuOpen && (
+                    <div className='absolute inset-0 p-5 rounded-lg flex bg-blue-300 z-50 justify-center items-center' onClick={() => setAvatarMenuOpen(false)}>
+                        <div className='flex flex-col p-8 md:p-0 items-center md:flex-row rounded-lg gap-5' onClick={(e) => e.stopPropagation()}>
+                            <img onClick={() => {setAvatar(defaultProfile); setAvatarMenuOpen(false)}} className='w-[90px] md:w-[180px]' src={defaultProfile} alt="Default Profile photo"></img>
+                            <img onClick={() => {setAvatar(femaleProfile); setAvatarMenuOpen(false)}} className='w-[120px] md:w-[250px]' src={femaleProfile} alt="Profile photo of female"></img>
+                            <img onClick={() => {setAvatar(maleProfile); setAvatarMenuOpen(false)}} className='w-[90px] md:w-[185px]' src={maleProfile} alt="Profile photo of female"></img>
+                        </div>
+                    </div>
+                )}
+                <div className='flex flex-col gap-6 w-full max-w-lg'>
+                    <div className='flex flex-col gap-1'>
+                        <p className='px-1'>Name</p>
+                        <div className="bg-white rounded-lg shadow-md p-1 w-full max-w-xl">
+                            {displayRows(editName, setName, setEditName, name)}
+                        </div>
+                    </div>
+                    
+                    <div className='flex flex-col gap-1'>
+                        <p className='px-1'>Email</p>
+                        <div className="bg-white rounded-lg shadow-md p-1 w-full max-w-xl">
+                            {displayRows(editEmail, setEmail, setEditEmail, email)}
+                        </div>
+                    </div>
+                    <div className='flex flex-col gap-1'>
+                        <p className='px-1'>Password</p>
+                        <div className="bg-white rounded-lg shadow-md p-1 w-full max-w-xl">
+                            {displayRows(editPassword, setPassword, setEditPassword, password)}
+                        </div>
+                    </div>
+                    
+                    <div className='flex flex-col pt-4 pb-8'>
+                        <button className='font-semibold bg-gradient-to-r from-[#7c31b5] to-[#1469b1] p-4 rounded-lg text-white hover:bg-linear-to-r hover:from-[#0e3f69] hover:to-[#58158a] hover:text-white'>
+                            View and Replay Saved Translations
+                        </button>
+                    </div>
+                </div>  
+            </div>
+            
+        </div>
+    );
+}
+export default Profile;
