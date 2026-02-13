@@ -5,7 +5,7 @@ import { Link } from "react-router-dom";
 function Dashboard() {
   // TODO:modify styling to be consistent with landing page
   return (
-    <div className="flex items-center justify-center min-h-screen bg-radial from-[#7ab9ea] to-[#cee2f2]">
+    <div className="flex items-center justify-center min-h-screen bg-radial from-[#7ab9ea] to-[#cee2f2] py-10">
       <div className="flex flex-col justify-center items-center">
         <TranslateHeader />
         <div className="grid grid-cols-3 w-full max-w-4xl gap-x-9">
@@ -38,7 +38,7 @@ function Dashboard() {
           </div>
         </div>
         {/* TODO: once the component for the common phrases is implemented, we can replace the div below with it*/}
-        <div className="mt-15 w-full h-40 rounded-xl bg-white/40 flex items-center justify-center  italic">
+        <div className="mt-12 w-full h-40 rounded-xl bg-white/40 flex items-center justify-center  italic">
           Place common phrases component here.
         </div>
       </div>

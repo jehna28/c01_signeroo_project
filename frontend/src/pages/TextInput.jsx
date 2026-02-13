@@ -29,7 +29,7 @@ function TextInput({ token }) {
 
   // TODO: modify styling to be consistent with landing page
   return (
-    <div className="flex items-center justify-center min-h-screen bg-radial from-[#7ab9ea] to-[#cee2f2]">
+    <div className="flex items-center justify-center min-h-screen bg-radial from-[#7ab9ea] to-[#cee2f2] py-10">
       <div className="flex flex-col justify-center items-center">
         <TranslateHeader />
         <div className="flex gap-10">
