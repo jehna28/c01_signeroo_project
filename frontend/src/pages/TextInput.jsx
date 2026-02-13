@@ -1,6 +1,6 @@
 import { useState } from "react";
-import TranslateHeader from "../components/TranslateHeader";
-import { translateMsg, saveMsg } from "../services/api";
+import TranslateHeader from "../components/DashboardHeader";
+import { translatePhrase, saveMsg } from "../api/translation";
 
 function TextInput({ token }) {
   const [text, setText] = useState("");

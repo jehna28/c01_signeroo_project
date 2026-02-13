@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { registerUser } from "../services/api";
+import { registerUser } from "../api/auth";
 import { Link } from "react-router-dom";
 
 function Registration({ onRegistrationSuccess }) {

@@ -16,7 +16,7 @@ createRoot(document.getElementById("root")).render(
       <CommonPhraseProvider>
         <BrowserRouter>
           <Routes>
-          <Route path="/" element={<App />} />
+          <Route path="*" element={<App />} />
           <Route path="/translation/:phrase" element={<Translation />} />
         </Routes>
         </BrowserRouter>

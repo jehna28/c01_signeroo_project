@@ -20,3 +20,30 @@ export const translatePhrase = async (phrase) => {
     throw error;
   }
 };
+
+// Call API to save translated message
+export const saveMsg = async (
+  original_text,
+  gloss_sequence,
+  emotion,
+  token,
+) => {
+  try {
+    const response = await fetch(`${API_BASE_URL}/messages`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify({ original_text, gloss_sequence, emotion }),
+    });
+    const data = await response.json();
+    if (!response.ok) {
+      throw new Error(data.error || `error status: ${response.status}`);
+    }
+    return data;
+  } catch (error) {
+    console.error("message saving error:", error);
+    throw error;
+  }
+};
