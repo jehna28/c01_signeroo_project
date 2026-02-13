@@ -20,7 +20,7 @@ function CommonPhrases() {
 
   const handlePhraseClick = (phrase) => {
     console.log("Selected phrase:", phrase);
-    navigate(`/translation/${phrase.phrase}`);
+    navigate(`/translation/${encodeURIComponent(phrase.phrase)}`);
   };
 
   return (

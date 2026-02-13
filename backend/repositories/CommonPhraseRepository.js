@@ -80,7 +80,7 @@ class CommonPhraseRepository {
     const { data } = await supabase
       .from('common_phrases')
       .select()
-      .eq('phrase', phrase)
+      .ilike('phrase', phrase.trim())
       .single();
     
     if (!data) return null;

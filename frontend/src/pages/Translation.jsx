@@ -12,13 +12,11 @@ function Translation() {
   useEffect(() => {
     const getTranslation = async () => {
       try {
-        console.log(phrase)
         const data = await translatePhrase(phrase);
-        if (data.videoUrl) {
+        if (data.videoUrl)
           setSigning(data.videoUrl);
-        } else if (data.gloss) {
+        else if (data.gloss)
           setGloss(data.gloss);
-        }
       }
       catch (err) {
         console.error("Error fetching translation:", err);
