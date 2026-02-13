@@ -1,0 +1,30 @@
+import { NotFoundError } from "../errors/AppErrors.js";
+
+class TranslationController {
+
+  constructor(translationService) {
+    this.translationService = translationService;
+  }
+
+  // Translate text to sign language
+  async translate(req, res) {
+    try {
+      const { text } = req.body;
+      
+      if (!text)
+        return res.status(400).json({ error: "Text input is required" });
+      
+      const result = await this.translationService.translatePhrase(text);
+      
+      res.status(200).json({ result });
+    }
+    catch (error) {
+      if (error instanceof NotFoundError)
+        return res.status(404).json({ error: error.message });
+      res.status(500).json( {error: "Internal server error"} );
+      console.log(error)
+    }
+  }
+}
+
+export default TranslationController;
