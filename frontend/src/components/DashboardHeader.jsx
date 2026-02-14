@@ -4,7 +4,7 @@ import userIcon from "../assets/user-icon.png";
 import helpIcon from "../assets/help-icon.png";
 import { Link } from "react-router-dom";
 
-function TranslateHeader() {
+function DashboardHeader() {
   return (
     <>
       <div className="flex w-full items-center justify-between px-8 max-w-6xl mx-auto gap-x-16">
@@ -41,4 +41,4 @@ function TranslateHeader() {
   );
 }
 
-export default TranslateHeader;
+export default DashboardHeader;

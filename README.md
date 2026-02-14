@@ -12,6 +12,7 @@ Signeroo is a full-stack application developed in collaboration with Deaftouch t
 - Node.js (LTS recommended)
 - npm (comes with Node.js)
 - Supabase (Project Dashboard can be viewed through browser)
+- OpenRouter Account (to obtain API Key for LLM)
 
 ### Setup
 
@@ -83,8 +84,8 @@ Jira is the primary tool we are using to track tickets on features, bug reports,
 - __Responsibilities__: Capture speech or text inputs, allow for text-editing and emotion selection, send inputs to the backend for processing, display translated sign language output
 
 ### Backend (API Layer) ###
-- __Tech__: Node.js, Express.js, Render, LLM API [TBD]
-- __Responsibilities__: Manage users and saved messages, receive input from front-end, call LLM API to convert to gloss, validate gloss output against supported signs, return ordered sign sequence and gloss to frontend
+- __Tech__: Node.js, Express.js, Render, OpenRouter
+- __Responsibilities__: Manage users and saved messages, receive input from front-end, call LLM through OpenRouter to convert to gloss, validate gloss output against supported signs, return ordered sign sequence and gloss to frontend
 
 ### Database & User Authorization ###
 - __Tech__: Supabase Auth, PostgreSQL database hosted on Supabase
