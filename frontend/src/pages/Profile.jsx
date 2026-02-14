@@ -1,20 +1,28 @@
-import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { useState } from 'react';
+import { useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import help from '../assets/help.svg';
-import defaultProfile from '../assets/default-profile.svg'
-import femaleProfile from '../assets/profile-photo.svg'
-import edit from '../assets/Edit.svg'
-import maleProfile from '../assets/male.PNG'
+import defaultProfile from '../assets/default-profile.svg';
+import femaleProfile from '../assets/profile-photo.svg';
+import edit from '../assets/Edit.svg';
+import maleProfile from '../assets/male.PNG';
+import { getProfileData } from '../services/api';
+import { updateProfileInfo } from '../services/api';
+
 
 function Profile() {
     const [avatar, setAvatar] = useState(defaultProfile);
-    const [avatarMenuOpen, setAvatarMenuOpen] = useState(false)
-    const [name, setName] = useState("Tooba Jalal")
-    const [email, setEmail] = useState("toobajalal9@gmail.com")
-    const [password, setPassword] = useState("*********")
-    const [editName, setEditName] = useState(false)
-    const [editEmail, setEditEmail] = useState(false)
-    const [editPassword, setEditPassword] = useState(false)
+    const [avatarMenuOpen, setAvatarMenuOpen] = useState(false);
+    const [firstName, setFirstName] = useState("Tooba");
+    const [lastName, setLastName] = useState("Jalal");
+    const [region, setRegion] = useState("Eastern Cape");
+    const [email, setEmail] = useState("toobajalal9@gmail.com");
+    const [password, setPassword] = useState("*********");
+    const [editFirstName, setEditFirstName] = useState(false);
+    const [editLastName, setEditLastName] = useState(false);
+    const [editRegion, setEditRegion] = useState(false);
+    const [editPassword, setEditPassword] = useState(false);
+        
 
     function displayRows(editField, setField, setEditField, field) {
         if (editField) {
@@ -40,7 +48,6 @@ function Profile() {
             );
         }
     }
-    
 
     return (
         <div className='bg-radial from-[#68b0e9] to-[#e2ecf4]'>
@@ -68,16 +75,32 @@ function Profile() {
                 )}
                 <div className='flex flex-col gap-6 w-full max-w-lg'>
                     <div className='flex flex-col gap-1'>
-                        <p className='px-1'>Name</p>
+                        <p className='px-1'>First Name</p>
                         <div className="bg-white rounded-lg shadow-md p-1 w-full max-w-xl">
-                            {displayRows(editName, setName, setEditName, name)}
+                            {displayRows(editFirstName, setFirstName, setEditFirstName, firstName)}
+                        </div>
+                    </div>
+
+                    <div className='flex flex-col gap-1'>
+                        <p className='px-1'>Last Name</p>
+                        <div className="bg-white rounded-lg shadow-md p-1 w-full max-w-xl">
+                            {displayRows(editLastName, setLastName, setEditLastName, lastName)}
+                        </div>
+                    </div>
+
+                    <div className='flex flex-col gap-1'>
+                        <p className='px-1'>Region</p>
+                        <div className="bg-white rounded-lg shadow-md p-1 w-full max-w-xl">
+                            {displayRows(editRegion, setRegion, setEditRegion, region)}
                         </div>
                     </div>
                     
                     <div className='flex flex-col gap-1'>
                         <p className='px-1'>Email</p>
                         <div className="bg-white rounded-lg shadow-md p-1 w-full max-w-xl">
-                            {displayRows(editEmail, setEmail, setEditEmail, email)}
+                            <div className='flex justify-between'>
+                                <p className="text-sm md:text-base text-gray-400 px-3 py-1">{email}</p>
+                            </div>
                         </div>
                     </div>
                     <div className='flex flex-col gap-1'>
