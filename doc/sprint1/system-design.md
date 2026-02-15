@@ -20,7 +20,7 @@
 | **Responsibilities** | - Call backend endpoint to fetch categories of common phrases <br> - Call backend endpoint to fetch common phrases <br> - Parse JSON response |
 | **Collaborators** | - `CommonPhraseController` |
 
-### 2. Components
+### 2. Components (`frontend/src/components`)
 
 | | Common Phrases (`CommonPhrases.jsx`) |
 |---|---|
@@ -30,7 +30,7 @@
 | **Responsibilities** | - Provide UI for interaction with common phrases <br> - Navigate to translation page on selecting common phrase to translate |
 | **Collaborators** | - `CommonPhraseContext` <br>  - `Translation`|
 
-### 3. Context
+### 3. Context (`frontend/src/context`)
 
 | | Common Phrase Context (`CommonPhraseContext.jsx`) |
 |---|---|
@@ -40,7 +40,7 @@
 | **Responsibilities** | - Provide common phrase categories and phrases to the app <br> - Load categories and phrases from API clients on mount <br> - Store mapping of category to phrases |
 | **Collaborators** | - `common-phrases`  |
 
-### 4. Pages
+### 4. Pages (`frontend/src/pages`)
 
 | | Translation Page (`Translation.jsx`) |
 |---|---|
