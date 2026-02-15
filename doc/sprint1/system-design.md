@@ -54,6 +54,14 @@
 | **Responsibilities**     | - Display quick navigation links to main pages (Support, Product, Contact, About) <br> - Redirect users to appropriate routes when quick links are clicked <br> - Logo link should redirect guest users to Landing page <br> - Logo link should redirect logged-in users to Dashboard <br> - (Future Enhancement) provide access to external social media pages (instagram, linkedin, facebook) via icons
 | **Collaborators**        | - `App`             <br> - react-router-dom                                                                     |
 
+|                          | Spinner (`Spinner.jsx`)                                                                                         |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------- |
+| **Class/Component Name** | Spinner                                                                                                               |
+| **Parent Class**         | None                                                                                                                         |
+| **Subclasses**           | None                                                                                                                         |
+| **Responsibilities**     | - Render a loading spinner (reusable) <br> - Supports different sizes through Props
+| **Collaborators**        | - `Translation Page`                                                                     |
+
 ### 3. Context (`frontend/src/context`)
 
 |                          | Common Phrase Context (`CommonPhraseContext.jsx`)                                                                                                                  |
@@ -89,6 +97,16 @@
 | **Subclasses**           | None                                                                                                                         |
 | **Responsibilities**     | - Renders the main Profile page layout <br> - Displays information of the currently logged-in user <br> - Allows the user to update and store profile details including firstname, lastname, region, and avatar. <br> - Provide access to support page via a help icon <br> - (Future Enhancement) Provide users access to the Saved Translations page to view and replay their saved translations. <br> - (Future Enhancement) Redirect users to a page to change their password|
 | **Collaborators**        | - `App` <br> -`profile-data` <br> - `Support`                                                                                        |
+
+|                          | Guest User (`GuestUser.jsx`)                                                                                         |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------- |
+| **Class/Component Name** | Profile                                                                                                                  |
+| **Parent Class**         | None                                                                                                                         |
+| **Subclasses**           | None                                                                                                                         |
+| **Responsibilities**     | - Displays a heading and description encouraging the user to try the app demo without signing in
+ <br> - Renders the Common Phrases component. <br> - Provides a Link to Registration page for full app experience.|
+| **Collaborators**        | - `App` <br> -`React Router (Link)` <br> - `Common Phrases Component`                                                                                        |
+
 
 ### 5. Controllers (`backend/controllers`)
 
