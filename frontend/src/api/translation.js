@@ -1,6 +1,6 @@
 const API_BASE_URL = "http://localhost:3000";
 
-export const translatePhrase = async (phrase) => {
+export const translateMsg = async (phrase) => {
   try {
     const response = await fetch(`${API_BASE_URL}/translate/`,
       {
