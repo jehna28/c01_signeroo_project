@@ -2,7 +2,35 @@
 
 ## CRC Cards
 
-### 1. API Clients (`frontend/src/api`)
+### 1. `frontend/src`
+
+|                          | App (`App.jsx`)                                                                                                                                       |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Class/Component Name** | App                                                                                                                                                  |
+| **Parent Class**         | None                                                                                                                                                 |
+| **Subclasses**           | None                                                                                                                                                 |
+| **Responsibilities**     | - Define main application routes <br> - Manage global authentication state (user + token) <br> - Store token in localStorage/session <br> - Pass authentication success handlers to Login and Registration pages <br> - Protect authenticated routes if implemented <br> - Render main application structure |
+| **Collaborators**        | - Login page <br> - Registration page <br> - React Router (`Routes`, `Route`, `Navigate`) <br> - Browser storage (`localStorage`) |
+
+|                          | Main Entry (`main.jsx`)                                                                                                                              |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Class/Component Name** | main                                                                                                                                                 |
+| **Parent Class**         | None                                                                                                                                                 |
+| **Subclasses**           | None                                                                                                                                                 |
+| **Responsibilities**     | - Entry point of React application <br> - Render root React component into DOM <br> - Wrap App with required providers (Router, StrictMode etc.) <br> - Initialize application |
+| **Collaborators**        | - App.jsx <br> - ReactDOM <br> - Browser DOM root element |
+
+
+
+### 2. API Clients (`frontend/src/api`)
+
+|                          | Auth API Client (`auth.js`)                                                                                                                          |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Class/Component Name** | auth                                                                                                                                                 |
+| **Parent Class**         | None                                                                                                                                                 |
+| **Subclasses**           | None                                                                                                                                                 |
+| **Responsibilities**     | - Store backend base API URL <br> - Send registration requests to backend <br> - Send login requests to backend <br> - Send Google OAuth authentication data <br> - Handle API responses and errors <br> - Return parsed JSON data to frontend components <br> - Provide reusable authentication request functions |
+| **Collaborators**        | - Login page <br> - Registration page <br> - Fetch API / Axios <br> - Backend auth routes |
 
 |                          | Translation API Client (`translation.js`)                                                                                                                         |
 | ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -28,7 +56,7 @@
 | **Responsibilities**     | - Store backend API base URL <br> - Send requests to `ProfileController` to update user profile information <br> - Send requests to get profile details for the logged-in user |
 | **Collaborators**        | - `ProfileController` <br> - `profile`                                                                                                              |
 
-### 2. Components (`frontend/src/components`)
+### 3. Components (`frontend/src/components`)
 
 |                          | Common Phrases (`CommonPhrases.jsx`)                                                                                         |
 | ------------------------ | ---------------------------------------------------------------------------------------------------------------------------- |
@@ -62,7 +90,7 @@
 | **Responsibilities**     | - Render a loading spinner (reusable) <br> - Supports different sizes through Props
 | **Collaborators**        | - `Translation Page`                                                                     |
 
-### 3. Context (`frontend/src/context`)
+### 4. Context (`frontend/src/context`)
 
 |                          | Common Phrase Context (`CommonPhraseContext.jsx`)                                                                                                                  |
 | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -72,7 +100,23 @@
 | **Responsibilities**     | - Provide common phrase categories and phrases to the app <br> - Load categories and phrases from API clients on mount <br> - Store mapping of category to phrases |
 | **Collaborators**        | - `common-phrases`                                                                                                                                                 |
 
-### 4. Pages (`frontend/src/pages`)
+### 5. Pages (`frontend/src/pages`)
+
+|                          | Registration Page (`Registration.jsx`)                                                                                                               |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Class/Component Name** | Registration                                                                                                                                        |
+| **Parent Class**         | None                                                                                                                                                 |
+| **Subclasses**           | None                                                                                                                                                 |
+| **Responsibilities**     | - Render user registration form (firstname, lastname, email, region, username, password) <br> - Capture and manage form input using React state <br> - Validate required fields before submission <br> - Send registration data to backend via auth API <br> - Display loading state during registration <br> - Display error messages from backend <br> - Handle successful registration and authentication token storage via callback <br> - Provide navigation link to Login page <br> - Maintain consistent UI spacing and layout for registration box |
+| **Collaborators**        | - auth API (`frontend/src/api/auth.js`) <br> - App (handles authentication state + token storage) <br> - React (`useState`) <br> - React Router (`Link`) |
+
+|                          | Login Page (`Login.jsx`)                                                                                                                             |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Class/Component Name** | Login                                                                                                                                                 |
+| **Parent Class**         | None                                                                                                                                                 |
+| **Subclasses**           | None                                                                                                                                                 |
+| **Responsibilities**     | - Render login form (email/username + password) <br> - Capture user credentials using state <br> - Send login request to backend authentication endpoint <br> - Handle Google OAuth login flow <br> - Display authentication errors and loading state <br> - Store returned JWT token and user data on success <br> - Redirect authenticated users to dashboard/home <br> - Provide navigation link to Registration page |
+| **Collaborators**        | - auth API (`frontend/src/api/auth.js`) <br> - App (authentication handler) <br> - React Router <br> - Google OAuth provider <br> - React (`useState`) |
 
 |                          | Translation Page (`Translation.jsx`)                                                                                         |
 | ------------------------ | ---------------------------------------------------------------------------------------------------------------------------- |
@@ -98,17 +142,25 @@
 | **Responsibilities**     | - Renders the main Profile page layout <br> - Displays information of the currently logged-in user <br> - Allows the user to update and store profile details including firstname, lastname, region, and avatar. <br> - Provide access to support page via a help icon <br> - (Future Enhancement) Provide users access to the Saved Translations page to view and replay their saved translations. <br> - (Future Enhancement) Redirect users to a page to change their password|
 | **Collaborators**        | - `App` <br> -`profile-data` <br> - `Support`                                                                                        |
 
+
 |                          | Guest User (`GuestUser.jsx`)                                                                                         |
 | ------------------------ | ---------------------------------------------------------------------------------------------------------------------------- |
 | **Class/Component Name** | Profile                                                                                                                  |
 | **Parent Class**         | None                                                                                                                         |
 | **Subclasses**           | None                                                                                                                         |
-| **Responsibilities**     | - Displays a heading and description encouraging the user to try the app demo without signing in
- <br> - Renders the Common Phrases component. <br> - Provides a Link to Registration page for full app experience.|
+| **Responsibilities**     | - Displays a heading and description encouraging the user to try the app demo without signing in <br> - Renders the Common Phrases component. <br> - Provides a Link to Registration page for full app experience.|
 | **Collaborators**        | - `App` <br> -`React Router (Link)` <br> - `Common Phrases Component`                                                                                        |
 
 
-### 5. Controllers (`backend/controllers`)
+### 6. Controllers (`backend/controllers`)
+
+|                          | Auth Controller (`AuthController.js`)                                                                                                               |
+| ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Class Name**           | AuthController                                                                                                                                      |
+| **Parent Class**         | None                                                                                                                                               |
+| **Subclasses**           | None                                                                                                                                               |
+| **Responsibilities**     | - Handle user registration requests <br> - Validate required user fields <br> - Hash user passwords securely <br> - Create new user records in Supabase database <br> - Handle login authentication <br> - Verify user credentials <br> - Generate JWT tokens for authenticated users <br> - Handle Google OAuth login/registration <br> - Extract firstname, lastname, email from Google users <br> - Create user if Google user does not exist <br> - Return authenticated user data and token <br> - Handle API errors and send responses |
+| **Collaborators**        | - Supabase client <br> - JWT library <br> - bcrypt (password hashing) <br> - auth routes <br> - frontend auth API |
 
 |                      | Common Phrase Controller (`CommonPhraseController.js`)                                                                                                                                                                 |
 | -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -134,7 +186,7 @@
 | **Responsibilities** | - Handle HTTP requests (path, get) for profile <br> - Get profile details for logged-in users from Supabase database <br> - Updates profile data directly in the database <br> - Handle API responses and errors |
 | **Collaborators**    | - Supabase <br> - `profile-data`                                                                                                                     |
 
-### 6. Models (`backend/models`)
+### 7. Models (`backend/models`)
 
 |                      | Common Phrase Model (`CommonPhrase.js`)                                                |
 | -------------------- | -------------------------------------------------------------------------------------- |
@@ -144,7 +196,7 @@
 | **Responsibilities** | - Represent a common phrase domain entity <br> - Store phrase, category, and video URL |
 | **Collaborators**    | None                                                                                   |
 
-### 7. Repositories (`backend/repositories`)
+### 8. Repositories (`backend/repositories`)
 
 |                      | Common Phrase Repository (`CommonPhraseRepository.js`)                                                                                 |
 | -------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
@@ -154,7 +206,15 @@
 | **Responsibilities** | - Persist and retrieve categories and phrases <br> - Convert DB rows to domain objects <br> - Fetch public URLs for stored videos <br> |
 | **Collaborators**    | - Supabase client <br> - Supabase storage <br> - `CommonPhrase` <br> - `NotFoundError` <br> - `DatabaseError`                          |
 
-### 8. Routes (`backend/routes`)
+### 9. Routes (`backend/routes`)
+
+|                          | Auth Routes (`auth.js`)                                                                                                                             |
+| ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Module Name**          | auth                                                                                                                                               |
+| **Parent Class**         | None                                                                                                                                               |
+| **Subclasses**           | None                                                                                                                                               |
+| **Responsibilities**     | - Define authentication endpoints: POST /register, POST /login, POST /google-auth (if implemented) <br> - Route incoming requests to AuthController <br> - Validate request body format <br> - Apply middleware if needed <br> - Send responses back to client |
+| **Collaborators**        | - AuthController <br> - Express router <br> - auth middleware <br> - frontend auth API |
 
 |                      | Translate Routes (`translate.js`)                                                                                                      |
 | -------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
@@ -180,7 +240,7 @@
 | **Responsibilities** | - Defines HTTP routes (patch, get) <br> - Applies authentication middleware to routes <br> - Sends requests to ProfileController                          |
 | **Collaborators**    | - Express Router <br> - authMiddleware <br> - `ProfileController` |
 
-### 9. Services (`backend/services`)
+### 10. Services (`backend/services`)
 
 |                      | Translation Service (`TranslationService.js`)                                                                                                                                                                    |
 | -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -206,7 +266,17 @@
 | **Responsibilities** | - Initialize OpenRouter API client with API key <br> - Send text to OpenRouter API for gloss translation <br> - Return gloss translation results |
 | **Collaborators**    | - OpenRouter API (external) |
 
-### 10. Errors (`backend/errors`)
+### 11. Middleware (`backend/middleware`)
+
+|                          | Auth Middleware (`auth.js`)                                                                                                                         |
+| ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Class/Component Name** | auth middleware                                                                                                                                     |
+| **Parent Class**         | None                                                                                                                                               |
+| **Subclasses**           | None                                                                                                                                               |
+| **Responsibilities**     | - Verify JWT token from request headers <br> - Decode token and extract user information <br> - Reject unauthorized requests <br> - Attach authenticated user to request object <br> - Protect private backend routes <br> - Handle authentication errors |
+| **Collaborators**        | - JWT library <br> - Protected routes <br> - Express middleware chain <br> - AuthController (token generation) |
+
+### 12. Errors (`backend/errors`)
 
 |                      | App Errors (`AppErrors.js`)                                                                                     |
 | -------------------- | --------------------------------------------------------------------------------------------------------------- |
@@ -215,6 +285,26 @@
 | **Subclasses**       | - ValidationError <br> - ExistsError <br> - NotFoundError <br> - DatabaseError                                  |
 | **Responsibilities** | - Define application-specific error types <br> - Provide consistent error messages for controllers and services |
 | **Collaborators**    | - Controllers <br> - Services <br> - Repositories                                                               |
+
+### 13. Server (`backend/server.js`)
+
+|                          | Server (`server.js`)                                                                                                                                 |
+| ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Class/Component Name** | server                                                                                                                                              |
+| **Parent Class**         | None                                                                                                                                               |
+| **Subclasses**           | None                                                                                                                                               |
+| **Responsibilities**     | - Initialize Express server <br> - Configure middleware (JSON parsing, CORS, cookies if used) <br> - Register API routes (auth routes) <br> - Connect backend services <br> - Start server on specified port <br> - Handle server-level errors <br> - Provide base API endpoint |
+| **Collaborators**        | - Express <br> - auth routes <br> - Supabase config <br> - Node.js runtime |
+
+### 14. Config (`backend/supabase.js`)
+
+|                          | Supabase Config (`supabase.js`)                                                                                                                     |
+| ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Class/Component Name** | supabase config                                                                                                                                     |
+| **Parent Class**         | None                                                                                                                                               |
+| **Subclasses**           | None                                                                                                                                               |
+| **Responsibilities**     | - Initialize Supabase client <br> - Store Supabase project URL and API key <br> - Export configured Supabase instance <br> - Provide database access layer for controllers <br> - Secure connection to Supabase backend |
+| **Collaborators**        | - AuthController <br> - Supabase SDK <br> - Environment variables (.env) <br> - Database tables (users) |
 
 ## System Interactions and Assumptions
 

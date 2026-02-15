@@ -2,20 +2,17 @@ const API_BASE_URL = "http://localhost:3000";
 
 export const translateMsg = async (phrase) => {
   try {
-    const response = await fetch(`${API_BASE_URL}/translate/`,
-      {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({ text: phrase })
-      }
-    );
+    const response = await fetch(`${API_BASE_URL}/translate/`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ text: phrase }),
+    });
     if (!response.ok) throw new Error("Failed to translate phrase");
     const data = await response.json();
     return data.result || [];
-  }
-  catch (error) {
+  } catch (error) {
     console.error("Error translating phrase:", error);
     throw error;
   }
@@ -35,7 +32,11 @@ export const saveMsg = async (
         "Content-Type": "application/json",
         Authorization: `Bearer ${token}`,
       },
-      body: JSON.stringify({ original_text, gloss_sequence, emotion }),
+      body: JSON.stringify({
+        original_text,
+        gloss_sequence,
+        emotion: emotion ?? "",
+      }),
     });
     const data = await response.json();
     if (!response.ok) {
