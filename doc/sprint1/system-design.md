@@ -58,6 +58,14 @@
 
 ### 3. Components (`frontend/src/components`)
 
+|                          | Dashboard Header (`DashboardHeader.jsx`)                                                                                                              |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Class/Component Name** | DashboardHeader                                                                                                                                       |
+| **Parent Class**         | None                                                                                                                                                  |
+| **Subclasses**           | None                                                                                                                                                  |
+| **Responsibilities**     | - Render application name, description, help icon, user icon <br> - Provide and render a consistent header section of dashboard and translation pages |
+| **Collaborators**        | - `Dashboard` <br> - `TextInput` <br> -react-router-dom                                                                                               |
+
 |                          | Common Phrases (`CommonPhrases.jsx`)                                                                                         |
 | ------------------------ | ---------------------------------------------------------------------------------------------------------------------------- |
 | **Class/Component Name** | CommonPhrases                                                                                                                |
@@ -101,6 +109,22 @@
 | **Collaborators**        | - `common-phrases`                                                                                                                                                 |
 
 ### 5. Pages (`frontend/src/pages`)
+
+|                          | Dashboard Page (`Dashboard.jsx`)                                                                                                                      |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Class/Component Name** | Dashboard                                                                                                                                             |
+| **Parent Class**         | None                                                                                                                                                  |
+| **Subclasses**           | None                                                                                                                                                  |
+| **Responsibilities**     | - Render the main translator dashboard page <br> - Provide navigation to common phrases, text translation, speech translation, and saved translations |
+| **Collaborators**        | - `DashboardHeader` <br> - `CommonPhrases` <br> - react-router-dom                                                                                    |
+
+|                          | Text Input Page (`TextInput.jsx`)                                                                                                                                         |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Class/Component Name** | TextInput                                                                                                                                                                 |
+| **Parent Class**         | None                                                                                                                                                                      |
+| **Subclasses**           | None                                                                                                                                                                      |
+| **Responsibilities**     | - Display text input form and emotion options <br> - Allow users to input a message as text and select an emotion <br> - Send text and emotion for translation and saving |
+| **Collaborators**        | - `DashboardHeader` <br> - `translation`                                                                                                                                  |
 
 |                          | Registration Page (`Registration.jsx`)                                                                                                               |
 | ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
