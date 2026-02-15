@@ -1,7 +1,7 @@
 import { useParams } from 'react-router-dom';
 import { useState, useEffect } from 'react';
-import { translatePhrase } from '../api/translation.js';
 import Spinner from '../components/Spinner.jsx';
+import { translateMsg } from '../api/translation.js';
 
 function Translation() {
   const { phrase } = useParams();
@@ -15,7 +15,7 @@ function Translation() {
     const getTranslation = async () => {
       try {
         setLoading(true);
-        const data = await translatePhrase(phrase);
+        const data = await translateMsg(phrase);
         if (data.videoUrl)
           setSigning(data.videoUrl);
         else if (data.gloss)

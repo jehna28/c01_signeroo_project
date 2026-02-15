@@ -8,6 +8,7 @@ import TextInput from "./pages/TextInput";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import Profile from "./pages/Profile";
+import GuestUser from "./pages/GuestUser";
 
 function App() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
@@ -48,7 +49,7 @@ function App() {
         <Route path="/translate" exact element={<Dashboard />} />
         <Route path="/input-text" exact element={<TextInput token={token} />} />
         <Route path="/profile" exact element={<Profile token={token} />} />
-
+        <Route path="/demo" exact element={<GuestUser />} />
         {/* For any unset paths, show landing page by default (can be changed after) */}
         <Route path="*" element={<Landing />} />
       </Routes>

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import TranslateHeader from "../components/DashboardHeader";
-import { translatePhrase, saveMsg } from "../api/translation";
+import { translateMsg, saveMsg } from "../api/translation";
 
 function TextInput({ token }) {
   const [text, setText] = useState("");
@@ -20,7 +20,7 @@ function TextInput({ token }) {
     e.preventDefault();
     try {
       const translatedRes = await translateMsg(text, emotion);
-      const gloss = translatedRes.gloss_sequence;
+      const gloss = translatedRes.gloss.split(/\s+/);
       const savedRes = await saveMsg(text, gloss, emotion, token);
     } catch (err) {
       setStatus(err.message);
