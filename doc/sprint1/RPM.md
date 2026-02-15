@@ -55,8 +55,7 @@
 - Visual cues to indicate an active microphone
 - Re-record messages to fix mistakes 
 - Cancel a recording to stop the translation process
-- Pause recording and then continue when desired
-  
+- Pause recording and then continue when desired <br> <br>
 These features were excluded this sprint as it is a more complex form of user input, and we choose text input for this sprint already.
 
 2. The feature to access the help page for support on how to use the app was excluded as the team decided to focus on core functionality in the initial sprint. It was decided that the Help page should be developed after the main features are fully implemented so that the page reflects the functionality accurately. 
@@ -66,7 +65,7 @@ These features were excluded this sprint as it is a more complex form of user in
 4. Since text to gloss functionality is not yet implemented, as a consequence, gloss to SASL translation is also not implemented. Thus, all features related to this feature, such as the avatar display while translation are also excluded. This feature is also something that requires access to a SASL signs database, which we are yet to receive from the founder.
 Note: currently, the only translation process implemented is the conversion of pre-determined common phrases, directly mapping to a translation video. 
 
-**Bug Fixes**
+**Bug Fixes** <br>
 As this is the first (initial) release, there were no bugs to include in this release. However, minor issues encountered during the development of each feature were resolved as part of the implementation process.
 
 **Non-Functional Requirements**
