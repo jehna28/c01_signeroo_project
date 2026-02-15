@@ -4,7 +4,7 @@
 
 ### 1. API Clients (`frontend/src/api`)
 
-| Translation API Client | `translation.js` |
+| | Translation API Client (`translation.js`) |
 |---|---|
 | **Class/Component Name** | translation |
 | **Parent Class** | None |
@@ -12,7 +12,7 @@
 | **Responsibilities** | - Call backend `translate` endpoint to translate given message <br> - Call backend `messages` endpoint to save message and translation <br> - Parse JSON response |
 | **Collaborators** | - `MessageController` <br> - `TranslationController` |
 
-| Common Phrases API Client | `common-phrases.js` |
+| | Common Phrases API Client (`common-phrases.js`) |
 |---|---|
 | **Class/Common Name** | common-phrases |
 | **Parent Class** | None |
@@ -22,7 +22,7 @@
 
 ### 2. Components
 
-| Common Phrases | `CommonPhrases.jsx` |
+| | Common Phrases (`CommonPhrases.jsx`) |
 |---|---|
 | **Class/Component Name** | CommonPhrases |
 | **Parent Class** | None |
@@ -32,7 +32,7 @@
 
 ### 3. Context
 
-| Common Phrase Context | `CommonPhraseContext.jsx` |
+| | Common Phrase Context (`CommonPhraseContext.jsx`) |
 |---|---|
 | **Class/Component Name** | CommonPhraseContext |
 | **Parent Class** | None |
@@ -42,7 +42,7 @@
 
 ### 4. Pages
 
-| Translation Page | `Translation.jsx` |
+| | Translation Page (`Translation.jsx`) |
 |---|---|
 | **Class/Component Name** | Translation |
 | **Parent Class** | None |
@@ -53,7 +53,7 @@
 
 ### 5. Controllers (`backend/controllers`)
 
-| Common Phrase Controller | `CommonPhraseController.js` |
+| | Common Phrase Controller (`CommonPhraseController.js`) |
 |---|---|
 | **Class Name** | CommonPhraseController |
 | **Parent Class** | None |
@@ -61,7 +61,7 @@
 | **Responsibilities** | - Handle HTTP requests for common phrase categories and phrases <br> - Validate request payloads for add category/phrase <br> - Map service errors to HTTP responses <br> - Return category and phrase data to clients |
 | **Collaborators** | - `CommonPhraseService` <br> - `AppErrors` |
 
-| Translation Controller | `TranslationController.js` |
+| | Translation Controller (`TranslationController.js`) |
 |---|---|
 | **Class Name** | TranslationController |
 | **Parent Class** | None |
@@ -71,7 +71,7 @@
 
 ### 6. Models (`backend/models`)
 
-| Common Phrase Model | `CommonPhrase.js` |
+| | Common Phrase Model (`CommonPhrase.js`) |
 |---|---|
 | **Class Name** | CommonPhrase |
 | **Parent Class** | None |
@@ -81,7 +81,7 @@
 
 ### Repositories (`backend/repositories`)
 
-| Common Phrase Repository | `CommonPhraseRepository.js` |
+| | Common Phrase Repository (`CommonPhraseRepository.js`) |
 |---|---|
 | **Class Name** | CommonPhraseRepository |
 | **Parent Class** | None |
@@ -91,7 +91,7 @@
 
 ### 7. Routes (`backend/routes`)
 
-| Translate Routes | `translate.js` |
+| | Translate Routes (`translate.js`) |
 |---|---|
 | **Module Name** | translate |
 | **Parent Class** | None |
@@ -99,7 +99,7 @@
 | **Responsibilities** | - Register translation endpoint <br> - Wire controller and service dependencies |
 | **Collaborators** | - Express Router <br> - `TranslationController` <br> - `TranslationService` <br> - `CommonPhraseRepository` <br> - `OpenRouterService` |
 
-| Common Phrases Routes | `common-phrases.js` |
+| | Common Phrases Routes (`common-phrases.js`) |
 |---|---|
 | **Module Name** | common-phrases |
 | **Parent Class** | None |
@@ -109,7 +109,7 @@
 
 ### 8. Services (`backend/services`)
 
-| Translation Service | `TranslationService.js` |
+| | Translation Service (`TranslationService.js`) |
 |---|---|
 | **Class Name** | TranslationService |
 | **Parent Class** | None |
@@ -117,7 +117,7 @@
 | **Responsibilities** | - Decide between common phrase lookup and AI gloss translation <br> - Retrieve signing video URL when available <br> - Request gloss translation for non-common phrases <br> - Return video or gloss translation |
 | **Collaborators** | - `CommonPhraseRepository` <br> - `OpenRouterService` |
 
-| Common Phrase Service | `CommonPhraseService.js` |
+| | Common Phrase Service (`CommonPhraseService.js`) |
 |---|---|
 | **Class Name** | CommonPhraseService |
 | **Parent Class** | None |
@@ -127,7 +127,7 @@
 
 ### 9. Errors (`backend/errors`)
 
-| App Errors | `AppErrors.js` |
+| | App Errors (`AppErrors.js`) |
 |---|---|
 | **Class Name** | AppErrors |
 | **Parent Class** | None |
