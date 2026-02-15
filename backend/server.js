@@ -4,6 +4,7 @@ import authRoute from "./routes/auth.js";
 import commonPhraseRoute from "./routes/common-phrases.js";
 import messagesRoute from "./routes/messages.js";
 import translateRoute from "./routes/translate.js";
+import profileRoute from './routes/profile.js';
 
 const PORT = 3000;
 const app = express();
@@ -16,6 +17,7 @@ app.use("/auth", authRoute);
 app.use("/common-phrases", commonPhraseRoute);
 app.use("/messages", messagesRoute);
 app.use("/translate", translateRoute);
+app.use("/profile", profileRoute);
 
 // Health check
 app.get("/health", (req, res) => {

@@ -20,6 +20,7 @@ export function Header({ isLoggedIn, handleLogout }) {
     });
     navlinks.push({
       onClick: handleLogout,
+      link: "/landing",
       label: "Logout",
       className:
         "py-2 px-7 rounded-[25px] text-black outline-2 outline-[#1469b1] hover:bg-[#1469b1] hover:text-white hover:outline-2 hover:outline-[#1469b1]",
@@ -52,11 +53,9 @@ export function Header({ isLoggedIn, handleLogout }) {
       data-active={active === link.link}
       onClick={(e) => {
         if (link.onClick) {
-          e.preventDefault();
           link.onClick();
-        } else {
-          setActive(link.link);
         }
+        setActive(link.link);
       }}
     >
       {link.label}
@@ -71,16 +70,23 @@ export function Header({ isLoggedIn, handleLogout }) {
     }
     return "hidden";
   };
+  function handleLogolink(isLoggedIn) {
+    if (isLoggedIn) {
+      return "/translate"
+    } else {
+      return "/landing"
+    }
+  }
 
   return (
     <header className="md:flex md:justify-between md:items-center bg-[rgba(255,255,255,0.5)] w-full py-5 px-10">
       <div className="flex justify-between">
         <Link
-          to="/landing"
-          key="/landing"
-          data-active={active === "/landing"}
+          to={handleLogolink(isLoggedIn)}
+          key={handleLogolink(isLoggedIn)}
+          data-active={active === handleLogolink(isLoggedIn)}
           onClick={() => {
-            setActive("/landing");
+            setActive(handleLogolink(isLoggedIn));
           }}
         >
           <img className="w-35 h-auto" src={logo} alt="logo" />

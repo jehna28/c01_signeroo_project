@@ -5,7 +5,7 @@ import facebook from "../assets/facebook-icon.svg";
 import { Link } from "react-router-dom";
 import { useState } from "react";
 
-export function Footer() {
+export function Footer({ isLoggedIn }) {
   const [active, setActive] = useState(window.location.pathname || "/");
   const quicklinks = [
     { link: "/about", label: "About" },
@@ -25,17 +25,24 @@ export function Footer() {
       {link.label}
     </Link>
   ));
+  function handleLogolink(isLoggedIn) {
+    if (isLoggedIn) {
+      return "/translate"
+    } else {
+      return "/landing"
+    }
+  }
 
   return (
     <footer>
       <div className="bg-[#2c72ae] text-[#ede7e7] py-10 px-6 md:px-12 flex flex-col md:flex-row justify-between items-center md:items-start gap-10 md:gap-0">
         <div className="text-[#ede7e7] italic flex flex-col items-center text-center md:items-start md:text-left">
           <Link
-            to="/landing"
-            key="/landing"
-            data-active={active === "/landing"}
+            to={handleLogolink(isLoggedIn)}
+            key={handleLogolink(isLoggedIn)}
+            data-active={active === handleLogolink(isLoggedIn)}
             onClick={() => {
-              setActive("/landing");
+              setActive(handleLogolink(isLoggedIn));
             }}
           >
             <img className="w-[180px]" src={logo} alt="logo" />

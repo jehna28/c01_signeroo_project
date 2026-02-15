@@ -7,6 +7,7 @@ import Dashboard from "./pages/Dashboard";
 import TextInput from "./pages/TextInput";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
+import Profile from "./pages/Profile";
 
 function App() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
@@ -18,7 +19,7 @@ function App() {
     setIsLoggedIn(true);
     setUser(userData);
     setToken(authToken);
-    navigate("/dashboard");
+    navigate("/translate");
   };
 
   const handleLogout = () => {
@@ -44,13 +45,14 @@ function App() {
           element={<Registration onRegistrationSuccess={handleLoginSuccess} />}
         />
         {/* TODO: modify so the dashboard and text input page are only shown when logged in */}
-        <Route path="/dashboard" exact element={<Dashboard />} />
+        <Route path="/translate" exact element={<Dashboard />} />
         <Route path="/input-text" exact element={<TextInput token={token} />} />
+        <Route path="/profile" exact element={<Profile token={token} />} />
 
         {/* For any unset paths, show landing page by default (can be changed after) */}
         <Route path="*" element={<Landing />} />
       </Routes>
-      <Footer />
+      <Footer isLoggedIn={isLoggedIn}/>
     </>
   );
 }

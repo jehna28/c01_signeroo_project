@@ -63,4 +63,3 @@ export const loginWithGoogle = async (tokenId) => {
     throw error;
   }
 };
-
