@@ -20,7 +20,7 @@ function TextInput({ token }) {
     e.preventDefault();
     try {
       const translatedRes = await translateMsg(text, emotion);
-      const gloss = translatedRes.gloss.split(" ");
+      const gloss = translatedRes.gloss.split(/\s+/);
       const savedRes = await saveMsg(text, gloss, emotion, token);
     } catch (err) {
       setStatus(err.message);
