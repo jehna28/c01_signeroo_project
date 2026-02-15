@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { loginUser, loginWithGoogle } from "../services/api";
+import { loginUser, loginWithGoogle } from "../api/auth";
 import { GoogleLogin } from "@react-oauth/google";
 import { Link } from "react-router-dom";
 

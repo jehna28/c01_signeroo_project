@@ -6,8 +6,8 @@ import defaultProfile from '../assets/default-profile.svg';
 import femaleProfile from '../assets/profile-photo.svg';
 import edit from '../assets/Edit.svg';
 import maleProfile from '../assets/male.PNG';
-import { getProfData } from '../services/api';
-import { updateProfData } from '../services/api';
+import { getProfData } from '../api/profile-data';
+import { updateProfData } from '../api/profile-data';
 
 function Profile( { token }) {
     const [avatar, setAvatar] = useState(defaultProfile);

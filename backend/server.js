@@ -1,6 +1,7 @@
 import express from "express";
 import cors from "cors";
 import authRoute from "./routes/auth.js";
+import commonPhraseRoute from "./routes/common-phrases.js";
 import messagesRoute from "./routes/messages.js";
 import translateRoute from "./routes/translate.js";
 import profileRoute from './routes/profile.js';
@@ -13,6 +14,7 @@ app.use(express.json());
 
 // Routes
 app.use("/auth", authRoute);
+app.use("/common-phrases", commonPhraseRoute);
 app.use("/messages", messagesRoute);
 app.use("/translate", translateRoute);
 app.use("/profile", profileRoute);
