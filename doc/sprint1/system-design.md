@@ -198,6 +198,14 @@
 | **Responsibilities** | - Retrieve common phrases and categories <br> - Add common phrases and categories with validation and duplication prevention |
 | **Collaborators**    | - `CommonPhraseRepository` <br> - `ExistsError`                                                                              |
 
+|                      | OpenRouter Service (`OpenRouterService.js`)                                                                                 |
+| -------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| **Class Name**       | OpenRouterService                                                                                                            |
+| **Parent Class**     | None                                                                                                                         |
+| **Subclasses**       | None                                                                                                                         |
+| **Responsibilities** | - Initialize OpenRouter API client with API key <br> - Send text to OpenRouter API for gloss translation <br> - Return gloss translation results |
+| **Collaborators**    | - OpenRouter API (external) |
+
 ### 10. Errors (`backend/errors`)
 
 |                      | App Errors (`AppErrors.js`)                                                                                     |
@@ -221,10 +229,10 @@ When running the app, an internet connection is required for Supabase, OpenRoute
 - Frontend (React app) communicates with backend using REST API calls
 - Backend routes are implemented with Express.js and currently handle the following functionality:
   - Authentication: `/auth/register`, `/auth/login`, `/auth/google`
-  - Translation: `/translate` – converts input into gloss and returns video of signing
+  - Translation: `/translate` – returns video of signing (if common phrase) or gloss translation of input
   - Messages: `/messages` – save and retrieve the user’s past translations
   - Profile: `/profile` – update and retrieve profile data
-  - Common Phrases: `/common-phrases` – fetch predefined common phrases
+  - Common Phrases: `/common-phrases/categories`, `/categories/:category/phrases` – fetch predefined common phrase categories and phrases
 - Express routes forward requests to Controllers which use Services for database and OpenRouter API interaction
 - Backend responses are sent back to the frontend as JSON, and protected routes (such as /messages) require authentication tokens in request headers
 
