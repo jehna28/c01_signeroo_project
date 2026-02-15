@@ -1,19 +1,31 @@
 import jwt from "jsonwebtoken";
 import bcrypt from "bcrypt";
 import supabase from "../supabase.js";
-import fetch from "node-fetch"; // for fetching Google user info
+import fetch from "node-fetch";
 
 const JWT_SECRET = process.env.JWT_SECRET;
 
 class AuthController {
+
+  // ================= REGISTER =================
   static async register(req, res) {
     try {
-      const { username, password } = req.body;
+      const {
+        username,
+        password,
+        email,
+        firstname,
+        lastname,
+        region
+      } = req.body;
 
-      if (!username || !password) {
-        return res.status(400).json({ error: "Username and password are required" });
+      if (!username || !password || !email || !firstname || !lastname || !region) {
+        return res.status(400).json({
+          error: "All fields are required"
+        });
       }
 
+      // Check username exists
       const { data: existingUser } = await supabase
         .from("users")
         .select("id")
@@ -24,6 +36,17 @@ class AuthController {
         return res.status(409).json({ error: "Username already exists" });
       }
 
+      // Check email exists
+      const { data: existingEmail } = await supabase
+        .from("users")
+        .select("id")
+        .eq("email", email)
+        .maybeSingle();
+
+      if (existingEmail) {
+        return res.status(409).json({ error: "Email already registered" });
+      }
+
       const hashedPassword = await bcrypt.hash(password, 10);
 
       const { data: user, error } = await supabase
@@ -31,22 +54,32 @@ class AuthController {
         .insert({
           username,
           password: hashedPassword,
-          auth_provider: "local",
+          email,
+          firstname,
+          lastname,
+          region,
+          auth_provider: "local"
         })
-        .select("id, username")
+        .select("id, username, email, firstname, lastname, region")
         .single();
 
       if (error) throw error;
 
-      const token = jwt.sign(user, JWT_SECRET, { expiresIn: "24h" });
+      const token = jwt.sign(
+        { id: user.id, username: user.username },
+        JWT_SECRET,
+        { expiresIn: "24h" }
+      );
 
       res.status(201).json({ user, token });
+
     } catch (err) {
       console.error(err);
       res.status(500).json({ error: "Registration failed" });
     }
   }
 
+  // ================= LOCAL LOGIN =================
   static async login(req, res) {
     try {
       const { username, password } = req.body;
@@ -77,19 +110,30 @@ class AuthController {
       );
 
       res.json({
-        user: { id: user.id, username: user.username },
+        user: {
+          id: user.id,
+          username: user.username,
+          email: user.email,
+          firstname: user.firstname,
+          lastname: user.lastname,
+          region: user.region
+        },
         token,
       });
+
     } catch (err) {
       console.error(err);
       res.status(500).json({ error: "Login failed" });
     }
   }
 
+  // ================= GOOGLE LOGIN =================
   static async googleLogin(req, res) {
     try {
-      const { tokenId } = req.body; // Google ID token from frontend
-      if (!tokenId) return res.status(400).json({ error: "Token is required" });
+      const { tokenId } = req.body;
+      if (!tokenId) {
+        return res.status(400).json({ error: "Token is required" });
+      }
 
       // Verify token with Google
       const googleRes = await fetch(
@@ -102,37 +146,39 @@ class AuthController {
       }
 
       const email = googleUser.email;
-      const username = googleUser.name || email.split("@")[0];
+      const firstname = googleUser.given_name || "";
+      const lastname = googleUser.family_name || "";
+      const username =
+        googleUser.name?.replace(/\s+/g, "").toLowerCase() ||
+        email.split("@")[0];
 
       // Check if user exists
-      let { data: user, error } = await supabase
-        .schema("coredevs")
+      let { data: user } = await supabase
         .from("users")
         .select("*")
         .eq("email", email)
-        .single();
+        .maybeSingle();
 
+      // If not → create
       if (!user) {
-        // Create user if doesn't exist
-        const { data: newUser, error: insertError } = await supabase
-          .schema("coredevs")
+        const { data: newUser, error } = await supabase
           .from("users")
-          .insert([
-            {
-              username,
-              email,
-              auth_provider: "google",
-              password: null
-            }
-          ])
+          .insert({
+            username,
+            email,
+            firstname,
+            lastname,
+            region: null,
+            auth_provider: "google",
+            password: null
+          })
           .select()
           .single();
 
-        if (insertError) throw insertError;
+        if (error) throw error;
         user = newUser;
       }
 
-      // Generate JWT
       const token = jwt.sign(
         { id: user.id, username: user.username },
         JWT_SECRET,
@@ -140,8 +186,15 @@ class AuthController {
       );
 
       res.status(200).json({
-        message: "Login with Google successful!",
-        user: { id: user.id, username: user.username, email: user.email },
+        message: "Google login successful",
+        user: {
+          id: user.id,
+          username: user.username,
+          email: user.email,
+          firstname: user.firstname,
+          lastname: user.lastname,
+          region: user.region
+        },
         token
       });
 
