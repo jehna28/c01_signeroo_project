@@ -79,7 +79,7 @@
 | **Responsibilities** | - Represent a common phrase domain entity <br> - Store phrase, category, and video URL |
 | **Collaborators** | None |
 
-### Repositories (`backend/repositories`)
+### 7. Repositories (`backend/repositories`)
 
 | | Common Phrase Repository (`CommonPhraseRepository.js`) |
 |---|---|
@@ -89,7 +89,7 @@
 | **Responsibilities** | - Persist and retrieve categories and phrases <br> - Convert DB rows to domain objects <br> - Fetch public URLs for stored videos <br> |
 | **Collaborators** | - Supabase client <br> - Supabase storage <br> - `CommonPhrase` <br> - `NotFoundError` <br> - `DatabaseError` |
 
-### 7. Routes (`backend/routes`)
+### 8. Routes (`backend/routes`)
 
 | | Translate Routes (`translate.js`) |
 |---|---|
@@ -107,7 +107,7 @@
 | **Responsibilities** | - Register category/phrase endpoints <br> - Wire controller and service dependencies |
 | **Collaborators** | - Express Router <br> - `CommonPhraseController` <br> - `CommonPhraseService` <br> - `CommonPhraseRepository` |
 
-### 8. Services (`backend/services`)
+### 9. Services (`backend/services`)
 
 | | Translation Service (`TranslationService.js`) |
 |---|---|
@@ -125,7 +125,7 @@
 | **Responsibilities** | - Retrieve common phrases and categories <br> - Add common phrases and categories with validation and duplication prevention |
 | **Collaborators** | - `CommonPhraseRepository` <br> - `ExistsError` |
 
-### 9. Errors (`backend/errors`)
+### 10. Errors (`backend/errors`)
 
 | | App Errors (`AppErrors.js`) |
 |---|---|
