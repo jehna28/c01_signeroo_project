@@ -98,13 +98,13 @@
 | **Responsibilities**     | - Renders the main Profile page layout <br> - Displays information of the currently logged-in user <br> - Allows the user to update and store profile details including firstname, lastname, region, and avatar. <br> - Provide access to support page via a help icon <br> - (Future Enhancement) Provide users access to the Saved Translations page to view and replay their saved translations. <br> - (Future Enhancement) Redirect users to a page to change their password|
 | **Collaborators**        | - `App` <br> -`profile-data` <br> - `Support`                                                                                        |
 
+
 |                          | Guest User (`GuestUser.jsx`)                                                                                         |
 | ------------------------ | ---------------------------------------------------------------------------------------------------------------------------- |
 | **Class/Component Name** | Profile                                                                                                                  |
 | **Parent Class**         | None                                                                                                                         |
 | **Subclasses**           | None                                                                                                                         |
-| **Responsibilities**     | - Displays a heading and description encouraging the user to try the app demo without signing in
- <br> - Renders the Common Phrases component. <br> - Provides a Link to Registration page for full app experience.|
+| **Responsibilities**     | - Displays a heading and description encouraging the user to try the app demo without signing in <br> - Renders the Common Phrases component. <br> - Provides a Link to Registration page for full app experience.|
 | **Collaborators**        | - `App` <br> -`React Router (Link)` <br> - `Common Phrases Component`                                                                                        |
 
 
