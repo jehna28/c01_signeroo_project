@@ -55,7 +55,8 @@
 - Visual cues to indicate an active microphone
 - Re-record messages to fix mistakes 
 - Cancel a recording to stop the translation process
-- Pause recording and then continue when desired 
+- Pause recording and then continue when desired
+  
 These features were excluded this sprint as it is a more complex form of user input, and we choose text input for this sprint already.
 
 2. The feature to access the help page for support on how to use the app was excluded as the team decided to focus on core functionality in the initial sprint. It was decided that the Help page should be developed after the main features are fully implemented so that the page reflects the functionality accurately. 
