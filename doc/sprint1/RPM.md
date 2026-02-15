@@ -78,6 +78,6 @@ As this is the first (initial) release, there were no bugs to include in this re
 **Dependencies and Limitations**
 - Supabase: Main database which stores users, messages, gloss, and cache.
 - Node / Express:  Backend runtime and web framework
-- OAuth Google: Alternative login and registration
+- OAuth Google: Alternative login and registration <br>
 - OpenRouter API: To access API for Text to Gloss conversion <br>
-One limitation of this release is that translations show up for only some common phrases whose videos are pre-recorded.
+<br> One limitation of this release is that translations show up for only some common phrases whose videos are pre-recorded.
