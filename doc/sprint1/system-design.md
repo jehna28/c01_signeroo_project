@@ -20,6 +20,14 @@
 | **Responsibilities**  | - Call backend endpoint to fetch categories of common phrases <br> - Call backend endpoint to fetch common phrases <br> - Parse JSON response |
 | **Collaborators**     | - `CommonPhraseController`                                                                                                                    |
 
+|                          | Profile API Client (`profile-data.js`)                                                                                                                         |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Class/Component Name** | profile-data                                                                                                                                                       |
+| **Parent Class**         | None                                                                                                                                                              |
+| **Subclasses**           | None                                                                                                                                                              |
+| **Responsibilities**     | - Store backend API base URL <br> - Send requests to `ProfileController` to update user profile information <br> - Send requests to get profile details for the logged-in user |
+| **Collaborators**        | - `ProfileController` <br> - `profile`                                                                                                              |
+
 ### 2. Components (`frontend/src/components`)
 
 |                          | Common Phrases (`CommonPhrases.jsx`)                                                                                         |
@@ -29,6 +37,22 @@
 | **Subclasses**           | None                                                                                                                         |
 | **Responsibilities**     | - Provide UI for interaction with common phrases <br> - Navigate to translation page on selecting common phrase to translate |
 | **Collaborators**        | - `CommonPhraseContext` <br> - `Translation`                                                                                 |
+
+|                          | Header (`Header.jsx`)                                                                                         |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------- |
+| **Class/Component Name** | Header                                                                                                                |
+| **Parent Class**         | None                                                                                                                         |
+| **Subclasses**           | None                                                                                                                         |
+| **Responsibilities**     | - Display navigation links to main pages (Support, Product, Demo, Contact, About) <br> - Display Login, Register links when the user is not logged in <br> - Display dashboard link and Logout button when the user is logged in <br> - Redirect guest users to Landing page <br> - Redirect logged-in users to Dashboard page
+| **Collaborators**        | - `App`   <br> - react-router-dom                                                                               |
+
+|                          | Footer (`Footer.jsx`)                                                                                         |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------- |
+| **Class/Component Name** | Footer                                                                                                               |
+| **Parent Class**         | None                                                                                                                         |
+| **Subclasses**           | None                                                                                                                         |
+| **Responsibilities**     | - Display quick navigation links to main pages (Support, Product, Contact, About) <br> - Redirect users to appropriate routes when quick links are clicked <br> - Logo link should redirect guest users to Landing page <br> - Logo link should redirect logged-in users to Dashboard <br> - (Future Enhancement) provide access to external social media pages (instagram, linkedin, facebook) via icons
+| **Collaborators**        | - `App`             <br> - react-router-dom                                                                     |
 
 ### 3. Context (`frontend/src/context`)
 
@@ -50,6 +74,22 @@
 | **Responsibilities**     | - Fetch translation for a given phrase <br> - Display signing video or gloss result <br> - Show loading state while fetching |
 | **Collaborators**        | - `translation` <br> - `Spinner` <br>                                                                                        |
 
+|                          | Landing Page (`Landing.jsx`)                                                                                         |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------- |
+| **Class/Component Name** | Landing                                                                                                                  |
+| **Parent Class**         | None                                                                                                                         |
+| **Subclasses**           | None                                                                                                                         |
+| **Responsibilities**     | - Renders the main Landing page layout <br> - Provide access to the Login page for users not signed in via a “Get Started” button |
+| **Collaborators**        | - `App` <br> -`Login`                                                                                        |
+
+|                          | Profile Page (`Profile.jsx`)                                                                                         |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------- |
+| **Class/Component Name** | Profile                                                                                                                  |
+| **Parent Class**         | None                                                                                                                         |
+| **Subclasses**           | None                                                                                                                         |
+| **Responsibilities**     | - Renders the main Profile page layout <br> - Displays information of the currently logged-in user <br> - Allows the user to update and store profile details including firstname, lastname, region, and avatar. <br> - Provide access to support page via a help icon <br> - (Future Enhancement) Provide users access to the Saved Translations page to view and replay their saved translations. <br> - (Future Enhancement) Redirect users to a page to change their password|
+| **Collaborators**        | - `App` <br> -`profile-data` <br> - `Support`                                                                                        |
+
 ### 5. Controllers (`backend/controllers`)
 
 |                      | Common Phrase Controller (`CommonPhraseController.js`)                                                                                                                                                                 |
@@ -67,6 +107,14 @@
 | **Subclasses**       | None                                                                                                                                                              |
 | **Responsibilities** | - Handle HTTP requests for translation <br> - Validate translation input <br> - Map service errors to HTTP responses <br> - Return translation results to clients |
 | **Collaborators**    | - `TranslationService` <br> - `NotFoundError`                                                                                                                     |
+
+|                      | Profile Controller (`ProfileController.js`)                                                                                                               |
+| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Class Name**       | ProfileController                                                                                                                                             |
+| **Parent Class**     | None                                                                                                                                                              |
+| **Subclasses**       | None                                                                                                                                                              |
+| **Responsibilities** | - Handle HTTP requests (path, get) for profile <br> - Get profile details for logged-in users from Supabase database <br> - Updates profile data directly in the database <br> - Handle API responses and errors |
+| **Collaborators**    | - Supabase <br> - `profile-data`                                                                                                                     |
 
 ### 6. Models (`backend/models`)
 
@@ -105,6 +153,14 @@
 | **Subclasses**       | None                                                                                                          |
 | **Responsibilities** | - Register category/phrase endpoints <br> - Wire controller and service dependencies                          |
 | **Collaborators**    | - Express Router <br> - `CommonPhraseController` <br> - `CommonPhraseService` <br> - `CommonPhraseRepository` |
+
+|                      | Profile Routes (`profile.js`)                                                                   |
+| -------------------- | ------------------------------------------------------------------------------------------------------------- |
+| **Module Name**      | profile                                                                                                |
+| **Parent Class**     | None                                                                                                          |
+| **Subclasses**       | None                                                                                                          |
+| **Responsibilities** | - Defines HTTP routes (patch, get) <br> - Applies authentication middleware to routes <br> - Sends requests to ProfileController                          |
+| **Collaborators**    | - Express Router <br> - authMiddleware <br> - `ProfileController` |
 
 ### 9. Services (`backend/services`)
 
