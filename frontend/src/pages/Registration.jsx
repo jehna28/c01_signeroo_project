@@ -1,15 +1,16 @@
-import { useState } from 'react';
-import { registerUser } from '../services/api';
+import { useState } from "react";
+import { registerUser } from "../api/auth";
+import { Link } from "react-router-dom";
 
-function Registration({ onRegistrationSuccess, onSwitchToLogin }) {
-  const [username, setUsername] = useState('');
-  const [password, setPassword] = useState('');
-  const [error, setError] = useState('');
+function Registration({ onRegistrationSuccess }) {
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setError('');
+    setError("");
     setLoading(true);
 
     try {
@@ -26,7 +27,7 @@ function Registration({ onRegistrationSuccess, onSwitchToLogin }) {
     <div className="flex items-center justify-center min-h-screen bg-gray-100">
       <div className="w-full max-w-md bg-white shadow-md rounded-lg p-8">
         <h2 className="text-2xl font-bold text-center mb-6">Register</h2>
-        
+
         {error && (
           <div className="mb-4 p-3 bg-red-100 border border-red-400 text-red-700 rounded">
             {error}
@@ -67,18 +68,18 @@ function Registration({ onRegistrationSuccess, onSwitchToLogin }) {
             disabled={loading}
             className="w-full bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded-lg transition duration-200 disabled:opacity-50"
           >
-            {loading ? 'Registering...' : 'Register'}
+            {loading ? "Registering..." : "Register"}
           </button>
         </form>
 
         <p className="text-center text-sm text-gray-600 mt-4">
-          Already have an account?{' '}
-          <button
-            onClick={onSwitchToLogin}
+          Already have an account?{" "}
+          <Link
+            to="/login"
             className="text-blue-500 hover:text-blue-600 font-medium"
           >
             Login
-          </button>
+          </Link>
         </p>
       </div>
     </div>
