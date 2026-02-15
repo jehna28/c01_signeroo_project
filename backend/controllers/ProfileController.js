@@ -8,7 +8,7 @@ class ProfileController {
             const { data, error } = await supabase
                 .schema('coredevs')
                 .from('users')
-                .select('firstname, lastname, region, password, email, profile_pic')
+                .select('firstname, lastname, region, email, profile_pic')
                 .eq('id', userId)
                 .single();
 
@@ -31,7 +31,8 @@ class ProfileController {
                 .schema('coredevs')
                 .from('users')
                 .update(updateDataObj)
-                .eq('id', userId);
+                .eq('id', userId)
+                .select('*');
 
             if (error) throw error;
             res.status(201).json(data);

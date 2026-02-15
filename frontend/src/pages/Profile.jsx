@@ -6,25 +6,68 @@ import defaultProfile from '../assets/default-profile.svg';
 import femaleProfile from '../assets/profile-photo.svg';
 import edit from '../assets/Edit.svg';
 import maleProfile from '../assets/male.PNG';
-import { getProfileData } from '../services/api';
-import { updateProfileInfo } from '../services/api';
+import { getProfData } from '../services/api';
+import { updateProfData } from '../services/api';
 
-
-function Profile() {
+function Profile( { token }) {
     const [avatar, setAvatar] = useState(defaultProfile);
     const [avatarMenuOpen, setAvatarMenuOpen] = useState(false);
-    const [firstName, setFirstName] = useState("Tooba");
-    const [lastName, setLastName] = useState("Jalal");
-    const [region, setRegion] = useState("Eastern Cape");
-    const [email, setEmail] = useState("toobajalal9@gmail.com");
-    const [password, setPassword] = useState("*********");
+    const [firstName, setFirstName] = useState("");
+    const [lastName, setLastName] = useState("");
+    const [region, setRegion] = useState("");
+    const [email, setEmail] = useState("");
+    const [password, setPassword] = useState("***");
     const [editFirstName, setEditFirstName] = useState(false);
     const [editLastName, setEditLastName] = useState(false);
     const [editRegion, setEditRegion] = useState(false);
-    const [editPassword, setEditPassword] = useState(false);
-        
+     
+    async function fetchDetails() {
+        const data = await getProfData(token);
+        setFirstName(data.firstname || "");
+        setLastName(data.lastname || "");
+        setRegion(data.region || "");
 
-    function displayRows(editField, setField, setEditField, field) {
+        setEmail(data.email || "not provided");
+        
+        if (data.profile_pic === "defaultProfile" || !data.profile_pic) {
+            setAvatar(defaultProfile);
+        } else if (data.profile_pic === "femaleProfile") {
+            setAvatar(femaleProfile);
+        } else if (data.profile_pic === "maleProfile") {
+            setAvatar(maleProfile);
+        } else {
+            setAvatar(defaultProfile);
+        }
+    }
+
+    useEffect(() => {
+        if (token) {
+            fetchDetails();
+        }
+    }, [token]);
+
+    async function updateData(updatedfield) {
+        try {
+            await updateProfData(token, updatedfield);
+            await fetchDetails();
+            setAvatarMenuOpen(false);
+        }
+        catch (err) {
+            console.error("error while storing updated profile info", err);
+        }
+    }
+
+    async function handleConfirm(setEditField, field, fieldName) {
+        try {
+            const updateObject = { [fieldName]: field };
+            await updateData(updateObject);
+            setEditField(false);
+        } catch (err) {
+            console.error("Error in handleConfirm:", err);
+        }
+    }
+
+    function displayRows(editField, setField, setEditField, field, fieldName) {
         if (editField) {
             return (
                 <div className='flex justify-between'> 
@@ -34,7 +77,7 @@ function Profile() {
                         onChange={(e) => setField(e.target.value)}
                         className="text-sm outline-none md:text-base text-gray-800 px-3 py-1"
                     />
-                    <button onClick={() => setEditField(false)} className='text-sm md:text-base text-white bg-[#2778aa] px-4 py-1 hover:bg-sky-800 rounded-lg'>
+                    <button onClick={() => handleConfirm(setEditField, field, fieldName)} className='text-sm md:text-base text-white bg-[#2778aa] px-4 py-1 hover:bg-sky-800 rounded-lg'>
                         Confirm
                     </button>
                 </div>
@@ -67,9 +110,9 @@ function Profile() {
                 {avatarMenuOpen && (
                     <div className='absolute inset-0 p-5 rounded-lg flex bg-blue-300 z-50 justify-center items-center' onClick={() => setAvatarMenuOpen(false)}>
                         <div className='flex flex-col p-8 md:p-0 items-center md:flex-row rounded-lg gap-5' onClick={(e) => e.stopPropagation()}>
-                            <img onClick={() => {setAvatar(defaultProfile); setAvatarMenuOpen(false)}} className='w-[90px] md:w-[180px]' src={defaultProfile} alt="Default Profile photo"></img>
-                            <img onClick={() => {setAvatar(femaleProfile); setAvatarMenuOpen(false)}} className='w-[120px] md:w-[250px]' src={femaleProfile} alt="Profile photo of female"></img>
-                            <img onClick={() => {setAvatar(maleProfile); setAvatarMenuOpen(false)}} className='w-[90px] md:w-[185px]' src={maleProfile} alt="Profile photo of female"></img>
+                            <img onClick={() => {updateData({ profile_pic : "defaultProfile"}); setAvatarMenuOpen(false)}} className='w-[90px] md:w-[180px]' src={defaultProfile} alt="Default Profile photo"></img>
+                            <img onClick={() => {updateData({ profile_pic : "femaleProfile"}); setAvatarMenuOpen(false)}} className='w-[120px] md:w-[250px]' src={femaleProfile} alt="Profile photo of female"></img>
+                            <img onClick={() => {updateData({ profile_pic : "maleProfile"}); setAvatarMenuOpen(false)}} className='w-[90px] md:w-[185px]' src={maleProfile} alt="Profile photo of female"></img>
                         </div>
                     </div>
                 )}
@@ -77,21 +120,21 @@ function Profile() {
                     <div className='flex flex-col gap-1'>
                         <p className='px-1'>First Name</p>
                         <div className="bg-white rounded-lg shadow-md p-1 w-full max-w-xl">
-                            {displayRows(editFirstName, setFirstName, setEditFirstName, firstName)}
+                            {displayRows(editFirstName, setFirstName, setEditFirstName, firstName, "firstname")}
                         </div>
                     </div>
 
                     <div className='flex flex-col gap-1'>
                         <p className='px-1'>Last Name</p>
                         <div className="bg-white rounded-lg shadow-md p-1 w-full max-w-xl">
-                            {displayRows(editLastName, setLastName, setEditLastName, lastName)}
+                            {displayRows(editLastName, setLastName, setEditLastName, lastName, "lastname")}
                         </div>
                     </div>
 
                     <div className='flex flex-col gap-1'>
                         <p className='px-1'>Region</p>
                         <div className="bg-white rounded-lg shadow-md p-1 w-full max-w-xl">
-                            {displayRows(editRegion, setRegion, setEditRegion, region)}
+                            {displayRows(editRegion, setRegion, setEditRegion, region, "region")}
                         </div>
                     </div>
                     
@@ -106,7 +149,10 @@ function Profile() {
                     <div className='flex flex-col gap-1'>
                         <p className='px-1'>Password</p>
                         <div className="bg-white rounded-lg shadow-md p-1 w-full max-w-xl">
-                            {displayRows(editPassword, setPassword, setEditPassword, password)}
+                            <div className='flex justify-between'>
+                                <p className="text-sm md:text-base text-gray-400 px-3 py-1">{password}</p>
+                                <img className='scale-85'src={edit}></img>
+                            </div>
                         </div>
                     </div>
                     
