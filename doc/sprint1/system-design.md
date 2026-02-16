@@ -373,3 +373,13 @@ When running the app, an internet connection is required for Supabase, OpenRoute
 ### Diagram
 
 ### Design Reasoning
+The system architecture follows a Four Tier Architecture which consists of the Client Tier, the Presentation Tier, the Application Tier, and the Data Tier. 
+This was chosen due to a number of reasons:
+1. Division of Responsibilities. Each layer has a specific role:
+     - Client tier allows user access through a browser
+     - Presentation tier manages the UI and communicates with APIs
+     - The application tier handles backend logic and requests
+     - The data tier manages database storage
+2. Due to modularity, each layer can be worked on independently and scaled on its own. This makes it ideal for large scale applications.
+3. Since each layer has a clear separation of responsibilities, changes to one tier have minimal effect on the other tiers. This makes the code maintainable and easy to update for future development. It also makes collaboration easier as different team members can work on different tiers. 
+4. This architecture also improves security because the data tier (which stores sensitive information) is separate from every other tier. So for example, it's not easily accessible from the presentation tier making it hard to compromise. 
