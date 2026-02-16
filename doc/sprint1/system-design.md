@@ -371,7 +371,7 @@ When running the app, an internet connection is required for Supabase, OpenRoute
 ## System Architecture
 
 ### Diagram
-![System Architecture Diagram](./SystemArchitecture.png)
+![System Architecture Diagram](./systemArchitecture.png)
 
 ### Design Reasoning
 The system architecture follows a Four Tier Architecture which consists of the Client Tier, the Presentation Tier, the Application Tier, and the Data Tier. 
