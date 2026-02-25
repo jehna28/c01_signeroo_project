@@ -9,6 +9,7 @@ import Header from "./components/Header";
 import Footer from "./components/Footer";
 import Profile from "./pages/Profile";
 import GuestUser from "./pages/GuestUser";
+import Translation from "./pages/Translation";
 
 function App() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
@@ -47,6 +48,7 @@ function App() {
         />
         {/* TODO: modify so the dashboard and text input page are only shown when logged in */}
         <Route path="/translate" exact element={<Dashboard />} />
+        <Route path="/translation/:phrase" element={<Translation />} />
         <Route path="/input-text" exact element={<TextInput token={token} />} />
         <Route path="/profile" exact element={<Profile token={token} />} />
         <Route path="/demo" exact element={<GuestUser />} />

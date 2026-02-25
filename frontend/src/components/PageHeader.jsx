@@ -1,10 +1,9 @@
-import { useState } from "react";
 import audioWaveImage from "../assets/audiowave.png";
 import userIcon from "../assets/user-icon.png";
 import helpIcon from "../assets/help-icon.png";
 import { Link } from "react-router-dom";
 
-function DashboardHeader() {
+function PageHeader({ title, subtitle }) {
   return (
     <>
       <div className="flex w-full items-center justify-between px-8 max-w-6xl mx-auto gap-x-16">
@@ -20,10 +19,10 @@ function DashboardHeader() {
         </div>
         <div className="flex flex-col items-center flex-1 mx-8">
           <h1 className="leading-normal font-bold text-6xl bg-gradient-to-r from-[#1666af] to-[#532789] bg-clip-text text-transparent text-center">
-            Signeroo
+            {title}
           </h1>
           <h2 className="italic font-medium text-[#083a66] mt-5 text-2xl text-center">
-            Record or type a short message and convert it into sign language!
+            {subtitle}
           </h2>
         </div>
         <div className="flex flex-col items-center flex-none w-32">
@@ -41,4 +40,4 @@ function DashboardHeader() {
   );
 }
 
-export default DashboardHeader;
+export default PageHeader;
