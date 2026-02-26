@@ -34,6 +34,7 @@ function TextInput({ token }) {
         <PageHeader
           title="Signeroo"
           subtitle="Type a message and convert it into sign language!"
+          isLoggedIn={true}
         />
         <div className="flex gap-10">
           <div className="max-w-xl">

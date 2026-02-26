@@ -10,6 +10,7 @@ function Dashboard() {
         <PageHeader
           title="Signeroo"
           subtitle="Record or type a short message and convert it into sign language!"
+          isLoggedIn={true}
         />
         <div className="grid grid-cols-3 w-full max-w-4xl gap-x-9">
           <h1 className=" font-medium italic text-[#083a66] text-4xl text-center max-w-xl">

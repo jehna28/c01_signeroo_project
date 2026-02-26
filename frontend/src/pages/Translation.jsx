@@ -4,7 +4,7 @@ import { translateMsg } from '../api/translation.js';
 import Spinner from '../components/Spinner.jsx';
 import PageHeader from '../components/PageHeader.jsx';
 
-function Translation() {
+function Translation({ isLoggedIn = false }) {
   const { phrase } = useParams();
   const navigate = useNavigate();
 
@@ -37,7 +37,9 @@ function Translation() {
       <div className="w-full mt-6">
         <PageHeader
           title="Signeroo"
-          subtitle="Generate Sign Language Output!"/>
+          subtitle="Generate Sign Language Output!"
+          isLoggedIn={isLoggedIn}
+        />
       </div>
       <div className="flex flex-col items-center gap-10">
         <p className="text-xl font-semibold text-gray-700 max-w-4xl break-words text-center">
@@ -53,7 +55,7 @@ function Translation() {
         </div>
           {!loading && (
             <button
-              onClick={() => navigate("/translate")}
+              onClick={() => navigate(-1)}
               className="w-72 rounded-xl bg-blue-950 text-white text-lg py-3 px-4 hover:opacity-90 cursor-pointer"
             >
               Translate Another Message →
