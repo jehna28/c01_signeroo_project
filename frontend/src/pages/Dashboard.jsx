@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import PageHeader from "../components/PageHeader";
 import CommonPhrases from "../components/CommonPhrases";
 import { Link } from "react-router-dom";
