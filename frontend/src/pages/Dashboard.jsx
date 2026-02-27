@@ -1,5 +1,4 @@
-import { useState } from "react";
-import DashboardHeader from "../components/DashboardHeader";
+import PageHeader from "../components/PageHeader";
 import CommonPhrases from "../components/CommonPhrases";
 import { Link } from "react-router-dom";
 
@@ -8,7 +7,11 @@ function Dashboard() {
   return (
     <div className="flex items-center justify-center min-h-screen bg-radial from-[#7ab9ea] to-[#cee2f2] py-10">
       <div className="flex flex-col justify-center items-center">
-        <DashboardHeader />
+        <PageHeader
+          title="Signeroo"
+          subtitle="Record or type a short message and convert it into sign language!"
+          isLoggedIn={true}
+        />
         <div className="grid grid-cols-3 w-full max-w-4xl gap-x-9">
           <h1 className=" font-medium italic text-[#083a66] text-4xl text-center max-w-xl">
             Press and Hold The Audio Icon to Start Recording
