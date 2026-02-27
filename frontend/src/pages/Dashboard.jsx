@@ -17,13 +17,13 @@ function Dashboard() {
             Press and Hold The Audio Icon to Start Recording
           </h1>
           <div className="flex justify-center">
-            <button
-              type="button"
-              className="cursor-pointer w-32 h-32 bg-[#c8e5ff] rounded-full "
+            <Link
+              to="/record"
+              className="cursor-pointer w-32 h-32 bg-[#c8e5ff] rounded-full flex items-center justify-center hover:scale-105 "
             >
               <span className="text-6xl">🎤</span>
               {/*TODO: find better microphone icon to replace this emoji..*/}
-            </button>
+            </Link>
           </div>
           <div className="flex flex-col justify-center items-center gap-5 w-70">
             <Link
