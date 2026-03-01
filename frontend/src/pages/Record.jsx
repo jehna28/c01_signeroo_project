@@ -1,24 +1,75 @@
 import PageHeader from "../components/PageHeader";
+import AudioCard from "../components/AudioCard";
 import { useNavigate } from "react-router-dom";
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 
 function Record() {
   const [isRecording, setIsRecording] = useState(false);
+  const [recordedURL, setRecordedURL] = useState("");
+
+  // references needed for recording audio
+  const mediaRecorderRef = useRef(null);
+  const mediaStreamRef = useRef(null);
+  const audioChunksRef = useRef([]);
 
   const navigate = useNavigate();
 
-  const toggleRecording = () => {
-    // TODO
-    isRecording ? setIsRecording(false) : setIsRecording(true);
+  const startRecording = async () => {
+    try {
+      // request mic permission and return mediastream
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      setIsRecording(true);
+      mediaStreamRef.current = stream;
+      // create mediarecorder object
+      mediaRecorderRef.current = new MediaRecorder(stream);
+      // push audio chunks into array
+      mediaRecorderRef.current.ondataavailable = (e) => {
+        if (e.data.size > 0) {
+          audioChunksRef.current.push(e.data);
+        }
+      };
+
+      mediaRecorderRef.current.onstop = () => {
+        // combine all chunks into one playable blob
+        const recordedBlob = new Blob(audioChunksRef.current, {
+          type: "audio/webm",
+        });
+        // create url that points to blob so browser can play it
+        const url = URL.createObjectURL(recordedBlob);
+        if (recordedURL) {
+          // clear old URLs from memory
+          URL.revokeObjectURL(recordedURL);
+        }
+        setRecordedURL(url);
+        // clear chunks so next recording starts fresh
+        audioChunksRef.current = [];
+      };
+      mediaRecorderRef.current.start();
+    } catch (error) {
+      console.log(error);
+    }
   };
 
-  const previewRecording = () => {
-    // TODO
-    navigate("/preview-recording");
+  const stopRecording = () => {
+    setIsRecording(false);
+    if (mediaRecorderRef.current) {
+      mediaRecorderRef.current.stop();
+      // stop all tracks/stop microphone fully
+      mediaStreamRef.current.getTracks().forEach((track) => track.stop());
+    }
+  };
+
+  const toggleRecording = () => {
+    if (isRecording) {
+      stopRecording();
+    } else {
+      startRecording();
+    }
   };
 
   const cancelRecording = () => {
-    // TODO
+    stopRecording(); // reuse existing safe cleanup logic
+    setRecordedURL("");
     navigate("/translate");
   };
 
@@ -31,18 +82,16 @@ function Record() {
           isLoggedIn={true} // recording feature is only for registered users
         />
       </div>
-      <div className="grid grid-cols-3 gap-6">
+      <div className="grid grid-cols-2 gap-6 w-full max-w-3xl">
         <button
           onClick={toggleRecording}
-          className={`cursor-pointer flex-1 rounded-xl text-white text-lg font-bold py-5 px-4 ${isRecording ? "bg-[#c7554d]" : "bg-linear-to-r from-[#6e41b6] to-[#1a6db3]"}`}
+          className={`cursor-pointer flex-1 rounded-xl text-white text-lg font-bold py-5 px-4 transition-all duration-300 ${
+            isRecording
+              ? "bg-[#c7554d] animate-bounce"
+              : "bg-linear-to-r from-[#6e41b6] to-[#1a6db3]"
+          }`}
         >
           {isRecording ? "Stop" : "Start"} Recording
-        </button>
-        <button
-          onClick={previewRecording}
-          className="cursor-pointer flex-1 rounded-xl bg-linear-to-r from-[#6e41b6] to-[#1a6db3] text-white text-lg font-bold py-5 px-4"
-        >
-          Preview Recording
         </button>
         <button
           onClick={cancelRecording}
@@ -51,6 +100,17 @@ function Record() {
           Cancel Recording
         </button>
       </div>
+      {recordedURL && !isRecording && (
+        <div className="flex flex-col  w-full max-w-3xl py-10">
+          <label className="block italic font-medium text-[#083a66] mb-2 text-2xl">
+            Your audio is recorded!
+          </label>
+          <AudioCard recordedURL={recordedURL} />{" "}
+          <button className="cursor-pointer flex-1 rounded-xl bg-linear-to-r from-[#6e41b6] to-[#1a6db3] text-white text-lg font-bold mt-5 py-5 px-4">
+            Convert to Editable Text!
+          </button>
+        </div>
+      )}
     </div>
   );
 }
