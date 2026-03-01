@@ -148,6 +148,7 @@ function Profile( { token }) {
                             </div>
                         </div>
                     </div>
+                    {/* ToDO: Implement password change functionality */}
                     <div className='flex flex-col gap-1'>
                         <p className='px-1'>Password</p>
                         <div className="bg-white rounded-lg shadow-md p-1 w-full max-w-xl">
