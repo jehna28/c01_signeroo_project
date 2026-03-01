@@ -2,7 +2,6 @@ import { useState } from "react";
 import DashboardHeader from "../components/DashboardHeader";
 import CommonPhrases from "../components/CommonPhrases";
 import { Link } from "react-router-dom";
-import { useNavigate } from "react-router-dom";
 
 function Dashboard() {
   const navigate = useNavigate();
