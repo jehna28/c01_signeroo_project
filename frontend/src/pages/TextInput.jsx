@@ -1,5 +1,5 @@
 import { useState } from "react";
-import TranslateHeader from "../components/DashboardHeader";
+import PageHeader from "../components/PageHeader";
 import { translateMsg, saveMsg } from "../api/translation";
 
 function TextInput({ token }) {
@@ -31,7 +31,11 @@ function TextInput({ token }) {
   return (
     <div className="flex items-center justify-center min-h-screen bg-radial from-[#7ab9ea] to-[#cee2f2] py-10">
       <div className="flex flex-col justify-center items-center">
-        <TranslateHeader />
+        <PageHeader
+          title="Signeroo"
+          subtitle="Type a message and convert it into sign language!"
+          isLoggedIn={true}
+        />
         <div className="flex gap-10">
           <div className="max-w-xl">
             <form onSubmit={handleSubmit}>
