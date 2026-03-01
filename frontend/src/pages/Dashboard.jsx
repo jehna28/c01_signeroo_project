@@ -2,8 +2,10 @@ import { useState } from "react";
 import DashboardHeader from "../components/DashboardHeader";
 import CommonPhrases from "../components/CommonPhrases";
 import { Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
 function Dashboard() {
+  const navigate = useNavigate();
   // TODO:modify styling to be consistent with landing page
   return (
     <div className="flex items-center justify-center min-h-screen bg-radial from-[#7ab9ea] to-[#cee2f2] py-10">
@@ -29,7 +31,7 @@ function Dashboard() {
             >
               Type Instead of Recording
             </Link>
-            <button
+            <button onClick={() => navigate("/saved-translations")}
               type="button"
               className="cursor-pointer w-full rounded-xl bg-linear-to-r from-[#6e41b6] to-[#1a6db3] text-white text-2xl font-bold py-2 px-4"
             >
