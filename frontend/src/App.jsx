@@ -11,6 +11,7 @@ import Profile from "./pages/Profile";
 import GuestUser from "./pages/GuestUser";
 import SavedTranslations from "./pages/SavedTranslations";
 import Translation from "./pages/Translation";
+import Record from "./pages/Record";
 
 function App() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
@@ -49,15 +50,19 @@ function App() {
         />
         {/* TODO: modify so the dashboard and text input page are only shown when logged in */}
         <Route path="/translate" exact element={<Dashboard />} />
-        <Route path="/translation/:phrase" element={<Translation isLoggedIn={isLoggedIn} />} />
+        <Route
+          path="/translation/:phrase"
+          element={<Translation isLoggedIn={isLoggedIn} />}
+        />
         <Route path="/input-text" exact element={<TextInput token={token} />} />
         <Route path="/profile" exact element={<Profile token={token} />} />
         <Route path="/demo" exact element={<GuestUser />} />
         <Route path="/saved-translations" exact element={<SavedTranslations token={token} />} />
+        <Route path="/record" exact element={<Record />} />
         {/* For any unset paths, show landing page by default (can be changed after) */}
         <Route path="*" element={<Landing />} />
       </Routes>
-      <Footer isLoggedIn={isLoggedIn}/>
+      <Footer isLoggedIn={isLoggedIn} />
     </>
   );
 }
