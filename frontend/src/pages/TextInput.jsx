@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import PageHeader from "../components/PageHeader";
 import { translateMsg, saveMsg } from "../api/translation";
 
@@ -27,7 +28,8 @@ function TextInput({ token }) {
     }
   };
 
-  // TODO: modify styling to be consistent with landing page
+  const navigate = useNavigate();
+
   return (
     <div className="flex items-center justify-center min-h-screen bg-radial from-[#7ab9ea] to-[#cee2f2] py-10">
       <div className="flex flex-col justify-center items-center">
@@ -61,6 +63,9 @@ function TextInput({ token }) {
                   Confirm Message and Convert to Sign Language!
                 </button>
                 <button
+                  onClick={() => {
+                    navigate("/record");
+                  }}
                   type="button"
                   className="cursor-pointer flex-1 rounded-xl bg-linear-to-r from-[#6e41b6] to-[#1a6db3] text-white text-lg font-bold py-2 px-4"
                 >
