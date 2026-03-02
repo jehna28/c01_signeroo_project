@@ -2,10 +2,12 @@ import PageHeader from "../components/PageHeader";
 import AudioCard from "../components/AudioCard";
 import { useNavigate } from "react-router-dom";
 import { useState, useEffect, useRef } from "react";
+import { convertToText } from "../api/speech";
 
 function Record() {
   const [isRecording, setIsRecording] = useState(false);
   const [recordedURL, setRecordedURL] = useState("");
+  const [audioBlob, setAudioBlob] = useState(null);
 
   // references needed for recording audio
   const mediaRecorderRef = useRef(null);
@@ -34,6 +36,8 @@ function Record() {
         const recordedBlob = new Blob(audioChunksRef.current, {
           type: "audio/webm",
         });
+        // save audio blob
+        setAudioBlob(recordedBlob);
         // create url that points to blob so browser can play it
         const url = URL.createObjectURL(recordedBlob);
         if (recordedURL) {
@@ -73,6 +77,14 @@ function Record() {
     navigate("/translate");
   };
 
+  const handleConvert = async () => {
+    if (!audioBlob) return;
+    // TODO FOR SPEECH-TO-TEXT: you can pass this blob to where you need it,
+    // i made a placeholder speech.js file you can take a look at
+    const transcript = await convertToText(audioBlob);
+    navigate("/input-text");
+  };
+
   return (
     <div className="flex flex-col items-center min-h-screen bg-radial from-[#7ab9ea] to-[#cee2f2] py-10">
       <div className="w-full mt-6">
@@ -106,7 +118,10 @@ function Record() {
             Your audio is recorded!
           </label>
           <AudioCard recordedURL={recordedURL} />{" "}
-          <button className="cursor-pointer flex-1 rounded-xl bg-linear-to-r from-[#6e41b6] to-[#1a6db3] text-white text-lg font-bold mt-5 py-5 px-4">
+          <button
+            onClick={handleConvert}
+            className="cursor-pointer flex-1 rounded-xl bg-linear-to-r from-[#6e41b6] to-[#1a6db3] text-white text-lg font-bold mt-5 py-5 px-4"
+          >
             Convert to Editable Text!
           </button>
         </div>
