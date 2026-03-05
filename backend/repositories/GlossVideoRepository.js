@@ -5,8 +5,7 @@ class GlossVideoRepository {
 
   // Returns public URL of signing video for a given gloss and language
   async fetchGlossVideoByLanguage(gloss, language) {
-    // const bucketName = `${language.toLowerCase()}-signs`;
-    const bucketName = "test"; // Mock bucket for testing
+    const bucketName = `${language.toLowerCase()}-signs`;
     const fileName = `${gloss.toLowerCase()}.webm`;
     
     // Check if file exists

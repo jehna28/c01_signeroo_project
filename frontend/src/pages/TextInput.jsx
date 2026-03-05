@@ -1,12 +1,15 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import PageHeader from "../components/PageHeader";
-import { translateMsg, saveMsg } from "../api/translation";
+import Spinner from "../components/Spinner";
+import { saveMsg } from "../api/translation";
+import { getTranslation } from "../services/translation.service";
 
 function TextInput({ token }) {
   const [text, setText] = useState("");
   const [emotion, setEmotion] = useState("");
   const [status, setStatus] = useState("");
+  const [loading, setLoading] = useState(false);
 
   const emotions = [
     { value: "Happy", emoji: "😀" },
@@ -19,12 +22,19 @@ function TextInput({ token }) {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setLoading(true);
     try {
-      const translatedRes = await translateMsg(text, emotion);
-      const gloss = translatedRes.gloss.split(/\s+/);
+      const translatedRes = await getTranslation(text, emotion);
+      const gloss = translatedRes.gloss;
       const savedRes = await saveMsg(text, gloss, emotion, token);
+
+      navigate("/translation", {
+        state: { videoUrl: translatedRes.videoUrl, text: text }
+      });
+
     } catch (err) {
-      setStatus(err.message);
+      setStatus("Your message was unable to be translated.");
+      setLoading(false);
     }
   };
 
@@ -97,6 +107,32 @@ function TextInput({ token }) {
           </div>
         </div>
       </div>
+      {loading && (
+        <div className="fixed inset-0 bg-gray-200/50 flex items-center justify-center z-50">
+          <div className="bg-white rounded-xl p-8 flex flex-col items-center gap-4">
+            <Spinner size="large" />
+            <p className="text-lg font-semibold text-gray-700">
+              Translating...
+            </p>
+          </div>
+        </div>
+      )}
+      {status && (
+        <div className="fixed inset-0 bg-gray-200/50 flex items-center justify-center z-50">
+          <div className="bg-white rounded-xl p-8 flex flex-col items-center gap-4 max-w-md w-full mx-4">
+            <p className="text-lg font-semibold text-gray-700 text-center">
+              {status}
+            </p>
+            <button
+              type="button"
+              onClick={() => setStatus("")}
+              className="rounded-xl bg-blue-950 text-white text-base py-2 px-4 hover:opacity-90 cursor-pointer"
+            >
+              Close
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

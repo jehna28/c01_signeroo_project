@@ -2,12 +2,16 @@ import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useContext } from 'react';
 import { CommonPhraseContext } from '../context/CommonPhraseContext.jsx';
+import Spinner from './Spinner.jsx';
+import { getTranslation } from '../services/translation.service.js';
 import '../styles/common-phrases.css';
 
 function CommonPhrases() {
   const navigate = useNavigate();
   const { categories, commonPhrases } = useContext(CommonPhraseContext);
   const [selectedCategory, setSelectedCategory] = useState(null);
+  const [loading, setLoading] = useState(false);
+  const [status, setStatus] = useState('');
 
 
   useEffect(() => {
@@ -18,9 +22,19 @@ function CommonPhrases() {
 
   const currentPhrases = commonPhrases[selectedCategory] || [];
 
-  const handlePhraseClick = (phrase) => {
-    console.log("Selected phrase:", phrase);
-    navigate(`/translation/${encodeURIComponent(phrase.phrase)}`);
+  const handlePhraseClick = async (phrase) => {
+    setLoading(true);
+    setStatus('');
+
+    try {
+      const translatedRes = await getTranslation(phrase.phrase);
+      navigate('/translation', {
+        state: { videoUrl: translatedRes.videoUrl, text: phrase.phrase }
+      });
+    } catch (err) {
+      setStatus('Your message was unable to be translated.');
+      setLoading(false);
+    }
   };
 
   return (
@@ -69,6 +83,32 @@ function CommonPhrases() {
         </div>
       </div>
       </div>
+      {loading && (
+        <div className="fixed inset-0 bg-gray-200/50 flex items-center justify-center z-50">
+          <div className="bg-white rounded-xl p-8 flex flex-col items-center gap-4">
+            <Spinner size="large" />
+            <p className="text-lg font-semibold text-gray-700">
+              Translating...
+            </p>
+          </div>
+        </div>
+      )}
+      {status && (
+        <div className="fixed inset-0 bg-gray-200/50 flex items-center justify-center z-50">
+          <div className="bg-white rounded-xl p-8 flex flex-col items-center gap-4 max-w-md w-full mx-4">
+            <p className="text-lg font-semibold text-gray-700 text-center">
+              {status}
+            </p>
+            <button
+              type="button"
+              onClick={() => setStatus('')}
+              className="rounded-xl bg-blue-950 text-white text-base py-2 px-4 hover:opacity-90 cursor-pointer"
+            >
+              Close
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

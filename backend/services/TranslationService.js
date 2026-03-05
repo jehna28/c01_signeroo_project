@@ -15,8 +15,7 @@ class TranslationService {
     if (commonPhrase)
       return { videoUrl: this.commonPhraseRepository.getVideoUrl(commonPhrase.videoUrl) };
 
-    //const llmResponse = await this.openRouterService.sendPrompt(text);
-    const llmResponse = "A B" // Mock response
+    const llmResponse = await this.openRouterService.sendPrompt(text);
 
     const glossSequence = llmResponse.split(/\s+/);
 
