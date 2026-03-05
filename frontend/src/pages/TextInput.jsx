@@ -3,8 +3,8 @@ import { useNavigate } from "react-router-dom";
 import PageHeader from "../components/PageHeader";
 import { translateMsg, saveMsg } from "../api/translation";
 
-function TextInput({ token }) {
-  const [text, setText] = useState("");
+function TextInput({ token, generatedMsg }) {
+  const [text, setText] = useState(generatedMsg || "");
   const [emotion, setEmotion] = useState("");
   const [status, setStatus] = useState("");
 
@@ -23,6 +23,7 @@ function TextInput({ token }) {
       const translatedRes = await translateMsg(text, emotion);
       const gloss = translatedRes.gloss.split(/\s+/);
       const savedRes = await saveMsg(text, gloss, emotion, token);
+      setText("");
     } catch (err) {
       setStatus(err.message);
     }
