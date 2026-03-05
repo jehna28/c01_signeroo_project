@@ -8,6 +8,8 @@ function Record() {
   const [isRecording, setIsRecording] = useState(false);
   const [recordedURL, setRecordedURL] = useState("");
   const [audioBlob, setAudioBlob] = useState(null);
+  const max_duration = 10000; // 10 seconds (in milliseconds)
+  const timeoutRef = useRef(null);
 
   // references needed for recording audio
   const mediaRecorderRef = useRef(null);
@@ -49,6 +51,9 @@ function Record() {
         audioChunksRef.current = [];
       };
       mediaRecorderRef.current.start();
+      timeoutRef.current = setTimeout(() => {
+        stopRecording();
+      }, max_duration);
     } catch (error) {
       console.log(error);
     }
@@ -60,6 +65,10 @@ function Record() {
       mediaRecorderRef.current.stop();
       // stop all tracks/stop microphone fully
       mediaStreamRef.current.getTracks().forEach((track) => track.stop());
+    }
+    if (timeoutRef.current) {
+      clearTimeout(timeoutRef.current);
+      timeoutRef.current = null;
     }
   };
 
