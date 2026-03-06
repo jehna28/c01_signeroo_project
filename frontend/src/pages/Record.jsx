@@ -91,7 +91,7 @@ function Record() {
     // TODO FOR SPEECH-TO-TEXT: you can pass this blob to where you need it,
     // i made a placeholder speech.js file you can take a look at
     const transcript = await convertToText(audioBlob);
-    navigate("/input-text");
+    navigate("/input-text", { state: { transcript } });
   };
 
   return (
