@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import PageHeader from "../components/PageHeader";
 import { translateMsg, saveMsg } from "../api/translation";
@@ -7,6 +7,12 @@ function TextInput({ token, generatedMsg }) {
   const [text, setText] = useState(generatedMsg || "");
   const [emotion, setEmotion] = useState("");
   const [status, setStatus] = useState("");
+
+  useEffect(() => {
+    if (generatedMsg) {
+      setText(generatedMsg);
+    }
+  }, [generatedMsg]);
 
   const emotions = [
     { value: "Happy", emoji: "😀" },

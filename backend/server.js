@@ -6,6 +6,7 @@ import messagesRoute from "./routes/messages.js";
 import translateRoute from "./routes/translate.js";
 import profileRoute from './routes/profile.js';
 import savedTranslationRoute from './routes/saved-translation.js';
+import speechRoute from "./routes/speech.js";
 
 const PORT = 3000;
 const app = express();
@@ -20,6 +21,7 @@ app.use("/messages", messagesRoute);
 app.use("/translate", translateRoute);
 app.use("/profile", profileRoute);
 app.use("/saved-translation", savedTranslationRoute);
+app.use("/speech", speechRoute);
 
 // Health check
 app.get("/health", (req, res) => {
