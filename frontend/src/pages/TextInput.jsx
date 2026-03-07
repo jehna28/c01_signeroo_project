@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import PageHeader from "../components/PageHeader";
 import LoadingDialog from "../components/LoadingDialog";
@@ -6,11 +6,17 @@ import StatusDialog from "../components/StatusDialog";
 import { saveMsg } from "../api/translation";
 import { getTranslation } from "../services/translation.service";
 
-function TextInput({ token }) {
-  const [text, setText] = useState("");
+function TextInput({ token, generatedMsg }) {
+  const [text, setText] = useState(generatedMsg || "");
   const [emotion, setEmotion] = useState("");
   const [status, setStatus] = useState("");
   const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    if (generatedMsg) {
+      setText(generatedMsg);
+    }
+  }, [generatedMsg]);
 
   const emotions = [
     { value: "Happy", emoji: "😀" },
@@ -28,6 +34,7 @@ function TextInput({ token }) {
       const translatedRes = await getTranslation(text, emotion);
       const gloss = translatedRes.gloss;
       const savedRes = await saveMsg(text, gloss, emotion, token);
+      setText("");
 
       navigate("/translation", {
         state: { videoUrl: translatedRes.videoUrl, text: text }
