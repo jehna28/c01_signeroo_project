@@ -4,7 +4,7 @@ import { pipeline } from 'stream/promises';
 
 class VideoAssetService {
 
-  // Downloads video from URL to outPath
+  // Downloads video from URL to outputPath
   async downloadVideo(url, outputPath) {
     const response = await fetch(url);
     if (!response.ok) {

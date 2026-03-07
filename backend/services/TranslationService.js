@@ -1,7 +1,6 @@
 class TranslationService {
 
-  constructor(commonPhraseRepository, openRouterService, glossVideoService,
-              stitchVideoService) {
+  constructor(commonPhraseRepository, openRouterService, glossVideoService, stitchVideoService) {
     this.commonPhraseRepository = commonPhraseRepository;
     this.openRouterService = openRouterService;
     this.glossVideoService = glossVideoService;

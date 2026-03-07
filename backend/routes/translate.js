@@ -5,7 +5,7 @@ import CommonPhraseRepository from "../repositories/CommonPhraseRepository.js";
 import OpenRouterService from "../services/OpenRouterService.js";
 import TranslationService from "../services/TranslationService.js";
 import GlossVideoService from "../services/GlossVideoService.js";
-import StitchingService from "../services/StitchVideoService.js";
+import StitchVideoService from "../services/StitchVideoService.js";
 import VideoAssetService from "../services/VideoAssetService.js"; 
 
 const router = express.Router();
@@ -18,7 +18,7 @@ const commonPhraseRepository = new CommonPhraseRepository();
 const openRouterService = new OpenRouterService();
 const videoAssetService = new VideoAssetService();
 const glossVideoService = new GlossVideoService(glossVideoRepository);
-const stitchVideoService = new StitchingService(glossVideoRepository, videoAssetService);
+const stitchVideoService = new StitchVideoService(glossVideoRepository, videoAssetService);
 const translationService = new TranslationService(commonPhraseRepository, openRouterService, glossVideoService, stitchVideoService);
 
 const translationController = new TranslationController(translationService);
