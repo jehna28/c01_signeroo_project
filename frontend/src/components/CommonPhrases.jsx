@@ -2,7 +2,8 @@ import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useContext } from 'react';
 import { CommonPhraseContext } from '../context/CommonPhraseContext.jsx';
-import Spinner from './Spinner.jsx';
+import LoadingDialog from './LoadingDialog.jsx';
+import StatusDialog from './StatusDialog.jsx';
 import { getTranslation } from '../services/translation.service.js';
 import '../styles/common-phrases.css';
 
@@ -83,32 +84,8 @@ function CommonPhrases() {
         </div>
       </div>
       </div>
-      {loading && (
-        <div className="fixed inset-0 bg-gray-200/50 flex items-center justify-center z-50">
-          <div className="bg-white rounded-xl p-8 flex flex-col items-center gap-4">
-            <Spinner size="large" />
-            <p className="text-lg font-semibold text-gray-700">
-              Translating...
-            </p>
-          </div>
-        </div>
-      )}
-      {status && (
-        <div className="fixed inset-0 bg-gray-200/50 flex items-center justify-center z-50">
-          <div className="bg-white rounded-xl p-8 flex flex-col items-center gap-4 max-w-md w-full mx-4">
-            <p className="text-lg font-semibold text-gray-700 text-center">
-              {status}
-            </p>
-            <button
-              type="button"
-              onClick={() => setStatus('')}
-              className="rounded-xl bg-blue-950 text-white text-base py-2 px-4 hover:opacity-90 cursor-pointer"
-            >
-              Close
-            </button>
-          </div>
-        </div>
-      )}
+      {loading && <LoadingDialog />}
+      <StatusDialog message={status} onClose={() => setStatus('')} />
     </div>
   );
 }
