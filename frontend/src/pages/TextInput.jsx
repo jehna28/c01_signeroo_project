@@ -71,12 +71,12 @@ function TextInput({ token, generatedMsg }) {
                 </button>
                 <button
                   onClick={() => {
-                    navigate("/record");
+                    navigate(-1);
                   }}
                   type="button"
                   className="cursor-pointer flex-1 rounded-xl bg-linear-to-r from-[#6e41b6] to-[#1a6db3] text-white text-lg font-bold py-2 px-4"
                 >
-                  Discard and Record Again
+                  Cancel and Discard Message
                 </button>
               </div>
             </form>

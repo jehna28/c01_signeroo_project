@@ -8,6 +8,7 @@ function Record() {
   const [isRecording, setIsRecording] = useState(false);
   const [recordedURL, setRecordedURL] = useState("");
   const [audioBlob, setAudioBlob] = useState(null);
+  const [errorMessage, setErrorMessage] = useState("");
   const max_duration = 10000; // 10 seconds (in milliseconds)
   const timeoutRef = useRef(null);
 
@@ -22,6 +23,7 @@ function Record() {
     try {
       // request mic permission and return mediastream
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      setErrorMessage("");
       setIsRecording(true);
       mediaStreamRef.current = stream;
       // create mediarecorder object
@@ -56,6 +58,18 @@ function Record() {
       }, max_duration);
     } catch (error) {
       console.log(error);
+      // display error message if mic cant be accessed
+      if (error.name === "NotAllowedError") {
+        setErrorMessage(
+          "Microphone permission was not granted. Please allow microphone access to record.",
+        );
+      } else if (error.name === "NotFoundError") {
+        setErrorMessage("No microphone was found on this device.");
+      } else {
+        setErrorMessage(
+          "An error occurred while trying to access your microphone.",
+        );
+      }
     }
   };
 
@@ -81,15 +95,13 @@ function Record() {
   };
 
   const cancelRecording = () => {
-    stopRecording(); // reuse existing safe cleanup logic
+    stopRecording();
     setRecordedURL("");
     navigate("/translate");
   };
 
   const handleConvert = async () => {
     if (!audioBlob) return;
-    // TODO FOR SPEECH-TO-TEXT: you can pass this blob to where you need it,
-    // i made a placeholder speech.js file you can take a look at
     const transcript = await convertToText(audioBlob);
     navigate("/input-text", { state: { transcript } });
   };
@@ -134,6 +146,11 @@ function Record() {
             Convert to Editable Text!
           </button>
         </div>
+      )}
+      {errorMessage && (
+        <p className="text-white text-center font-medium bg-[#c04848] rounded-lg p-2 max-w-80 mt-10">
+          {errorMessage}
+        </p>
       )}
     </div>
   );
