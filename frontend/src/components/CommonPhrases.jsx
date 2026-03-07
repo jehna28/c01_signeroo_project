@@ -73,7 +73,7 @@ function CommonPhrases() {
               <button
                 key={phrase.phrase}
                 onClick={() => handlePhraseClick(phrase)}
-                className="border-2 border-sky-600 rounded-lg p-3 bg-white hover:border-cyan-400 cursor-pointer group"
+                className="border-2 border-sky-600 rounded-lg p-3 min-w-38.5 bg-white hover:border-cyan-400 cursor-pointer group"
               >
                 <p className="font-semibold text-blue-950 text-base group-hover:text-cyan-400">
                   {phrase.phrase}
