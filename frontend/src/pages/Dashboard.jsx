@@ -16,7 +16,7 @@ function Dashboard() {
         />
         <div className="grid grid-cols-3 w-full max-w-4xl gap-x-9">
           <h1 className=" font-medium italic text-[#083a66] text-4xl text-center max-w-xl">
-            Press and Hold The Audio Icon to Start Recording
+            Click the Microphone to Start Recording
           </h1>
           <div className="flex justify-center">
             <Link
@@ -34,7 +34,8 @@ function Dashboard() {
             >
               Type Instead of Recording
             </Link>
-            <button onClick={() => navigate("/saved-translations")}
+            <button
+              onClick={() => navigate("/saved-translations")}
               type="button"
               className="cursor-pointer w-full rounded-xl bg-linear-to-r from-[#6e41b6] to-[#1a6db3] text-white text-2xl font-bold py-2 px-4"
             >
