@@ -13,6 +13,7 @@ Signeroo is a full-stack application developed in collaboration with Deaftouch t
 - npm (comes with Node.js)
 - Supabase (Project Dashboard can be viewed through browser)
 - OpenRouter Account (to obtain API Key for LLM)
+- Docker
 
 ### Setup
 
@@ -30,16 +31,15 @@ cd term-group-project-c01-coredevs
 # Change to backend directory
 cd backend
 
-# Install dependencies
-npm install
-
 # Setup environment variables
 # See .env.example for more instructions
 cp .env.example .env
 
 # Run backend server for development
 # Hosted on http://localhost:3000
-npm run dev
+# Remove --build to avoid rebuilding image
+# Use docker-compose down to stop + remove container
+docker-compose up --build
 ```
 
 3. Setup frontend:
@@ -84,8 +84,8 @@ Jira is the primary tool we are using to track tickets on features, bug reports,
 - __Responsibilities__: Capture speech or text inputs, allow for text-editing and emotion selection, send inputs to the backend for processing, display translated sign language output
 
 ### Backend (API Layer) ###
-- __Tech__: Node.js, Express.js, Render, OpenRouter, Deepgram
-- __Responsibilities__: Manage users and saved messages, receive input from front-end, transcribe audio recordings to text using Deepgram, call LLM through OpenRouter to convert to gloss, validate gloss output against supported signs, return ordered sign sequence and gloss to frontend
+- __Tech__: Node.js, Express.js, Render, OpenRouter, Deepgram, FFmpeg
+- __Responsibilities__: Manage users and saved messages, receive input from front-end, transcribe audio recordings to text using Deepgram, call LLM through OpenRouter to convert to gloss, validate gloss output against supported signs, create video of translation through FFmpeg, return gloss sequence and video to frontend
 
 ### Database & User Authorization ###
 - __Tech__: Supabase Auth, PostgreSQL database hosted on Supabase

@@ -50,13 +50,13 @@ class CommonPhraseRepository {
   }
 
   // Fetch url of signing from storage
-  getVideoUrl(videoFileName) {
+  getVideoUrl(videoFileName, language = 'SASL') {
     if (!videoFileName)
       throw new NotFoundError("Phrase does not have a signing video");
 
     const { data } = supabase
       .storage
-      .from('common-phrases')
+      .from(`${language.toLowerCase()}-signs`)
       .getPublicUrl(videoFileName);
 
     if (!data || !data.publicUrl)
