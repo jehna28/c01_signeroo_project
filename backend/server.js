@@ -5,6 +5,7 @@ import commonPhraseRoute from "./routes/common-phrases.js";
 import messagesRoute from "./routes/messages.js";
 import translateRoute from "./routes/translate.js";
 import profileRoute from './routes/profile.js';
+import savedTranslationRoute from './routes/saved-translation.js';
 import speechRoute from "./routes/speech.js";
 
 const PORT = 3000;
@@ -19,6 +20,7 @@ app.use("/common-phrases", commonPhraseRoute);
 app.use("/messages", messagesRoute);
 app.use("/translate", translateRoute);
 app.use("/profile", profileRoute);
+app.use("/saved-translation", savedTranslationRoute);
 app.use("/speech", speechRoute);
 
 // Health check

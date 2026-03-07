@@ -9,6 +9,7 @@ import Header from "./components/Header";
 import Footer from "./components/Footer";
 import Profile from "./pages/Profile";
 import GuestUser from "./pages/GuestUser";
+import SavedTranslations from "./pages/SavedTranslations";
 import Translation from "./pages/Translation";
 import Record from "./pages/Record";
 
@@ -57,6 +58,7 @@ function App() {
         <Route path="/input-text" exact element={<TextInput token={token} generatedMsg={location.state?.transcript || ""}  />} />
         <Route path="/profile" exact element={<Profile token={token} />} />
         <Route path="/demo" exact element={<GuestUser />} />
+        <Route path="/saved-translations" exact element={<SavedTranslations token={token} />} />
         <Route path="/record" exact element={<Record />} />
         {/* For any unset paths, show landing page by default (can be changed after) */}
         <Route path="*" element={<Landing />} />
