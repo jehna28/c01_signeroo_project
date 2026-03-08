@@ -36,7 +36,7 @@ class TranslationHandler {
       return this.nextHandler.handle(result);
     }
     
-    // End of chain - return whatever we have
+    // End of chain
     return result;
   }
 

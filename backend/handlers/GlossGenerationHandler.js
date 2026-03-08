@@ -16,12 +16,8 @@ class GlossGenerationHandler extends TranslationHandler {
     }
     
     try {
-      // In production, uncomment the real LLM call
-      // const llmResponse = await this.openRouterService.sendPrompt(request.text);
-      // const glossSequence = llmResponse.split(/\s+/);
-      
-      // For now, use mock response as in your current code
-      const glossSequence = ['HELLO', 'WORLD']; // Replace with actual LLM call when ready
+      const llmResponse = await this.openRouterService.sendPrompt(request.text);
+      const glossSequence = llmResponse.split(/\s+/);
       
       console.log('Generated gloss sequence:', glossSequence);
       
@@ -32,10 +28,6 @@ class GlossGenerationHandler extends TranslationHandler {
       };
     } catch (error) {
       console.error('Gloss generation failed:', error);
-      // In chain of responsibility, you could either:
-      // 1. Throw error (breaks chain)
-      // 2. Return with error flag (lets next handler decide)
-      // 3. Return with default/empty gloss
       return {
         ...request,
         error: 'Failed to generate gloss',
