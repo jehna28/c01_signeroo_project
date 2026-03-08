@@ -1,5 +1,19 @@
 import TranslationHandler from './TranslationHandler.js';
 
+/**
+ * CHAIN OF RESPONSIBILITY - Concrete Handler
+ * 
+ * Role: First handler in the chain. Checks if the input text matches any
+ * pre-defined common phrases that have direct video translations.
+ * 
+ * Why this order:
+ * Common phrases are the fastest to process and should be handled first
+ * for optimization and avoiding unnecessary LLM calls.
+ * 
+ * If this handler can process the request (common phrase found), it stops
+ * the chain by returning completed: true. Otherwise, it passes the request
+ * to the next handler (GlossGenerationHandler).
+ */
 class CommonPhraseHandler extends TranslationHandler {
   constructor(commonPhraseRepository) {
     super();
@@ -17,13 +31,13 @@ class CommonPhraseHandler extends TranslationHandler {
       return {
         ...request,
         videoUrl: this.repository.getVideoUrl(commonPhrase.videoUrl),
-        completed: true, // Signal that chain should stop here
+        completed: true,
         handledBy: 'CommonPhraseHandler'
       };
     }
     
     console.log('Not a common phrase, passing to next handler...');
-    // Pass through unchanged, chain continues
+    // Chain continues
     return request;
   }
 }

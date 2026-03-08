@@ -1,5 +1,21 @@
 import TranslationHandler from './TranslationHandler.js';
 
+/**
+ * CHAIN OF RESPONSIBILITY - Concrete Handler
+ * 
+ * Role: Final handler in the chain. Stitches multiple video segments
+ * into a single video using FFmpeg and uploads the result.
+ * 
+ * Why this order:
+ * Only executes when multiple gloss videos need to be combined into one.
+ * It is the last step after all videos have been fetched and is responsible 
+ * for producing the final output.
+ * 
+ * Extensibility:
+ * The stitching logic is encapsulated here, making it easy to:
+ * - Replace FFmpeg with another video processing library
+ * - Add transitions between videos
+ */
 class VideoStitchHandler extends TranslationHandler {
   constructor(stitchVideoService, glossVideoService) {
     super();

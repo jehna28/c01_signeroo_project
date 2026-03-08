@@ -1,6 +1,20 @@
 import TranslationHandler from './TranslationHandler.js';
 import { NotFoundError } from '../errors/AppErrors.js';
 
+/**
+ * CHAIN OF RESPONSIBILITY - Concrete Handler
+ * 
+ * Role: Third handler in the chain. Fetches video URLs for each gloss
+ * from Supabase storage.
+ * 
+ * Two paths:
+ * 1. Single gloss: Fetches video and completes the chain immediately
+ * 2. Multiple glosses: Fetches all videos and passes to next handler for stitching
+ * 
+ * Error handling:
+ * If any gloss video is missing, throws appropriate error to inform the user
+ * which specific signs are not yet available.
+ */
 class VideoFetchHandler extends TranslationHandler {
   constructor(glossVideoService) {
     super();
@@ -31,7 +45,7 @@ class VideoFetchHandler extends TranslationHandler {
         return {
           ...request,
           videoUrl,
-          completed: true, // Chain complete
+          completed: true,
           handledBy: 'VideoFetchHandler'
         };
       } else {
