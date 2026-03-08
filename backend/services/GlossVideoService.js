@@ -8,8 +8,7 @@ class GlossVideoService {
 
   // Fetch the signing video URL for a given gloss and language
   async fetchGlossVideo(gloss, language = 'SASL') {
-    return await this.glossVideoRepository
-                     .fetchGlossVideoByLanguage(gloss, language);
+    return await this.glossVideoRepository.fetchGlossVideoByLanguage(gloss, language);
   }
 
   // Fetch signing videos for multiple glosses
