@@ -1,6 +1,5 @@
 import { OpenRouter } from "@openrouter/sdk";
 
-// TODO prompt engineering for better output
 const SYSTEM_PROMPT = `You are a South African Sign Language (SASL) linguistics expert 
 specializing in gloss translation. Your task is to convert English text into SASL gloss 
 following these strict rules:
