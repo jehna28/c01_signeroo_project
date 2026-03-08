@@ -1,20 +1,9 @@
-/**
- * Translation Service that uses the Chain of Responsibility pattern
- * Delegates translation processing to the handler chain
- */
 class TranslationService {
-  
+
   constructor(translationChain) {
     this.translationChain = translationChain;
   }
 
-  /**
-   * Translate text to sign language video using the handler chain
-   * @param {string} text - The text to translate
-   * @param {string} emotion - Optional emotion for the translation
-   * @param {string} language - Target sign language (default: 'SASL')
-   * @returns {Promise<Object>} Translation result with gloss and videoUrl
-   */
   async translatePhrase(text, emotion, language = 'SASL') {
     console.log('Starting translation request for:', text);
     

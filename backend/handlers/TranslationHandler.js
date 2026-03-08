@@ -26,21 +26,11 @@ class TranslationHandler {
     this.nextHandler = null;
   }
 
-  /**
-   * Set the next handler in the chain
-   * @param {TranslationHandler} handler - The next handler
-   * @returns {TranslationHandler} The next handler
-   */
   setNext(handler) {
     this.nextHandler = handler;
     return handler;
   }
 
-  /**
-   * Handle the request or pass it to the next handler
-   * @param {Object} request - The request object containing translation data
-   * @returns {Promise<Object>} The response with translation results
-   */
   async handle(request) {
     // Process the request
     const result = await this.process(request);
@@ -59,11 +49,6 @@ class TranslationHandler {
     return result;
   }
 
-  /**
-   * Process method to be implemented by concrete handlers
-   * @param {Object} request - The request object
-   * @returns {Promise<Object>} The processed request
-   */
   async process(request) {
     throw new Error('process() method must be implemented by concrete handlers');
   }
