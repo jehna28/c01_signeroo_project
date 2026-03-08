@@ -37,26 +37,39 @@ Release Name: Release 1
 ### Included Features
 
 1. **Recording:**
-    a. Users are able to record a short message (10 seconds maximum) using their device microphone so that they’re able to easily and naturally give their input. The time limit is set to prevent overly long messages. 
+
+    a. Users are able to record a short message (10 seconds maximum) using their device microphone so that they’re able to easily and naturally give their input. The time limit is set to prevent overly long messages.
+    
     b. An error message is shown if microphone access is not allowed so that there is clarity for the user
+
     c. Once successfully recorded, user is able to play their recording for review so that they can cancel proceeding with the recording and go back if they’re not satisfied
   
-2. **Speech to Text Conversion:**
+3. **Speech to Text Conversion:**
+
      a. User is able to convert their recording to text so that they are able to review their input and see a text version of their recording
+
      b. The converted text is editable to allow the user to modify and improve their message input
 
-3. **Text to Gloss Conversion:**
+5. **Text to Gloss Conversion:**
+
    Please note that this functionality was implemented in the last sprint, but for this sprint, we refined the prompts further for better, more accurate results.
+
    a. Submitted input text is translated to SASL gloss and stored with the corresponding message in the database. This is important as the final SASL translations correspond to the gloss generated at this stage of the process.
 
-4. **Play SASL Translation:**
+7. **Play SASL Translation:**
+
    a. Once a user submits the input message (and it's converted to gloss in the backend only), a SASL translation is displayed in video format. For this sprint, this video is made up of multiple individual videos merged together in a sequence. This feature provides users with a visual sign language interpretation of the gloss.
+
    b. If the app is not able to generate a translation due to any limitations, a popup message is shown to communicate this to the user so that the user is not confused and there is clarity.
+
    Note: An SASL translation will be generated and displayed for only a limited number of user inputs for this sprint due to limitations in the database. We are in the process of working with the founder to properly set up the database to improve this functionality.
 
-5. **List Saved Translations:** 
+9. **List Saved Translations:** 
+
     a. Users are able to view a list of their translations for the past 24 hours through their profile page so that they can easily come back to their previous messages for quick translations.
+
     b. Users are able to save a given translation for longer than 24 hours by pressing the save button so that they don’t lose a translation that they want to keep for reasons like frequent use.
+
     Note: For this sprint, the list of saved translations only shows a preview of input text and the date that the translation was requested. The user is not able to play the SASL translation for a saved translation or delete saved translations yet. 
 
 
