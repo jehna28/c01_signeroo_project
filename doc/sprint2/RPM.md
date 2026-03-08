@@ -1,6 +1,6 @@
 # Release Plan
 
-Release Name: Release 1
+Release Name: Release 2
 
 ## Release Objectives
 
