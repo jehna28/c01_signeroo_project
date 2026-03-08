@@ -1,4 +1,3 @@
-// backend/factories/TranslationChainFactory.js
 import CommonPhraseHandler from '../handlers/CommonPhraseHandler.js';
 import GlossGenerationHandler from '../handlers/GlossGenerationHandler.js';
 import VideoFetchHandler from '../handlers/VideoFetchHandler.js';
