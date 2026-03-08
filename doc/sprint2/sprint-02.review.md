@@ -15,7 +15,6 @@
 ### Decisions That Did Not Turn Out as Well as We Hoped
 
 1. **Uneven distribution of work near the end of the sprint** – Some tasks took longer than initially expected, which resulted in a few team members completing multiple tasks close to the end of sprint. More frequent progress check-ins during the sprint could help redistribute work earlier if needed.
-
 2. **Some pull requests became larger than expected before review** – In some cases, features were developed for an extended period before opening a PR. This resulted in larger code changes that were harder to review thoroughly. Creating smaller and more frequent PRs could improve reviews in future iterations.
 
 ### Planned Changes
