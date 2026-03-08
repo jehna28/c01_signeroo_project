@@ -3,6 +3,7 @@
  * Delegates translation processing to the handler chain
  */
 class TranslationService {
+  
   constructor(translationChain) {
     this.translationChain = translationChain;
   }

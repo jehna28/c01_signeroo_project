@@ -1,12 +1,22 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import PageHeader from "../components/PageHeader";
-import { translateMsg, saveMsg } from "../api/translation";
+import LoadingDialog from "../components/LoadingDialog";
+import StatusDialog from "../components/StatusDialog";
+import { saveMsg } from "../api/translation";
+import { getTranslation } from "../services/translation.service";
 
-function TextInput({ token }) {
-  const [text, setText] = useState("");
+function TextInput({ token, generatedMsg }) {
+  const [text, setText] = useState(generatedMsg || "");
   const [emotion, setEmotion] = useState("");
   const [status, setStatus] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    if (generatedMsg) {
+      setText(generatedMsg);
+    }
+  }, [generatedMsg]);
 
   const emotions = [
     { value: "Happy", emoji: "😀" },
@@ -19,12 +29,20 @@ function TextInput({ token }) {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setLoading(true);
     try {
-      const translatedRes = await translateMsg(text, emotion);
-      const gloss = translatedRes.gloss.split(/\s+/);
+      const translatedRes = await getTranslation(text, emotion);
+      const gloss = translatedRes.gloss;
       const savedRes = await saveMsg(text, gloss, emotion, token);
+      setText("");
+
+      navigate("/translation", {
+        state: { videoUrl: translatedRes.videoUrl, text: text }
+      });
+
     } catch (err) {
-      setStatus(err.message);
+      setStatus("Your message was unable to be translated.");
+      setLoading(false);
     }
   };
 
@@ -97,6 +115,8 @@ function TextInput({ token }) {
           </div>
         </div>
       </div>
+      {loading && <LoadingDialog />}
+      <StatusDialog message={status} onClose={() => setStatus("")} />
     </div>
   );
 }

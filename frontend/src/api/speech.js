@@ -1,9 +1,23 @@
+const API_BASE_URL = "http://localhost:3000";
+
 // Call API to convert audio blob to text
 export const convertToText = async (audioBlob) => {
-  try {
-    // TODO FOR SPEECH-TO-TEXT: you can use this to make http calls to the
-    // backend or replace with your own file if you have already made one,
-    // just make sure handleConvert() is implemented to call the correct function
+  try {    
+    const response = await fetch(`${API_BASE_URL}/speech`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "audio/webm",
+      },
+      body: audioBlob,
+    });
+
+    if (!response.ok) {
+      throw new Error("Audio transcription failed.");
+    }
+    
+    const data = await response.json();
+    return data.transcript;
+
   } catch (error) {
     console.error("speech to text error:", error);
     throw error;

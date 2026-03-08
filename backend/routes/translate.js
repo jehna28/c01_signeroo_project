@@ -11,17 +11,14 @@ import TranslationChainFactory from "../factories/TranslationChainFactory.js";
 
 const router = express.Router();
 
-// Repositories
 const glossVideoRepository = new GlossVideoRepository();
 const commonPhraseRepository = new CommonPhraseRepository();
 
-// Services
 const openRouterService = new OpenRouterService();
 const videoAssetService = new VideoAssetService();
 const glossVideoService = new GlossVideoService(glossVideoRepository);
 const stitchVideoService = new StitchVideoService(glossVideoRepository, videoAssetService);
 
-// Create the handler chain using the factory
 const translationChain = TranslationChainFactory.createChain(
   commonPhraseRepository,
   openRouterService,
