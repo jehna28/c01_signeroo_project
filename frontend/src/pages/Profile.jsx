@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useEffect } from 'react';
+import { useNavigate } from "react-router-dom";
 import { Link } from 'react-router-dom';
 import help from '../assets/help.svg';
 import defaultProfile from '../assets/default-profile.svg';
@@ -10,6 +11,7 @@ import { getProfData } from '../api/profile-data';
 import { updateProfData } from '../api/profile-data';
 
 function Profile( { token }) {
+    const navigate = useNavigate();
     const [avatar, setAvatar] = useState(defaultProfile);
     const [avatarMenuOpen, setAvatarMenuOpen] = useState(false);
     const [firstName, setFirstName] = useState("");
@@ -146,6 +148,7 @@ function Profile( { token }) {
                             </div>
                         </div>
                     </div>
+                    {/* ToDO: Implement password change functionality */}
                     <div className='flex flex-col gap-1'>
                         <p className='px-1'>Password</p>
                         <div className="bg-white rounded-lg shadow-md p-1 w-full max-w-xl">
@@ -157,7 +160,7 @@ function Profile( { token }) {
                     </div>
                     
                     <div className='flex flex-col pt-4 pb-8'>
-                        <button className='font-semibold bg-gradient-to-r from-[#7c31b5] to-[#1469b1] p-4 rounded-lg text-white hover:bg-linear-to-r hover:from-[#0e3f69] hover:to-[#58158a] hover:text-white'>
+                        <button onClick={() => navigate("/saved-translations")} className='font-semibold bg-gradient-to-r from-[#7c31b5] to-[#1469b1] p-4 rounded-lg text-white hover:bg-linear-to-r hover:from-[#0e3f69] hover:to-[#58158a] hover:text-white'>
                             View and Replay Saved Translations
                         </button>
                     </div>

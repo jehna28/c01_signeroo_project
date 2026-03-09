@@ -1,11 +1,22 @@
-import { useState } from "react";
-import TranslateHeader from "../components/DashboardHeader";
-import { translateMsg, saveMsg } from "../api/translation";
+import { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
+import PageHeader from "../components/PageHeader";
+import LoadingDialog from "../components/LoadingDialog";
+import StatusDialog from "../components/StatusDialog";
+import { saveMsg } from "../api/translation";
+import { getTranslation } from "../services/translation.service";
 
-function TextInput({ token }) {
-  const [text, setText] = useState("");
+function TextInput({ token, generatedMsg }) {
+  const [text, setText] = useState(generatedMsg || "");
   const [emotion, setEmotion] = useState("");
   const [status, setStatus] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    if (generatedMsg) {
+      setText(generatedMsg);
+    }
+  }, [generatedMsg]);
 
   const emotions = [
     { value: "Happy", emoji: "😀" },
@@ -18,20 +29,33 @@ function TextInput({ token }) {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setLoading(true);
     try {
-      const translatedRes = await translateMsg(text, emotion);
-      const gloss = translatedRes.gloss.split(/\s+/);
+      const translatedRes = await getTranslation(text, emotion);
+      const gloss = translatedRes.gloss;
       const savedRes = await saveMsg(text, gloss, emotion, token);
+      setText("");
+
+      navigate("/translation", {
+        state: { videoUrl: translatedRes.videoUrl, text: text }
+      });
+
     } catch (err) {
-      setStatus(err.message);
+      setStatus("Your message was unable to be translated.");
+      setLoading(false);
     }
   };
 
-  // TODO: modify styling to be consistent with landing page
+  const navigate = useNavigate();
+
   return (
     <div className="flex items-center justify-center min-h-screen bg-radial from-[#7ab9ea] to-[#cee2f2] py-10">
       <div className="flex flex-col justify-center items-center">
-        <TranslateHeader />
+        <PageHeader
+          title="Signeroo"
+          subtitle="Type a message and convert it into sign language!"
+          isLoggedIn={true}
+        />
         <div className="flex gap-10">
           <div className="max-w-xl">
             <form onSubmit={handleSubmit}>
@@ -57,10 +81,13 @@ function TextInput({ token }) {
                   Confirm Message and Convert to Sign Language!
                 </button>
                 <button
+                  onClick={() => {
+                    navigate(-1);
+                  }}
                   type="button"
                   className="cursor-pointer flex-1 rounded-xl bg-linear-to-r from-[#6e41b6] to-[#1a6db3] text-white text-lg font-bold py-2 px-4"
                 >
-                  Discard and Record Again
+                  Cancel and Discard Message
                 </button>
               </div>
             </form>
@@ -88,6 +115,8 @@ function TextInput({ token }) {
           </div>
         </div>
       </div>
+      {loading && <LoadingDialog />}
+      <StatusDialog message={status} onClose={() => setStatus("")} />
     </div>
   );
 }

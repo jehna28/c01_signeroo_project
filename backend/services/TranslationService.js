@@ -1,26 +1,46 @@
 class TranslationService {
-  
-  constructor(commonPhraseRepository, openRouterService) {
-    this.commonPhraseRepository = commonPhraseRepository;
-    this.openRouterService = openRouterService;
+
+  constructor(translationChain) {
+    this.translationChain = translationChain;
   }
 
-  async translatePhrase(text) {
+  async translatePhrase(text, emotion, language = 'SASL') {
+    console.log('Starting translation request for:', text);
     
-      // If text is common phrase, return video URL of its signing if any
-      const commonPhrase = await this.commonPhraseRepository
-                                     .getCommonPhrase(text);
-      if (commonPhrase) {
-        const videoUrl = this.commonPhraseRepository
-                             .getVideoUrl(commonPhrase.videoUrl);
-        return { videoUrl: videoUrl };
+    // Create request object that will pass through the chain
+    const request = {
+      text,
+      emotion,
+      language,
+      completed: false,
+      timestamp: new Date().toISOString()
+    };
+    
+    try {
+      // Start the chain with the first handler
+      const result = await this.translationChain.handle(request);
+      
+      // Format the response
+      const response = {
+        gloss: result.glossSequence || [],
+        ...(result.videoUrl && { videoUrl: result.videoUrl }),
+        ...(result.handledBy && { handledBy: result.handledBy })
+      };
+      
+      // If there was an error in the chain, include it
+      if (result.error) {
+        response.error = result.error;
+        console.error('Translation error:', result.error);
+      } else {
+        console.log('Translation completed successfully');
       }
-
-      // else translate to gloss
-      const gloss = await this.openRouterService.sendPrompt(text);
-
-      // TODO: convert gloss to image or video of signing
-      return { gloss: gloss };
+      
+      return response;
+      
+    } catch (error) {
+      console.error('Translation chain failed:', error);
+      throw error;
+    }
   }
 }
 

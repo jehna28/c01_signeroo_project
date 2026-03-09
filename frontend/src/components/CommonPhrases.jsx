@@ -2,12 +2,17 @@ import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useContext } from 'react';
 import { CommonPhraseContext } from '../context/CommonPhraseContext.jsx';
+import LoadingDialog from './LoadingDialog.jsx';
+import StatusDialog from './StatusDialog.jsx';
+import { getTranslation } from '../services/translation.service.js';
 import '../styles/common-phrases.css';
 
 function CommonPhrases() {
   const navigate = useNavigate();
   const { categories, commonPhrases } = useContext(CommonPhraseContext);
   const [selectedCategory, setSelectedCategory] = useState(null);
+  const [loading, setLoading] = useState(false);
+  const [status, setStatus] = useState('');
 
 
   useEffect(() => {
@@ -18,9 +23,19 @@ function CommonPhrases() {
 
   const currentPhrases = commonPhrases[selectedCategory] || [];
 
-  const handlePhraseClick = (phrase) => {
-    console.log("Selected phrase:", phrase);
-    navigate(`/translation/${encodeURIComponent(phrase.phrase)}`);
+  const handlePhraseClick = async (phrase) => {
+    setLoading(true);
+    setStatus('');
+
+    try {
+      const translatedRes = await getTranslation(phrase.phrase);
+      navigate('/translation', {
+        state: { videoUrl: translatedRes.videoUrl, text: phrase.phrase }
+      });
+    } catch (err) {
+      setStatus('Your message was unable to be translated.');
+      setLoading(false);
+    }
   };
 
   return (
@@ -58,7 +73,7 @@ function CommonPhrases() {
               <button
                 key={phrase.phrase}
                 onClick={() => handlePhraseClick(phrase)}
-                className="border-2 border-sky-600 rounded-lg p-3 bg-white hover:border-cyan-400 cursor-pointer group"
+                className="border-2 border-sky-600 rounded-lg p-3 min-w-38.5 bg-white hover:border-cyan-400 cursor-pointer group"
               >
                 <p className="font-semibold text-blue-950 text-base group-hover:text-cyan-400">
                   {phrase.phrase}
@@ -69,6 +84,8 @@ function CommonPhrases() {
         </div>
       </div>
       </div>
+      {loading && <LoadingDialog />}
+      <StatusDialog message={status} onClose={() => setStatus('')} />
     </div>
   );
 }
