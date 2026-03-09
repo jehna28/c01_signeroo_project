@@ -191,6 +191,14 @@
 | **Responsibilities**     | - Displays a heading and description encouraging the user to try the app demo without signing in <br> - Renders the Common Phrases component. <br> - Provides a Link to Registration page for full app experience.|
 | **Collaborators**        | - `App` <br> -`React Router (Link)` <br> - `Common Phrases Component`                                                                                        |
 
+|                          | Record Page (`Record.jsx`)                                                                                         |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------- |
+| **Class/Component Name** | Record                                                                                                                  |
+| **Parent Class**         | None                                                                                                                         |
+| **Subclasses**           | None                                                                                                                         |
+| **Responsibilities**     | - Renders a button that allows the user to record speech <br> - Renders an audio card and waveform that allows the user to preview the recorded audio. <br> - Allows the user to submit the recorded audio to be converted into text.|
+| **Collaborators**        | - `MediaStream Recording API` <br> -`React Router (useNavigate)` <br> - `speech` (API)                                                                                        |
+
 
 ### 6. Services (`frontend/src/services`)
 
@@ -262,7 +270,7 @@
 | **Parent Class**     | None                                                                                                                                   |
 | **Subclasses**       | None                                                                                                                                   |
 | **Responsibilities** | - Fetch public URLs for gloss signing videos by language <br> - Fetch public URLs for translation videos by file name <br> - Upload translation videos to Supabase storage <br> - Remove gloss videos from storage <br> - Check file existence before operations |
-| **Collaborators**    | - Supabase client <br> - Supabase storage <br> - `NotFoundError` <br> - `DatabaseError`      
+| **Collaborators**    | - Supabase client <br> - Supabase storage <br> - `NotFoundError` <br> - `DatabaseError`
 
 ### 10. Routes (`backend/routes`)
 
@@ -434,7 +442,7 @@ When running the app, an internet connection is required for Supabase, OpenRoute
 ![System Architecture Diagram](./systemArchitecture.png)
 
 ### Design Reasoning
-The system architecture follows a Four Tier Architecture which consists of the Client Tier, the Presentation Tier, the Application Tier, and the Data Tier. 
+The system architecture follows a Four Tier Architecture which consists of the Client Tier, the Presentation Tier, the Application Tier, and the Data Tier.
 This was chosen due to a number of reasons:
 1. Division of Responsibilities. Each layer has a specific role:
      - Client tier allows user access through a browser
@@ -442,5 +450,5 @@ This was chosen due to a number of reasons:
      - The application tier handles backend logic and requests
      - The data tier manages database storage
 2. Due to modularity, each layer can be worked on independently and scaled on its own. This makes it ideal for large scale applications.
-3. Since each layer has a clear separation of responsibilities, changes to one tier have minimal effect on the other tiers. This makes the code maintainable and easy to update for future development. It also makes collaboration easier as different team members can work on different tiers. 
-4. This architecture also improves security because the data tier (which stores sensitive information) is separate from every other tier. So for example, it's not easily accessible from the presentation tier making it hard to compromise. 
+3. Since each layer has a clear separation of responsibilities, changes to one tier have minimal effect on the other tiers. This makes the code maintainable and easy to update for future development. It also makes collaboration easier as different team members can work on different tiers.
+4. This architecture also improves security because the data tier (which stores sensitive information) is separate from every other tier. So for example, it's not easily accessible from the presentation tier making it hard to compromise.
