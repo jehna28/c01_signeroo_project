@@ -64,6 +64,14 @@
 | **Responsibilities**     | - Store backend API base URL <br> - Send requests to `SavedTransController` to get saved translations and recent translations for logged-in users <br> - Send requests to mark a particular message as saved with a boolean variable in database for the logged-in user |
 | **Collaborators**        | - `SavedTransController` <br> - `saved-translation`                                                                                                              |
 
+|                          | Speech API Client (`speech.js`)                                                                                                                         |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Class/Component Name** | speech                                                                                                                                                       |
+| **Parent Class**         | None                                                                                                                                                              |
+| **Subclasses**           | None                                                                                                                                                              |
+| **Responsibilities**     | - Recieves the recorded audio in the browser <br> - Sends it to backend via POST request to 'speech' endpoint <br> - Waits for backend 'speech' endpoint to return transcript response and returns it to frontend |
+| **Collaborators**        | - `/backend/routes/speech.js` <br> - `Record.jsx`                                                                                                              |
+
 ### 3. Components (`frontend/src/components`)
 
 |                          | Page Header (`PageHeader.jsx`)                                                                                                              |
@@ -275,6 +283,14 @@
 | **Responsibilities** | - Handle HTTP requests (patch, get) for savedTranslation <br> - Get saved and recent translations for logged-in users from Supabase database <br> - Update and marks the message as saved in supabase to ensure saved messages are displayed under that section <br> - Handle API responses and errors |
 | **Collaborators**    | - Supabase <br> - `saved-translation`                                                                                                                     |
 
+|                      | Speech Controller (`SpeechController.js`)                                                                                                               |
+| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Class Name**       | SpeechController                                                                                                                                             |
+| **Parent Class**     | None                                                                                                                                                              |
+| **Subclasses**       | None                                                                                                                                                              |
+| **Responsibilities** | - Handle HTTP requests from frontend to transcribe audio <br> - Calls transcribeAudio function from Speech Service <br> - Returns JSON response with the transcript |
+| **Collaborators**    | - SpeechService
+
 ### 8. Models (`backend/models`)
 
 |                      | Common Phrase Model (`CommonPhrase.js`)                                                |
@@ -345,6 +361,14 @@
 | **Responsibilities** | - Defines HTTP routes (patch, get) <br> - Applies authentication middleware to routes <br> - Sends requests to SavedTransController                          |
 | **Collaborators**    | - Express Router <br> - authMiddleware <br> - `SavedTransController` |
 
+|                      | Speech Routes (`speech.js`)                                                                                                      |
+| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| **Module Name**      | speech                                                                                                                              |
+| **Parent Class**     | None                                                                                                                                   |
+| **Subclasses**       | None                                                                                                                                   |
+| **Responsibilities** | - Recieves the recorded audio in the browser <br> - Sends it to backend via POST request  <br> - Waits for backend to return transcript response and returns it to frontend                                        |
+| **Collaborators**    | - SpeechController <br> - SpeechService |
+
 ### 11. Services (`backend/services`)
 
 |                      | Translation Service (`TranslationService.js`)                                                                                                                                                                    |
@@ -395,6 +419,14 @@
 | **Responsibilities** | - Download videos from URLs to local file system <br> - Stream video data efficiently using pipelines <br> - Handle HTTP errors during video download |
 | **Collaborators**    | - node-fetch |
 
+|                      | Speech Service (`SpeechService.js`)                                                                                                                                                                    |
+| -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Class Name**       | SpeechService                                                                                                                                                                                               |
+| **Parent Class**     | None                                                                                                                                                                                                             |
+| **Subclasses**       | None                                                                                                                                                                                                             |
+| **Responsibilities** | - Sends audio to Deepgram API to transcribe <br> - Processes Deepgram API response and extracts transcript <br> - Returns transcripted text |
+| **Collaborators**    | - `SpeechController` <br> - `Deepgram API`                                                                                                                                                            |
+
 ### 12. Middleware (`backend/middleware`)
 
 |                          | Auth Middleware (`auth.js`)                                                                                                                         |
@@ -434,6 +466,59 @@
 | **Subclasses**           | None                                                                                                                                               |
 | **Responsibilities**     | - Initialize Supabase client <br> - Store Supabase project URL and API key <br> - Export configured Supabase instance <br> - Provide database access layer for controllers <br> - Secure connection to Supabase backend |
 | **Collaborators**        | - AuthController <br> - Supabase SDK <br> - Environment variables (.env) <br> - Database tables (users) |
+
+### 16. Handlers (`backend/handlers`)
+
+|                          | Translation Handler (`TranslationHandler.js`)                                                                                                                         |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Class Name**           | TranslationHandler                                                                                                                                                     |
+| **Parent Class**         | None                                                                                                                                                                   |
+| **Subclasses**           | CommonPhraseHandler, GlossGenerationHandler, VideoFetchHandler, VideoStitchHandler                                                                                     |
+| **Responsibilities**     | - Define base interface for all translation handlers <br> - Store reference to next handler in chain <br> - Provide default handle() method to pass request along chain <br> - Declare abstract process() method for concrete handlers to implement |
+| **Collaborators**        | - Concrete handler subclasses <br> - TranslationService                                                                                                                |
+
+|                          | Common Phrase Handler (`CommonPhraseHandler.js`)                                                                                                                       |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Class Name**           | CommonPhraseHandler                                                                                                                                                     |
+| **Parent Class**         | TranslationHandler                                                                                                                                                      |
+| **Subclasses**           | None                                                                                                                                                                   |
+| **Responsibilities**     | - Check if input text matches any predefined common phrase <br> - Fetch direct video URL for common phrases from repository <br> - Stop chain immediately when common phrase found <br> - Pass request to next handler if not a common phrase |
+| **Collaborators**        | - CommonPhraseRepository <br> - TranslationHandler (parent) <br> - GlossGenerationHandler (next)                                                                      |
+
+|                          | Gloss Generation Handler (`GlossGenerationHandler.js`)                                                                                                                 |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Class Name**           | GlossGenerationHandler                                                                                                                                                  |
+| **Parent Class**         | TranslationHandler                                                                                                                                                      |
+| **Subclasses**           | None                                                                                                                                                                   |
+| **Responsibilities**     | - Call OpenRouter LLM service to convert English text to SASL gloss <br> - Parse LLM response into gloss sequence array <br> - Handle LLM failures with appropriate errors <br> - Pass gloss sequence to next handler |
+| **Collaborators**        | - OpenRouterService <br> - TranslationHandler (parent) <br> - VideoFetchHandler (next)                                                                                |
+
+|                          | Video Fetch Handler (`VideoFetchHandler.js`)                                                                                                                           |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Class Name**           | VideoFetchHandler                                                                                                                                                       |
+| **Parent Class**         | TranslationHandler                                                                                                                                                      |
+| **Subclasses**           | None                                                                                                                                                                   |
+| **Responsibilities**     | - Fetch video URLs for each gloss from Supabase storage <br> - Handle single gloss case (fetch and complete chain) <br> - Handle multiple gloss case (fetch segments and pass to stitcher) <br> - Report missing gloss videos with detailed errors |
+| **Collaborators**        | - GlossVideoService <br> - TranslationHandler (parent) <br> - VideoStitchHandler (next)                                                                               |
+
+|                          | Video Stitch Handler (`VideoStitchHandler.js`)                                                                                                                         |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Class Name**           | VideoStitchHandler                                                                                                                                                      |
+| **Parent Class**         | TranslationHandler                                                                                                                                                      |
+| **Subclasses**           | None                                                                                                                                                                   |
+| **Responsibilities**     | - Merge multiple video segments into single video using FFmpeg <br> - Upload stitched video to Supabase storage <br> - Return final video URL to client <br> - Clean up temporary files after stitching |
+| **Collaborators**        | - StitchVideoService <br> - GlossVideoService <br> - TranslationHandler (parent)                                                                                      |
+
+### 17. Factories (`backend/factories`)
+
+|                          | Translation Chain Factory (`TranslationChainFactory.js`)                                                                                                               |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Class Name**           | TranslationChainFactory                                                                                                                                                 |
+| **Parent Class**         | None                                                                                                                                                                   |
+| **Subclasses**           | None                                                                                                                                                                   |
+| **Responsibilities**     | - Instantiate all translation handlers with their required dependencies <br> - Link handlers in correct order to form processing chain <br> - Return first handler in chain to client <br> - Centralize chain creation logic |
+| **Collaborators**        | - CommonPhraseHandler <br> - GlossGenerationHandler <br> - VideoFetchHandler <br> - VideoStitchHandler <br> - TranslationService                                      |
+
 
 ## System Interactions and Assumptions
 
