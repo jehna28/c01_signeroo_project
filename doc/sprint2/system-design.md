@@ -61,7 +61,7 @@
 | **Class/Component Name** | saved-translations                                                                                                                                                       |
 | **Parent Class**         | None                                                                                                                                                              |
 | **Subclasses**           | None                                                                                                                                                              |
-| **Responsibilities**     | - Store backend API base URL <br> - Send requests to `SavedTransController` to get saved translations and recent translations for logged-in users <br> - Send requests to mark a particular message as saved message with a boolean variable in database for the logged-in user |
+| **Responsibilities**     | - Store backend API base URL <br> - Send requests to `SavedTransController` to get saved translations and recent translations for logged-in users <br> - Send requests to mark a particular message as saved with a boolean variable in database for the logged-in user |
 | **Collaborators**        | - `SavedTransController` <br> - `saved-translation`                                                                                                              |
 
 ### 3. Components (`frontend/src/components`)
