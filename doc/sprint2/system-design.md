@@ -64,6 +64,14 @@
 | **Responsibilities**     | - Store backend API base URL <br> - Send requests to `SavedTransController` to get saved translations and recent translations for logged-in users <br> - Send requests to mark a particular message as saved with a boolean variable in database for the logged-in user |
 | **Collaborators**        | - `SavedTransController` <br> - `saved-translation`                                                                                                              |
 
+|                          | Speech API Client (`speech.js`)                                                                                                                         |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Class/Component Name** | speech                                                                                                                                                       |
+| **Parent Class**         | None                                                                                                                                                              |
+| **Subclasses**           | None                                                                                                                                                              |
+| **Responsibilities**     | - Recieves the recorded audio in the browser <br> - Sends it to backend via POST request to 'speech' endpoint <br> - Waits for backend 'speech' endpoint to return transcript response and returns it to frontend |
+| **Collaborators**        | - `/backend/routes/speech.js` <br> - `Record.jsx`                                                                                                              |
+
 ### 3. Components (`frontend/src/components`)
 
 |                          | Page Header (`PageHeader.jsx`)                                                                                                              |
@@ -275,6 +283,14 @@
 | **Responsibilities** | - Handle HTTP requests (patch, get) for savedTranslation <br> - Get saved and recent translations for logged-in users from Supabase database <br> - Update and marks the message as saved in supabase to ensure saved messages are displayed under that section <br> - Handle API responses and errors |
 | **Collaborators**    | - Supabase <br> - `saved-translation`                                                                                                                     |
 
+|                      | Speech Controller (`SpeechController.js`)                                                                                                               |
+| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Class Name**       | SpeechController                                                                                                                                             |
+| **Parent Class**     | None                                                                                                                                                              |
+| **Subclasses**       | None                                                                                                                                                              |
+| **Responsibilities** | - Handle HTTP requests from frontend to transcribe audio <br> - Calls transcribeAudio function from Speech Service <br> - Returns JSON response with the transcript |
+| **Collaborators**    | - SpeechService
+
 ### 8. Models (`backend/models`)
 
 |                      | Common Phrase Model (`CommonPhrase.js`)                                                |
@@ -345,6 +361,14 @@
 | **Responsibilities** | - Defines HTTP routes (patch, get) <br> - Applies authentication middleware to routes <br> - Sends requests to SavedTransController                          |
 | **Collaborators**    | - Express Router <br> - authMiddleware <br> - `SavedTransController` |
 
+|                      | Speech Routes (`speech.js`)                                                                                                      |
+| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| **Module Name**      | speech                                                                                                                              |
+| **Parent Class**     | None                                                                                                                                   |
+| **Subclasses**       | None                                                                                                                                   |
+| **Responsibilities** | - Recieves the recorded audio in the browser <br> - Sends it to backend via POST request  <br> - Waits for backend to return transcript response and returns it to frontend                                        |
+| **Collaborators**    | - SpeechController <br> - SpeechService |
+
 ### 11. Services (`backend/services`)
 
 |                      | Translation Service (`TranslationService.js`)                                                                                                                                                                    |
@@ -394,6 +418,14 @@
 | **Subclasses**       | None                                                                                                                         |
 | **Responsibilities** | - Download videos from URLs to local file system <br> - Stream video data efficiently using pipelines <br> - Handle HTTP errors during video download |
 | **Collaborators**    | - node-fetch |
+
+|                      | Speech Service (`SpeechService.js`)                                                                                                                                                                    |
+| -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Class Name**       | SpeechService                                                                                                                                                                                               |
+| **Parent Class**     | None                                                                                                                                                                                                             |
+| **Subclasses**       | None                                                                                                                                                                                                             |
+| **Responsibilities** | - Sends audio to Deepgram API to transcribe <br> - Processes Deepgram API response and extracts transcript <br> - Returns transcripted text |
+| **Collaborators**    | - `SpeechController` <br> - `Deepgram API`                                                                                                                                                            |
 
 ### 12. Middleware (`backend/middleware`)
 
