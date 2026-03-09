@@ -435,6 +435,59 @@
 | **Responsibilities**     | - Initialize Supabase client <br> - Store Supabase project URL and API key <br> - Export configured Supabase instance <br> - Provide database access layer for controllers <br> - Secure connection to Supabase backend |
 | **Collaborators**        | - AuthController <br> - Supabase SDK <br> - Environment variables (.env) <br> - Database tables (users) |
 
+### 16. Handlers (`backend/handlers`)
+
+|                          | Translation Handler (`TranslationHandler.js`)                                                                                                                         |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Class Name**           | TranslationHandler                                                                                                                                                     |
+| **Parent Class**         | None                                                                                                                                                                   |
+| **Subclasses**           | CommonPhraseHandler, GlossGenerationHandler, VideoFetchHandler, VideoStitchHandler                                                                                     |
+| **Responsibilities**     | - Define base interface for all translation handlers <br> - Store reference to next handler in chain <br> - Provide default handle() method to pass request along chain <br> - Declare abstract process() method for concrete handlers to implement |
+| **Collaborators**        | - Concrete handler subclasses <br> - TranslationService                                                                                                                |
+
+|                          | Common Phrase Handler (`CommonPhraseHandler.js`)                                                                                                                       |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Class Name**           | CommonPhraseHandler                                                                                                                                                     |
+| **Parent Class**         | TranslationHandler                                                                                                                                                      |
+| **Subclasses**           | None                                                                                                                                                                   |
+| **Responsibilities**     | - Check if input text matches any predefined common phrase <br> - Fetch direct video URL for common phrases from repository <br> - Stop chain immediately when common phrase found <br> - Pass request to next handler if not a common phrase |
+| **Collaborators**        | - CommonPhraseRepository <br> - TranslationHandler (parent) <br> - GlossGenerationHandler (next)                                                                      |
+
+|                          | Gloss Generation Handler (`GlossGenerationHandler.js`)                                                                                                                 |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Class Name**           | GlossGenerationHandler                                                                                                                                                  |
+| **Parent Class**         | TranslationHandler                                                                                                                                                      |
+| **Subclasses**           | None                                                                                                                                                                   |
+| **Responsibilities**     | - Call OpenRouter LLM service to convert English text to SASL gloss <br> - Parse LLM response into gloss sequence array <br> - Handle LLM failures with appropriate errors <br> - Pass gloss sequence to next handler |
+| **Collaborators**        | - OpenRouterService <br> - TranslationHandler (parent) <br> - VideoFetchHandler (next)                                                                                |
+
+|                          | Video Fetch Handler (`VideoFetchHandler.js`)                                                                                                                           |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Class Name**           | VideoFetchHandler                                                                                                                                                       |
+| **Parent Class**         | TranslationHandler                                                                                                                                                      |
+| **Subclasses**           | None                                                                                                                                                                   |
+| **Responsibilities**     | - Fetch video URLs for each gloss from Supabase storage <br> - Handle single gloss case (fetch and complete chain) <br> - Handle multiple gloss case (fetch segments and pass to stitcher) <br> - Report missing gloss videos with detailed errors |
+| **Collaborators**        | - GlossVideoService <br> - TranslationHandler (parent) <br> - VideoStitchHandler (next)                                                                               |
+
+|                          | Video Stitch Handler (`VideoStitchHandler.js`)                                                                                                                         |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Class Name**           | VideoStitchHandler                                                                                                                                                      |
+| **Parent Class**         | TranslationHandler                                                                                                                                                      |
+| **Subclasses**           | None                                                                                                                                                                   |
+| **Responsibilities**     | - Merge multiple video segments into single video using FFmpeg <br> - Upload stitched video to Supabase storage <br> - Return final video URL to client <br> - Clean up temporary files after stitching |
+| **Collaborators**        | - StitchVideoService <br> - GlossVideoService <br> - TranslationHandler (parent)                                                                                      |
+
+### 17. Factories (`backend/factories`)
+
+|                          | Translation Chain Factory (`TranslationChainFactory.js`)                                                                                                               |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Class Name**           | TranslationChainFactory                                                                                                                                                 |
+| **Parent Class**         | None                                                                                                                                                                   |
+| **Subclasses**           | None                                                                                                                                                                   |
+| **Responsibilities**     | - Instantiate all translation handlers with their required dependencies <br> - Link handlers in correct order to form processing chain <br> - Return first handler in chain to client <br> - Centralize chain creation logic |
+| **Collaborators**        | - CommonPhraseHandler <br> - GlossGenerationHandler <br> - VideoFetchHandler <br> - VideoStitchHandler <br> - TranslationService                                      |
+
+
 ## System Interactions and Assumptions
 
 ### Runtime Environment and Assumptions
