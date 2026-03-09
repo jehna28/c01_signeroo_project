@@ -56,6 +56,14 @@
 | **Responsibilities**     | - Store backend API base URL <br> - Send requests to `ProfileController` to update user profile information <br> - Send requests to get profile details for the logged-in user |
 | **Collaborators**        | - `ProfileController` <br> - `profile`                                                                                                              |
 
+|                          | Saved Translation API Client (`saved-translations.js`)                                                                                                                         |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Class/Component Name** | saved-translations                                                                                                                                                       |
+| **Parent Class**         | None                                                                                                                                                              |
+| **Subclasses**           | None                                                                                                                                                              |
+| **Responsibilities**     | - Store backend API base URL <br> - Send requests to `SavedTransController` to get saved translations and recent translations for logged-in users <br> - Send requests to mark a particular message as saved message with a boolean variable in database for the logged-in user |
+| **Collaborators**        | - `SavedTransController` <br> - `saved-translation`                                                                                                              |
+
 ### 3. Components (`frontend/src/components`)
 
 |                          | Page Header (`PageHeader.jsx`)                                                                                                              |
@@ -97,6 +105,14 @@
 | **Subclasses**           | None                                                                                                                         |
 | **Responsibilities**     | - Render a loading spinner (reusable) <br> - Supports different sizes through Props
 | **Collaborators**        | - `LoadingDialog`                                                                     |
+
+|                          | SavedTranslationContainer (`SavedTranslationContainer.jsx`)                                                                                         |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------- |
+| **Class/Component Name** | SavedTranslationContainer                                                                                                               |
+| **Parent Class**         | None                                                                                                                         |
+| **Subclasses**           | None                                                                                                                         |
+| **Responsibilities**     | - Displays the UI container representing the date of translation, the message, and the edit, view and delete buttons <br> - Handle button click for saving message
+| **Collaborators**        | - `SavedTranslations`                                                                     |
 
 |                          | Loading Dialog (`LoadingDialog.jsx`)                                                                                         |
 | ------------------------ | ---------------------------------------------------------------------------------------------------------------------------- |
@@ -182,6 +198,13 @@
 | **Responsibilities**     | - Renders the main Profile page layout <br> - Displays information of the currently logged-in user <br> - Allows the user to update and store profile details including firstname, lastname, region, and avatar. <br> - Provide access to support page via a help icon <br> - (Future Enhancement) Provide users access to the Saved Translations page to view and replay their saved translations. <br> - (Future Enhancement) Redirect users to a page to change their password|
 | **Collaborators**        | - `App` <br> -`profile-data` <br> - `Support`                                                                                        |
 
+|                          | Saved Translations (`SavedTranslations.jsx`)                                                                                         |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------- |
+| **Class/Component Name** | SavedTranslations                                                                                                                  |
+| **Parent Class**         | None                                                                                                                         |
+| **Subclasses**           | None                                                                                                                         |
+| **Responsibilities**     | - Renders the main SavedTranslations page layout <br> - Displays the recent translations & saved translations <br> - Allows the user to save the translation. <br> - (Future Enhancement) allow the user to view translation video and delete the translation |
+| **Collaborators**        | - `App` <br> -`saved-translations` <br> - `SavedTranslationContainer`                                                                                        |
 
 |                          | Guest User (`GuestUser.jsx`)                                                                                         |
 | ------------------------ | ---------------------------------------------------------------------------------------------------------------------------- |
@@ -241,8 +264,16 @@
 | **Class Name**       | ProfileController                                                                                                                                             |
 | **Parent Class**     | None                                                                                                                                                              |
 | **Subclasses**       | None                                                                                                                                                              |
-| **Responsibilities** | - Handle HTTP requests (path, get) for profile <br> - Get profile details for logged-in users from Supabase database <br> - Updates profile data directly in the database <br> - Handle API responses and errors |
+| **Responsibilities** | - Handle HTTP requests (patch, get) for profile <br> - Get profile details for logged-in users from Supabase database <br> - Updates profile data directly in the database <br> - Handle API responses and errors |
 | **Collaborators**    | - Supabase <br> - `profile-data`                                                                                                                     |
+
+|                      | Saved Translation Controller (`SavedTransController.js`)                                                                                                               |
+| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Class Name**       | SavedTransController                                                                                                                                             |
+| **Parent Class**     | None                                                                                                                                                              |
+| **Subclasses**       | None                                                                                                                                                              |
+| **Responsibilities** | - Handle HTTP requests (patch, get) for savedTranslation <br> - Get saved and recent translations for logged-in users from Supabase database <br> - Update and marks the message as saved in supabase to ensure saved messages are displayed under that section <br> - Handle API responses and errors |
+| **Collaborators**    | - Supabase <br> - `saved-translation`                                                                                                                     |
 
 ### 8. Models (`backend/models`)
 
@@ -305,6 +336,14 @@
 | **Subclasses**       | None                                                                                                          |
 | **Responsibilities** | - Defines HTTP routes (patch, get) <br> - Applies authentication middleware to routes <br> - Sends requests to ProfileController                          |
 | **Collaborators**    | - Express Router <br> - authMiddleware <br> - `ProfileController` |
+
+|                      | Saved Translation Routes (`saved-translation.js`)                                                                   |
+| -------------------- | ------------------------------------------------------------------------------------------------------------- |
+| **Module Name**      | saved-translation                                                                                               |
+| **Parent Class**     | None                                                                                                          |
+| **Subclasses**       | None                                                                                                          |
+| **Responsibilities** | - Defines HTTP routes (patch, get) <br> - Applies authentication middleware to routes <br> - Sends requests to SavedTransController                          |
+| **Collaborators**    | - Express Router <br> - authMiddleware <br> - `SavedTransController` |
 
 ### 11. Services (`backend/services`)
 
