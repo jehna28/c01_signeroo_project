@@ -12,6 +12,7 @@ import GuestUser from "./pages/GuestUser";
 import SavedTranslations from "./pages/SavedTranslations";
 import Translation from "./pages/Translation";
 import Record from "./pages/Record";
+import Support from "./pages/Support";
 
 function App() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
@@ -60,6 +61,7 @@ function App() {
         <Route path="/demo" exact element={<GuestUser />} />
         <Route path="/saved-translations" exact element={<SavedTranslations token={token} />} />
         <Route path="/record" exact element={<Record />} />
+        <Route path="/support" exact element={<Support />} />
         {/* For any unset paths, show landing page by default (can be changed after) */}
         <Route path="*" element={<Landing />} />
       </Routes>
