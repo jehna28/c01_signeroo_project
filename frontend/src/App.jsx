@@ -1,5 +1,11 @@
 import { useState } from "react";
-import { Route, Routes, useNavigate, useLocation } from "react-router-dom";
+import {
+  Route,
+  Routes,
+  useNavigate,
+  useLocation,
+  Navigate,
+} from "react-router-dom";
 import Login from "./pages/Login";
 import Registration from "./pages/Registration";
 import Landing from "./pages/Landing";
@@ -32,11 +38,20 @@ function App() {
     setIsLoggedIn(false);
     setUser(null);
     setToken(null);
-    navigate("/login");
+    navigate("/login", { replace: true });
+  };
+
+  const protectedRoute = (page) => {
+    if (!isLoggedIn) {
+      return <Navigate to="/landing" replace={true} />;
+    } else {
+      return page;
+    }
   };
 
   return (
     <>
+      {/* Unprotected paths (guests can access) */}
       <Header isLoggedIn={isLoggedIn} handleLogout={handleLogout} />
       <Routes>
         <Route path="/landing" exact element={<Landing />} />
@@ -50,31 +65,41 @@ function App() {
           exact
           element={<Registration onRegistrationSuccess={handleLoginSuccess} />}
         />
-        {/* TODO: modify so the dashboard and text input page are only shown when logged in */}
-        <Route path="/translate" exact element={<Dashboard />} />
+        <Route path="/demo" exact element={<GuestUser />} />
+        <Route path="/support" exact element={<Support />} />
         <Route
           path="/translation"
           element={<Translation isLoggedIn={isLoggedIn} />}
         />
+
+        {/* Protected paths (only accessible if logged in) */}
         <Route
-          path="/input-text"
+          path="/translate"
           exact
-          element={
-            <TextInput
-              token={token}
-              generatedMsg={location.state?.transcript || ""}
-            />
-          }
+          element={protectedRoute(<Dashboard />)}
         />
-        <Route path="/profile" exact element={<Profile token={token} />} />
-        <Route path="/demo" exact element={<GuestUser />} />
         <Route
           path="/saved-translations"
           exact
-          element={<SavedTranslations token={token} />}
+          element={protectedRoute(<SavedTranslations token={token} />)}
         />
-        <Route path="/record" exact element={<Record />} />
-        <Route path="/support" exact element={<Support />} />
+        <Route
+          path="/input-text"
+          exact
+          element={protectedRoute(
+            <TextInput
+              token={token}
+              generatedMsg={location.state?.transcript || ""}
+            />,
+          )}
+        />
+        <Route
+          path="/profile"
+          exact
+          element={protectedRoute(<Profile token={token} />)}
+        />
+        <Route path="/record" exact element={protectedRoute(<Record />)} />
+
         {/* For any unset paths, if the user is logged in, go to translator, else show landing page*/}
         <Route path="*" element={isLoggedIn ? <Dashboard /> : <Landing />} />
       </Routes>
