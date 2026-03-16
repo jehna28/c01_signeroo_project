@@ -56,14 +56,27 @@ function App() {
           path="/translation"
           element={<Translation isLoggedIn={isLoggedIn} />}
         />
-        <Route path="/input-text" exact element={<TextInput token={token} generatedMsg={location.state?.transcript || ""}  />} />
+        <Route
+          path="/input-text"
+          exact
+          element={
+            <TextInput
+              token={token}
+              generatedMsg={location.state?.transcript || ""}
+            />
+          }
+        />
         <Route path="/profile" exact element={<Profile token={token} />} />
         <Route path="/demo" exact element={<GuestUser />} />
-        <Route path="/saved-translations" exact element={<SavedTranslations token={token} />} />
+        <Route
+          path="/saved-translations"
+          exact
+          element={<SavedTranslations token={token} />}
+        />
         <Route path="/record" exact element={<Record />} />
         <Route path="/support" exact element={<Support />} />
-        {/* For any unset paths, show landing page by default (can be changed after) */}
-        <Route path="*" element={<Landing />} />
+        {/* For any unset paths, if the user is logged in, go to translator, else show landing page*/}
+        <Route path="*" element={isLoggedIn ? <Dashboard /> : <Landing />} />
       </Routes>
       <Footer isLoggedIn={isLoggedIn} />
     </>
