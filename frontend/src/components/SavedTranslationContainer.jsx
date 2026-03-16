@@ -5,7 +5,7 @@ import filledBookmark from '../assets/bookmark_filled.svg';
 import Play from '../assets/Play circle.svg';
 import Trash from '../assets/Trash 2.svg';
 
-function SavedTranslationContainer({ translation, handleSave }) {
+function SavedTranslationContainer({ translation, handleSave, handleDelete }) {
     
     const handleSavedSrc = () => {
         if (translation.is_saved === false) {
@@ -15,15 +15,22 @@ function SavedTranslationContainer({ translation, handleSave }) {
         }
     };
 
+    const handleClick = () => {
+        if (translation.is_saved === false) {
+            handleSave(translation.id);
+        } else {
+            handleDelete(translation.id);
+        }
+    };
+
     return (
         <div className='flex flex-col bg-white border border-gray-200 rounded-lg shadow-md py-3 px-7'> 
             <div className='flex md:flex-row flex-col gap-4 md:gap-0 justify-center md:justify-between items-center'>
                 <p className='text-[16px] text-gray-700'>{translation.created_at.split('T')[0]}</p>
                 <p title={translation.original_text} className='text-[16px] text-gray-700 truncate max-w-[55%] hover:cursor-pointer'>{translation.original_text}</p>
                 <div className='flex gap-4'>
-                    <img onClick={() => handleSave(translation.id)} src={handleSavedSrc()} alt="Bookmark icon" className="w-6 h-6 cursor-pointer" />
+                    <img onClick={() => handleClick()} src={handleSavedSrc()} alt="Bookmark icon" className="w-6 h-6 cursor-pointer" />
                     <img src={Play} alt="Play icon" className="w-6 h-6 cursor-pointer" />
-                    <img src={Trash} alt="Trash icon" className="w-6 h-6 cursor-pointer" />
                 </div>
             </div>
         </div>
