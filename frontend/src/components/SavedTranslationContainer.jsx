@@ -3,7 +3,6 @@ import { useState } from 'react';
 import Bookmark from '../assets/Bookmark.svg';
 import filledBookmark from '../assets/bookmark_filled.svg';
 import Play from '../assets/Play circle.svg';
-import Trash from '../assets/Trash 2.svg';
 
 function SavedTranslationContainer({ translation, handleSave, handleDelete }) {
     
