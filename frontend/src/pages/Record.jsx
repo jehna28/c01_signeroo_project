@@ -9,8 +9,10 @@ function Record() {
   const [recordedURL, setRecordedURL] = useState("");
   const [audioBlob, setAudioBlob] = useState(null);
   const [errorMessage, setErrorMessage] = useState("");
-  const max_duration = 10000; // 10 seconds (in milliseconds)
+  const [recordingTime, setRecordingTime] = useState(0);
+  const maxDuration = 10000; // 10 seconds (in milliseconds)
   const timeoutRef = useRef(null);
+  const intervalRef = useRef(null);
 
   // references needed for recording audio
   const mediaRecorderRef = useRef(null);
@@ -19,12 +21,26 @@ function Record() {
 
   const navigate = useNavigate();
 
+  const formatTime = (duration) => {
+    // format seconds into mm:ss form
+    if (!duration || isNaN(duration)) return "00:00";
+
+    const minutes = Math.floor(duration / 60);
+    const seconds = Math.floor(duration % 60);
+
+    return `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
+  };
+
   const startRecording = async () => {
     try {
       // request mic permission and return mediastream
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       setErrorMessage("");
       setIsRecording(true);
+      setRecordingTime(0);
+      intervalRef.current = setInterval(() => {
+        setRecordingTime((prev) => prev + 1);
+      }, 1000);
       mediaStreamRef.current = stream;
       // create mediarecorder object
       mediaRecorderRef.current = new MediaRecorder(stream);
@@ -55,7 +71,7 @@ function Record() {
       mediaRecorderRef.current.start();
       timeoutRef.current = setTimeout(() => {
         stopRecording();
-      }, max_duration);
+      }, maxDuration);
     } catch (error) {
       console.log(error);
       // display error message if mic cant be accessed
@@ -83,6 +99,10 @@ function Record() {
     if (timeoutRef.current) {
       clearTimeout(timeoutRef.current);
       timeoutRef.current = null;
+    }
+    if (intervalRef.current) {
+      clearInterval(intervalRef.current);
+      intervalRef.current = null;
     }
   };
 
@@ -124,7 +144,7 @@ function Record() {
               : "bg-linear-to-r from-[#6e41b6] to-[#1a6db3]"
           }`}
         >
-          {isRecording ? "Stop" : "Start"} Recording
+          {isRecording ? "Stop" : recordedURL ? "Redo" : "Start"} Recording
         </button>
         <button
           onClick={cancelRecording}
@@ -148,8 +168,15 @@ function Record() {
         </div>
       )}
       {errorMessage && (
-        <p className="text-white text-center font-medium bg-[#c04848] rounded-lg p-2 max-w-80 mt-10">
+        <p
+          className={`text-white text-center font-medium bg-[#c04848] rounded-lg p-2 max-w-80 ${recordedURL && !isRecording ? "" : "mt-10"}`}
+        >
           {errorMessage}
+        </p>
+      )}
+      {isRecording && (
+        <p className=" font-semibold text-[#083a66] text-xl p-2 max-w-80 mt-10">
+          Currently recording... {formatTime(recordingTime)}
         </p>
       )}
     </div>
