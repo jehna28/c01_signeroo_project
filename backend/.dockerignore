@@ -23,6 +23,7 @@ Thumbs.db
 # Test and coverage
 coverage
 *.log
+**/*.test.js
 
 # Docker files
 Dockerfile
