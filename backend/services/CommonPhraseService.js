@@ -34,12 +34,6 @@ class CommonPhraseService {
     return await this.commonPhraseRepository
                      .fetchCommonPhrasesByCategory(category);
   }
-
-  // Retrieve video URL of the signing of common phrase
-  async getPhraseVideoUrl(commonPhrase) {
-    return await this.commonPhraseRepository
-                     .fetchCommonPhraseUrl(commonPhrase);
-  }
 }
 
 export default CommonPhraseService;
