@@ -1,19 +1,49 @@
 import audioWaveImage from "../assets/audiowave.png";
-import userIcon from "../assets/user-icon.png";
+import defaultProfile from '../assets/default-profile.svg';
+import femaleProfile from '../assets/profile-photo.svg';
+import maleProfile from '../assets/male.PNG';
+import { useState, useEffect } from "react";
 import helpIcon from "../assets/help-icon.png";
 import { Link } from "react-router-dom";
+import { getProfData } from "../api/profile-data";
 
 function PageHeader({ title, subtitle, isLoggedIn = false }) {
+  const [userIcon, setUserIcon] = useState(defaultProfile);
+  const [userName, setUserName] = useState(""); 
+  const token = localStorage.getItem("token");
+
+  async function fetchProfileInfo() {
+    try {
+      const data = await getProfData(token);
+      setUserName(data.username);
+      if (data.profile_pic === "defaultProfile" || !data.profile_pic) {
+        setUserIcon(defaultProfile);
+      } else if (data.profile_pic === "femaleProfile") {
+        setUserIcon(femaleProfile);
+      } else if (data.profile_pic === "maleProfile") {
+        setUserIcon(maleProfile);
+      }
+    } catch (err) {
+      console.error("Error fetching profile info:", err);
+    }
+  }
+
+  useEffect(() => {
+    if (token) {
+      fetchProfileInfo();
+    }
+  }, [token]);
+
   return (
     <>
       <div className="flex w-full items-center justify-between px-8 max-w-6xl mx-auto gap-x-16">
         {isLoggedIn && (
           <div className="flex flex-col items-center flex-none w-32">
             <img src={userIcon} alt="User" className="w-20 h-20" />
-            {/* TODO: display user's name here */}
+            <p className="font-bold text-[#083a66] text-lg">{userName}</p>
             <Link
               to="/profile"
-              className="text-[#538dbf] text-lg font-bold underline mt-2"
+              className="text-[#538dbf] text-lg font-bold underline"
             >
               View Profile
             </Link>

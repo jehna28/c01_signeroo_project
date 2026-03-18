@@ -25,6 +25,7 @@ function App() {
     setIsLoggedIn(true);
     setUser(userData);
     setToken(authToken);
+    localStorage.setItem("token", authToken);
     navigate("/translate");
   };
 
