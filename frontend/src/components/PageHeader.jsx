@@ -7,6 +7,12 @@ import helpIcon from "../assets/help-icon.png";
 import { Link } from "react-router-dom";
 import { getProfData } from "../api/profile-data";
 
+const profile_pic_map = {
+  "defaultProfile": defaultProfile,
+  "femaleProfile": femaleProfile,
+  "maleProfile": maleProfile
+}
+
 function PageHeader({ title, subtitle, isLoggedIn = false }) {
   const [userIcon, setUserIcon] = useState(defaultProfile);
   const [userName, setUserName] = useState(""); 
@@ -16,13 +22,8 @@ function PageHeader({ title, subtitle, isLoggedIn = false }) {
     try {
       const data = await getProfData(token);
       setUserName(data.username);
-      if (data.profile_pic === "defaultProfile" || !data.profile_pic) {
-        setUserIcon(defaultProfile);
-      } else if (data.profile_pic === "femaleProfile") {
-        setUserIcon(femaleProfile);
-      } else if (data.profile_pic === "maleProfile") {
-        setUserIcon(maleProfile);
-      }
+      setUserIcon(profile_pic_map[data.profile_pic] || defaultProfile);
+      
     } catch (err) {
       console.error("Error fetching profile info:", err);
     }
@@ -39,7 +40,7 @@ function PageHeader({ title, subtitle, isLoggedIn = false }) {
       <div className="flex flex-col md:flex-row w-full items-center justify-between px-8 max-w-6xl mx-auto md:gap-x-16 gap-y-6">
         {isLoggedIn && (
           <div className="flex flex-col items-center flex-none w-32">
-            <img src={userIcon} alt="User" className="w-20 h-20" />
+            <img src={userIcon} alt="User" className="w-19 h-19" />
             <p className="font-bold text-[#083a66] text-lg">{userName}</p>
             <Link
               to="/profile"

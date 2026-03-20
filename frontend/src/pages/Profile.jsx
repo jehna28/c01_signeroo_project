@@ -10,6 +10,12 @@ import maleProfile from '../assets/male.PNG';
 import { getProfData } from '../api/profile-data';
 import { updateProfData } from '../api/profile-data';
 
+const profile_pic_map = {
+  "defaultProfile": defaultProfile,
+  "femaleProfile": femaleProfile,
+  "maleProfile": maleProfile
+}
+
 function Profile( { token }) {
     const navigate = useNavigate();
     const [avatar, setAvatar] = useState(defaultProfile);
@@ -30,16 +36,7 @@ function Profile( { token }) {
         setRegion(data.region || "");
 
         setEmail(data.email || "not provided");
-        
-        if (data.profile_pic === "defaultProfile" || !data.profile_pic) {
-            setAvatar(defaultProfile);
-        } else if (data.profile_pic === "femaleProfile") {
-            setAvatar(femaleProfile);
-        } else if (data.profile_pic === "maleProfile") {
-            setAvatar(maleProfile);
-        } else {
-            setAvatar(defaultProfile);
-        }
+        setAvatar(profile_pic_map[data.profile_pic] || defaultProfile);
     }
 
     useEffect(() => {
