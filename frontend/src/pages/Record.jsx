@@ -103,6 +103,11 @@ function Record() {
   const handleConvert = async () => {
     if (!audioBlob) return;
     const transcript = await convertToText(audioBlob);
+
+    if (!transcript || transcript.trim() === "") {
+      setErrorMessage("Translation to text failed. Please try recording again with clearer audio.");
+      return;
+    }
     navigate("/input-text", { state: { transcript } });
   };
 
