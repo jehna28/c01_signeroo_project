@@ -45,18 +45,18 @@ export function Header({ isLoggedIn, handleLogout }) {
       }));
   }
 
+  const handleLinkClick = (link) => {
+    if (link.onClick) link.onClick();
+    setActive(link.link);
+    if (menuOpen) setMenuOpen(false);
+  };
   const items = navlinks.map((link) => (
     <Link
       key={link.label}
       to={link.link}
       className={link.className}
       data-active={active === link.link}
-      onClick={(e) => {
-        if (link.onClick) {
-          link.onClick();
-        }
-        setActive(link.link);
-      }}
+      onClick={() => handleLinkClick(link)}
     >
       {link.label}
     </Link>
@@ -72,9 +72,9 @@ export function Header({ isLoggedIn, handleLogout }) {
   };
   function handleLogolink(isLoggedIn) {
     if (isLoggedIn) {
-      return "/translate"
+      return "/translate";
     } else {
-      return "/landing"
+      return "/landing";
     }
   }
 

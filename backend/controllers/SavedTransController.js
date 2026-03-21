@@ -43,7 +43,7 @@ class SavedTransController {
 
       if (error) throw error;
 
-      res.json(data);
+      res.status(200).json(data);
     } catch (err) {
       console.error("Fetch saved messages error:", err);
       res.status(500).json({ error: "Failed to fetch saved messages" });
@@ -64,10 +64,35 @@ class SavedTransController {
 
       if (error) throw error;
 
-      res.json(data);
+      res.status(200).json(data);
     } catch (err) {
       console.error("Fetch recent messages error:", err);
       res.status(500).json({ error: "Failed to fetch recent messages" });
+    }
+  }
+
+  static async deleteSavedMessage(req, res) {
+    try {
+      const userId = req.user.id;
+      const messageId = req.params.id;
+
+      if (!messageId) {
+        return res.status(400).json({ error: "Missing messageId" });
+      }
+      const { data, error } = await supabase
+        .schema("coredevs")
+        .from("messages")
+        .update({ is_saved: false })
+        .eq("user_id", userId)
+        .eq("id", messageId)
+        .select()
+        .single();
+
+      if (error) throw error;
+      res.status(200).json(data);
+    } catch (err) {
+      console.error("Delete saved message error:", err);
+      res.status(500).json({ error: "Failed to delete saved message" });
     }
   }
 }

@@ -9,6 +9,13 @@ import edit from '../assets/Edit.svg';
 import maleProfile from '../assets/male.PNG';
 import { getProfData } from '../api/profile-data';
 import { updateProfData } from '../api/profile-data';
+import { requestPasswordReset } from '../api/profile-data';
+
+const profile_pic_map = {
+  "defaultProfile": defaultProfile,
+  "femaleProfile": femaleProfile,
+  "maleProfile": maleProfile
+}
 
 function Profile( { token }) {
     const navigate = useNavigate();
@@ -30,16 +37,7 @@ function Profile( { token }) {
         setRegion(data.region || "");
 
         setEmail(data.email || "not provided");
-        
-        if (data.profile_pic === "defaultProfile" || !data.profile_pic) {
-            setAvatar(defaultProfile);
-        } else if (data.profile_pic === "femaleProfile") {
-            setAvatar(femaleProfile);
-        } else if (data.profile_pic === "maleProfile") {
-            setAvatar(maleProfile);
-        } else {
-            setAvatar(defaultProfile);
-        }
+        setAvatar(profile_pic_map[data.profile_pic] || defaultProfile);
     }
 
     useEffect(() => {
@@ -47,6 +45,17 @@ function Profile( { token }) {
             fetchDetails();
         }
     }, [token]);
+
+    async function handlePasswordResetRequest() {
+        if (!token) return;
+        try {
+            await requestPasswordReset(token);
+            alert("Check your email for password reset link!");
+        } catch (err) {
+            alert("Something went wrong. Please try again later.");
+            consoler.error(err);
+        }
+    }
 
     async function updateData(updatedfield) {
         try {
@@ -154,7 +163,7 @@ function Profile( { token }) {
                         <div className="bg-white rounded-lg shadow-md p-1 w-full max-w-xl">
                             <div className='flex justify-between'>
                                 <p className="text-sm md:text-base text-gray-400 px-3 py-1">{password}</p>
-                                <img className='scale-85'src={edit}></img>
+                                <img onClick={handlePasswordResetRequest} className='scale-85'src={edit}></img>
                             </div>
                         </div>
                     </div>
