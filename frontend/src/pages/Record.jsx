@@ -115,7 +115,7 @@ function Record() {
           isLoggedIn={true} // recording feature is only for registered users
         />
       </div>
-      <div className="grid grid-cols-2 gap-6 w-full max-w-3xl">
+      <div className="grid grid-cols-2 gap-6 w-full max-w-3xl px-4">
         <button
           onClick={toggleRecording}
           className={`cursor-pointer flex-1 rounded-xl text-white text-lg font-bold py-5 px-4 transition-all duration-300 ${
