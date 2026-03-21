@@ -6,6 +6,7 @@ import SavedTranslationContainer from '../components/SavedTranslationContainer';
 import { markSaved } from '../api/saved-translations';
 import { getSavedTranslations } from '../api/saved-translations';
 import { getRecentTranslations } from '../api/saved-translations';
+import { deleteSavedTranslation } from '../api/saved-translations';
 
 function SavedTranslations( { token }) {
     
@@ -41,6 +42,17 @@ function SavedTranslations( { token }) {
         }
     };
 
+    async function handleDelete(messageId) {
+        try {
+            await deleteSavedTranslation(messageId, token);
+            await fetchSavedTranslations();
+            await fetchRecentTranslations();
+        }
+        catch (error) {
+            console.error("Error deleting saved translation:", error);
+        }
+    };
+
     useEffect(() => {
         fetchRecentTranslations();
         fetchSavedTranslations();
@@ -57,13 +69,13 @@ function SavedTranslations( { token }) {
             <div className='flex flex-col gap-4 py-12'>
                 <h1 className='italic text-left text-[#073965] text-[19px] md:text-[25px]'>Past 24 hours:</h1>
                 {recentTranslations.map((translation) => (
-                    <SavedTranslationContainer key={translation.id} translation={translation} handleSave={handleSave} />
+                    <SavedTranslationContainer key={translation.id} translation={translation} handleSave={handleSave} handleDelete={handleDelete} />
                 ))}
             </div>
             <div className='flex flex-col gap-4 py-7'>
                 <h1 className='italic text-left text-[#073965] text-[19px] md:text-[25px]'>Saved Translations:</h1>
                 {savedTranslations.map((translation) => (
-                    <SavedTranslationContainer key={translation.id} translation={translation} handleSave={handleSave} />
+                    <SavedTranslationContainer key={translation.id} translation={translation} handleSave={handleSave} handleDelete={handleDelete} />
                 ))}
             </div>
             
