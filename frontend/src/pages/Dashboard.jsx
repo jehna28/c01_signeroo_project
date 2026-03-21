@@ -13,7 +13,7 @@ function Dashboard() {
           subtitle="Record or type a short message and convert it into sign language!"
           isLoggedIn={true}
         />
-        <div className="grid grid-cols-1 md:grid-cols-3 w-full max-w-4xl gap-6 md:gap-x-9 items-center mt-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 w-full max-w-4xl gap-6 md:gap-x-9 items-center mt-2">
           <h1 className="font-medium italic text-[#083a66] text-3xl md:text-4xl text-center md:text-left max-w-full md:max-w-xl mb-4 md:mb-0">
             Click the Microphone to Start Recording
           </h1>

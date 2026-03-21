@@ -134,8 +134,8 @@ function Record() {
   };
 
   return (
-    <div className="flex flex-col items-center min-h-screen bg-radial from-[#7ab9ea] to-[#cee2f2] py-10">
-      <div className="w-full mt-6">
+    <div className="flex flex-col items-center min-h-screen bg-radial from-[#7ab9ea] to-[#cee2f2] pb-10">
+      <div className="w-full mt-10 mb-2">
         <PageHeader
           title="Signeroo"
           subtitle="Record or type a short message and convert it into sign language!"
@@ -161,12 +161,12 @@ function Record() {
         </button>
       </div>
       <div className="grid grid-cols-2 w-full max-w-3xl px-4">
-        <p className="italic text-[#083a66] text-md p-2 max-w-80">
+        <p className="italic text-[#083a66] text-xs md:text-base p-2 max-w-80">
           {!isRecording && "Maximum 10 seconds"}
         </p>
       </div>
       {recordedURL && !isRecording && (
-        <div className="flex flex-col  w-full max-w-3xl py-10">
+        <div className="flex flex-col  w-full max-w-3xl py-10 px-4">
           <label className="block italic font-medium text-[#083a66] mb-2 text-2xl">
             Your audio is recorded!
           </label>

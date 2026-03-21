@@ -19,6 +19,7 @@ import SavedTranslations from "./pages/SavedTranslations";
 import Translation from "./pages/Translation";
 import Record from "./pages/Record";
 import Support from "./pages/Support";
+import ResetPassword from "./pages/ResetPassword";
 
 function App() {
   const [isLoggedIn, setIsLoggedIn] = useState(
@@ -101,6 +102,11 @@ function App() {
           path="/saved-translations"
           exact
           element={protectedRoute(<SavedTranslations token={token} />)}
+        />
+        <Route 
+          path="/reset-password"
+          exact
+          element={protectedRoute(<ResetPassword token={token} />)}
         />
         <Route
           path="/input-text"
