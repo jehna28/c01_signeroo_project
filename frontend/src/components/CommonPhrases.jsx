@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useContext } from 'react';
 import { CommonPhraseContext } from '../context/CommonPhraseContext.jsx';
@@ -13,6 +13,7 @@ function CommonPhrases() {
   const [selectedCategory, setSelectedCategory] = useState(null);
   const [loading, setLoading] = useState(false);
   const [status, setStatus] = useState('');
+  const phraseContainerRef = useRef(null);
 
 
   useEffect(() => {
@@ -20,6 +21,12 @@ function CommonPhrases() {
       setSelectedCategory(categories[0].category);
     }
   }, [categories]);
+
+  useEffect(() => {
+    if (phraseContainerRef.current) {
+      phraseContainerRef.current.scrollTop = 0;
+    }
+  }, [selectedCategory]);
 
   const currentPhrases = commonPhrases[selectedCategory] || [];
 
@@ -39,17 +46,17 @@ function CommonPhrases() {
   };
 
   return (
-    <div className="flex justify-center items-center min-h-full">
-      <div className="flex flex-col min-h-full w-full max-w-6xl rounded-2xl overflow-hidden">
-        <div className="bg-sky-600 text-white px-6 py-4">
-        <h1 className="text-xl font-bold">Select a Common Phrase for Quick Translation</h1>
+    <div className="flex w-full min-h-full items-center justify-center px-3 py-3 sm:px-4">
+      <div className="flex h-[30rem] w-full max-w-4xl flex-col overflow-hidden rounded-2xl sm:h-[27rem] lg:h-[16rem]">
+        <div className="bg-sky-600 px-4 py-3 text-white sm:px-6 sm:py-4">
+        <h1 className="text-lg font-bold sm:text-xl">Select a Common Phrase for Quick Translation</h1>
       </div>
-      <div className="flex flex-1 overflow-hidden bg-white/75">
-        <div className="flex flex-col w-48">
-          <div className="p-4">
+      <div className="flex flex-1 flex-col overflow-hidden bg-white/75 md:flex-row">
+        <div className="flex w-full flex-col border-b border-sky-100 md:w-48 md:border-b-0 md:border-r">
+          <div className="p-3 sm:p-4">
             <h2 className="text-lg font-bold text-gray-800">Categories</h2>
           </div>
-          <div className="flex-1 max-h-40 px-4 pb-4 overflow-y-auto scrollbar">
+          <div className="flex-1 overflow-y-auto px-3 pb-3 scrollbar sm:px-4 sm:pb-4">
             <div className="space-y-2">
               {categories.map((category) => (
                 <button
@@ -67,15 +74,15 @@ function CommonPhrases() {
             </div>
           </div>
         </div>
-        <div className="flex-1 overflow-y-auto p-5">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 max-h-50 overflow-y-auto scrollbar">
+        <div className="flex-1 overflow-y-auto p-3 sm:p-4 md:p-5">
+          <div ref={phraseContainerRef} className="grid h-full grid-cols-1 gap-3 overflow-y-auto pr-2 scrollbar sm:grid-cols-2 sm:gap-4 sm:pr-3 lg:grid-cols-4 content-start">
             {currentPhrases.map((phrase) => (
               <button
                 key={phrase.phrase}
                 onClick={() => handlePhraseClick(phrase)}
-                className="border-2 border-sky-600 rounded-lg p-3 min-w-38.5 bg-white hover:border-cyan-400 cursor-pointer group"
+                className="group w-full min-w-0 cursor-pointer rounded-lg border-2 border-sky-600 bg-white p-3 hover:border-cyan-400"
               >
-                <p className="font-semibold text-blue-950 text-base group-hover:text-cyan-400">
+                <p className="break-words text-base font-semibold text-blue-950 group-hover:text-cyan-400">
                   {phrase.phrase}
                 </p>
               </button>
