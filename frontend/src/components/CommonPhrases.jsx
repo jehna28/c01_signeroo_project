@@ -46,7 +46,7 @@ function CommonPhrases() {
   };
 
   return (
-    <div className="flex w-full min-h-full items-center justify-center px-3 py-3 sm:px-4">
+    <div className="flex w-full min-h-full items-center justify-center">
       <div className="flex h-[30rem] w-full max-w-4xl flex-col overflow-hidden rounded-2xl sm:h-[27rem] lg:h-[16rem]">
         <div className="bg-sky-600 px-4 py-3 text-white sm:px-6 sm:py-4">
         <h1 className="text-lg font-bold sm:text-xl">Select a Common Phrase for Quick Translation</h1>
