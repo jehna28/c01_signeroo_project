@@ -13,9 +13,9 @@ const commonPhraseController = new CommonPhraseController(commonPhraseService);
 router.get("/categories", commonPhraseController.getCategories
                                                 .bind(commonPhraseController));
 
-// Add new common phrase category
-// router.post("/categories", commonPhraseController.addCategory
-//                                                  .bind(commonPhraseController));
+//Add new common phrase category
+router.post("/categories", commonPhraseController.addCategory
+                                                 .bind(commonPhraseController));
 
 // Get common phrases in category
 router.get("/categories/:category/phrases", 
@@ -23,7 +23,7 @@ router.get("/categories/:category/phrases",
                                  .bind(commonPhraseController));
 
 // Add new common phrase
-// router.post("/phrases", commonPhraseController.addPhrase
-//                                               .bind(commonPhraseController));
+router.post("/phrases", commonPhraseController.addPhrase
+                                              .bind(commonPhraseController));
 
 export default router;
