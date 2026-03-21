@@ -76,10 +76,14 @@ class ProfileController {
             await transporter.sendMail({
                 from: process.env.EMAIL_USER,
                 to: user.email,
-                subject: "Password Reset Request",
+                subject: "Password Reset Request for Signeroo",
                 html: `<p>Hi ${user.username},</p>
-                    <p>Click below to reset your password. Link expires in 15 minutes.</p>
-                    <a href="${resetLink}">${resetLink}</a>`,
+                    </p>
+                    <p>Your Signeroo password can be reset by clicking the button below within 15 minutes of recieving this email.</p>
+                    <p>If you did not request a password reset, please ignore this email.</p>
+                    <a href="${resetLink}"
+                        style="display: inline-block; padding: 10px 20px; font-size: 16px; color: white; background-color: #2778aa; text-decoration: none; border-radius: 5px;">
+                    > Reset Password </a>`,
             });
 
             res.json({ message: "Password reset email sent" });
