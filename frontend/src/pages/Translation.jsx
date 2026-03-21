@@ -1,6 +1,6 @@
-import { useNavigate, useLocation } from 'react-router-dom';
-import { useState, useEffect } from 'react';
-import PageHeader from '../components/PageHeader.jsx';
+import { useNavigate, useLocation } from "react-router-dom";
+import { useState, useEffect } from "react";
+import PageHeader from "../components/PageHeader.jsx";
 
 function Translation({ isLoggedIn = false }) {
   const navigate = useNavigate();
@@ -14,8 +14,7 @@ function Translation({ isLoggedIn = false }) {
     if (location.state?.videoUrl) {
       setSigning(location.state.videoUrl);
       setText(location.state.text);
-    } else
-      setError(true);
+    } else setError(true);
   }, [location]);
   return (
     <div className="flex flex-col items-center min-h-screen bg-radial from-[#7ab9ea] to-[#cee2f2] py-10">
@@ -39,8 +38,17 @@ function Translation({ isLoggedIn = false }) {
               Message:
               <span className="text-sky-700"> {text} </span>
             </p>
-            <div className="max-w-2xl w-full">
-              {signing && <video src={signing} controls autoPlay playsInline muted className="w-full rounded-lg" />}
+            <div className="max-w-2xl w-full px-4">
+              {signing && (
+                <video
+                  src={signing}
+                  controls
+                  autoPlay
+                  playsInline
+                  muted
+                  className="w-full rounded-lg"
+                />
+              )}
             </div>
             <button
               onClick={() => navigate(-1)}
