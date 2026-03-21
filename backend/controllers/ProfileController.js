@@ -8,7 +8,7 @@ class ProfileController {
             const { data, error } = await supabase
                 .schema('coredevs')
                 .from('users')
-                .select('firstname, lastname, region, email, profile_pic')
+                .select('username, firstname, lastname, region, email, profile_pic')
                 .eq('id', userId)
                 .single();
 
