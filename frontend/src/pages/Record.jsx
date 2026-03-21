@@ -134,8 +134,8 @@ function Record() {
   };
 
   return (
-    <div className="flex flex-col items-center min-h-screen bg-radial from-[#7ab9ea] to-[#cee2f2] py-10">
-      <div className="w-full mt-6">
+    <div className="flex flex-col items-center min-h-screen bg-radial from-[#7ab9ea] to-[#cee2f2] pb-10">
+      <div className="w-full mt-6 mb-2">
         <PageHeader
           title="Signeroo"
           subtitle="Record or type a short message and convert it into sign language!"
