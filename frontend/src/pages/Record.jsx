@@ -161,7 +161,7 @@ function Record() {
         </button>
       </div>
       <div className="grid grid-cols-2 w-full max-w-3xl px-4">
-        <p className="italic text-[#083a66] text-md p-2 max-w-80">
+        <p className="italic text-[#083a66] text-xs md:text-base p-2 max-w-80">
           {!isRecording && "Maximum 10 seconds"}
         </p>
       </div>

@@ -78,7 +78,7 @@ function PageHeader({ title, subtitle, isLoggedIn = false }) {
           </Link>
         </div>
       </div>
-      <h2 className="md:hidden text-center italic font-medium text-[#083a66] mx-2 mt-2">
+      <h2 className="md:hidden text-center italic font-medium text-[#083a66] mx-2 mt-4 px-4">
         {subtitle}
       </h2>
       <div
