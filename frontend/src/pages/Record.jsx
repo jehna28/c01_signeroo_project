@@ -166,7 +166,7 @@ function Record() {
         </p>
       </div>
       {recordedURL && !isRecording && (
-        <div className="flex flex-col  w-full max-w-3xl py-10">
+        <div className="flex flex-col  w-full max-w-3xl py-10 px-4">
           <label className="block italic font-medium text-[#083a66] mb-2 text-2xl">
             Your audio is recorded!
           </label>
