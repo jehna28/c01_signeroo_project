@@ -59,7 +59,7 @@ function ResetPassword() {
                         value={newPassword}
                         onChange={(e) => setNewPassword(e.target.value)}
                         placeholder="Enter new password"
-                        className="w-full px-4 py-3 rounded-lg border-2 border-[#1a6db3] focus:outline-none focus:ring-2 focus:ring-[#1a6db3]"
+                        className="w-full px-4 py-3 bg-white rounded-lg border-2 border-[#1a6db3] focus:outline-none focus:ring-2 focus:ring-[#1a6db3]"
                         required
                     />
                     <button
