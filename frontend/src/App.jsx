@@ -13,6 +13,7 @@ import SavedTranslations from "./pages/SavedTranslations";
 import Translation from "./pages/Translation";
 import Record from "./pages/Record";
 import Support from "./pages/Support";
+import ResetPassword from "./pages/ResetPassword";
 
 function App() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
@@ -65,6 +66,7 @@ function App() {
         <Route path="/support" exact element={<Support />} />
         {/* For any unset paths, show landing page by default (can be changed after) */}
         <Route path="*" element={<Landing />} />
+        <Route path="/reset-password" element={<ResetPassword />} />
       </Routes>
       <Footer isLoggedIn={isLoggedIn} />
     </>
