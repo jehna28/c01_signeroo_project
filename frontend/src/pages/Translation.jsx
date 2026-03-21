@@ -9,6 +9,7 @@ function Translation({ isLoggedIn = false }) {
   const [signing, setSigning] = useState(null);
   const [text, setText] = useState(null);
   const [error, setError] = useState(false);
+  const fromSaved = location.state?.from_saved;
 
   useEffect(() => {
     if (location.state?.videoUrl) {
@@ -54,7 +55,7 @@ function Translation({ isLoggedIn = false }) {
               onClick={() => navigate(-1)}
               className="w-72 rounded-xl bg-blue-950 text-white text-lg py-3 px-4 hover:opacity-90 cursor-pointer"
             >
-              Translate Another Message →
+              {fromSaved ? "View More Saved Translations" : "Translate Another Message →" }
             </button>
           </>
         )}
