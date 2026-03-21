@@ -103,6 +103,11 @@ function App() {
           exact
           element={protectedRoute(<SavedTranslations token={token} />)}
         />
+        <Route 
+          path="/reset-password"
+          exact
+          element={protectedRoute(<ResetPassword token={token} />)}
+        />
         <Route
           path="/input-text"
           exact
@@ -122,7 +127,6 @@ function App() {
 
         {/* For any unset paths, show the landing page*/}
         <Route path="*" element={<Landing />} />
-        <Route path="/reset-password" element={<ResetPassword />} />
       </Routes>
       <Footer isLoggedIn={isLoggedIn} />
     </>
