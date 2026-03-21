@@ -42,7 +42,7 @@ function Dashboard() {
             </button>
           </div>
         </div>
-        <div className="mt-10 w-full max-w-4xl mx-auto flex items-center justify-center px-4 md:px-0">
+        <div className="mt-10 w-full max-w-4xl mx-auto flex items-center justify-center">
           <CommonPhrases />
         </div>
       </div>
