@@ -43,7 +43,7 @@ class SavedTransController {
 
       if (error) throw error;
 
-      res.json(data);
+      res.status(200).json(data);
     } catch (err) {
       console.error("Fetch saved messages error:", err);
       res.status(500).json({ error: "Failed to fetch saved messages" });
@@ -64,7 +64,7 @@ class SavedTransController {
 
       if (error) throw error;
 
-      res.json(data);
+      res.status(200).json(data);
     } catch (err) {
       console.error("Fetch recent messages error:", err);
       res.status(500).json({ error: "Failed to fetch recent messages" });
@@ -85,7 +85,8 @@ class SavedTransController {
         .update({ is_saved: false })
         .eq("user_id", userId)
         .eq("id", messageId)
-        .select();
+        .select()
+        .single();
 
       if (error) throw error;
       res.status(200).json(data);
