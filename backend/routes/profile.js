@@ -7,4 +7,7 @@ const router = express.Router();
 router.patch("/", authMiddleware, ProfileController.updateProfileInfo);
 router.get("/", authMiddleware, ProfileController.getProfileData);
 
+router.post("/request-password-reset", authMiddleware, ProfileController.requestPasswordReset);
+router.post("/confirm-password-reset", ProfileController.confirmPasswordReset);
+
 export default router;
