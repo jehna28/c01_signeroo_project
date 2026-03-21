@@ -9,7 +9,6 @@ function Login({ onLoginSuccess }) {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
-  // Local username/password login
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError("");
@@ -25,7 +24,6 @@ function Login({ onLoginSuccess }) {
     }
   };
 
-  // Google login
   const handleGoogleLogin = async (credentialResponse) => {
     if (!credentialResponse?.credential) {
       setError("Google login failed");
@@ -36,7 +34,6 @@ function Login({ onLoginSuccess }) {
     setLoading(true);
 
     try {
-      // Send Google ID token to backend
       const result = await loginWithGoogle(credentialResponse.credential);
       onLoginSuccess(result.user, result.token);
     } catch (err) {
@@ -57,13 +54,13 @@ function Login({ onLoginSuccess }) {
           </div>
         )}
 
-        {/* Local login form */}
         <form onSubmit={handleSubmit}>
           <div className="mb-4">
-            <label className="block text-sm font-medium text-gray-700 mb-2">
+            <label htmlFor="username" className="block text-sm font-medium text-gray-700 mb-2">
               Username
             </label>
             <input
+              id="username"
               type="text"
               value={username}
               onChange={(e) => setUsername(e.target.value)}
@@ -74,10 +71,11 @@ function Login({ onLoginSuccess }) {
           </div>
 
           <div className="mb-6">
-            <label className="block text-sm font-medium text-gray-700 mb-2">
+            <label htmlFor="password" className="block text-sm font-medium text-gray-700 mb-2">
               Password
             </label>
             <input
+              id="password"
               type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
@@ -98,7 +96,6 @@ function Login({ onLoginSuccess }) {
 
         <div className="my-4 text-center text-gray-500">OR</div>
 
-        {/* Google login */}
         <div className="flex justify-center">
           <GoogleLogin
             onSuccess={handleGoogleLogin}

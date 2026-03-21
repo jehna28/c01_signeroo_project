@@ -4,13 +4,11 @@ import { BrowserRouter } from "react-router-dom";
 import Login from "./Login";
 import * as authApi from "../api/auth";
 
-// Mock the auth API
 vi.mock("../api/auth", () => ({
   loginUser: vi.fn(),
   loginWithGoogle: vi.fn()
 }));
 
-// Mock Google Login component
 vi.mock("@react-oauth/google", () => ({
   GoogleLogin: ({ onSuccess, onError }) => (
     <button
@@ -36,7 +34,7 @@ describe("Login Component", () => {
   test("should render login form", () => {
     renderWithRouter(<Login onLoginSuccess={mockOnLoginSuccess} />);
 
-    expect(screen.getByText("Login")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Login" })).toBeInTheDocument();
     expect(screen.getByLabelText("Username")).toBeInTheDocument();
     expect(screen.getByLabelText("Password")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Login" })).toBeInTheDocument();
@@ -89,7 +87,6 @@ describe("Login Component", () => {
   });
 
   test("should disable login button while loading", async () => {
-    // Delay the promise to keep loading state
     authApi.loginUser.mockImplementation(
       () => new Promise((resolve) => setTimeout(resolve, 100))
     );

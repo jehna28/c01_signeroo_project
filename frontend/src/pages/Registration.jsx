@@ -49,13 +49,12 @@ function Registration({ onRegistrationSuccess }) {
         )}
 
         <form onSubmit={handleSubmit}>
-
-          {/* FIRST NAME */}
           <div className="mb-4">
-            <label className="block text-sm font-medium text-gray-700 mb-2">
+            <label htmlFor="firstname" className="block text-sm font-medium text-gray-700 mb-2">
               First Name
             </label>
             <input
+              id="firstname"
               name="firstname"
               value={form.firstname}
               onChange={handleChange}
@@ -65,12 +64,12 @@ function Registration({ onRegistrationSuccess }) {
             />
           </div>
 
-          {/* LAST NAME */}
           <div className="mb-4">
-            <label className="block text-sm font-medium text-gray-700 mb-2">
+            <label htmlFor="lastname" className="block text-sm font-medium text-gray-700 mb-2">
               Last Name
             </label>
             <input
+              id="lastname"
               name="lastname"
               value={form.lastname}
               onChange={handleChange}
@@ -80,12 +79,12 @@ function Registration({ onRegistrationSuccess }) {
             />
           </div>
 
-          {/* EMAIL */}
           <div className="mb-4">
-            <label className="block text-sm font-medium text-gray-700 mb-2">
+            <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-2">
               Email
             </label>
             <input
+              id="email"
               name="email"
               type="email"
               value={form.email}
@@ -96,12 +95,12 @@ function Registration({ onRegistrationSuccess }) {
             />
           </div>
 
-          {/* REGION */}
           <div className="mb-4">
-            <label className="block text-sm font-medium text-gray-700 mb-2">
+            <label htmlFor="region" className="block text-sm font-medium text-gray-700 mb-2">
               Region
             </label>
             <input
+              id="region"
               name="region"
               value={form.region}
               onChange={handleChange}
@@ -111,12 +110,12 @@ function Registration({ onRegistrationSuccess }) {
             />
           </div>
 
-          {/* USERNAME */}
           <div className="mb-4">
-            <label className="block text-sm font-medium text-gray-700 mb-2">
+            <label htmlFor="username" className="block text-sm font-medium text-gray-700 mb-2">
               Username
             </label>
             <input
+              id="username"
               name="username"
               value={form.username}
               onChange={handleChange}
@@ -126,12 +125,12 @@ function Registration({ onRegistrationSuccess }) {
             />
           </div>
 
-          {/* PASSWORD */}
           <div className="mb-6">
-            <label className="block text-sm font-medium text-gray-700 mb-2">
+            <label htmlFor="password" className="block text-sm font-medium text-gray-700 mb-2">
               Password
             </label>
             <input
+              id="password"
               name="password"
               type="password"
               value={form.password}

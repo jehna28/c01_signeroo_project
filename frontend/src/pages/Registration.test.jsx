@@ -24,7 +24,7 @@ describe("Registration Component", () => {
       <Registration onRegistrationSuccess={mockOnRegistrationSuccess} />
     );
 
-    expect(screen.getByText("Register")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Register" })).toBeInTheDocument();
     expect(screen.getByLabelText("First Name")).toBeInTheDocument();
     expect(screen.getByLabelText("Last Name")).toBeInTheDocument();
     expect(screen.getByLabelText("Email")).toBeInTheDocument();
@@ -155,15 +155,32 @@ describe("Registration Component", () => {
     expect(mockOnRegistrationSuccess).not.toHaveBeenCalled();
   });
 
-  test("should show error for missing required fields", async () => {
-    const errorResponse = { error: "All fields are required" };
+  test("should show error when API returns missing fields error", async () => {
     authApi.registerUser.mockRejectedValueOnce(new Error("All fields are required"));
 
     renderWithRouter(
       <Registration onRegistrationSuccess={mockOnRegistrationSuccess} />
     );
 
-    // Submit without filling all fields
+    fireEvent.change(screen.getByLabelText("First Name"), {
+      target: { value: "John" }
+    });
+    fireEvent.change(screen.getByLabelText("Last Name"), {
+      target: { value: "Doe" }
+    });
+    fireEvent.change(screen.getByLabelText("Email"), {
+      target: { value: "test@example.com" }
+    });
+    fireEvent.change(screen.getByLabelText("Region"), {
+      target: { value: "Cape Town" }
+    });
+    fireEvent.change(screen.getByLabelText("Username"), {
+      target: { value: "newuser" }
+    });
+    fireEvent.change(screen.getByLabelText("Password"), {
+      target: { value: "password123" }
+    });
+    
     fireEvent.click(screen.getByRole("button", { name: "Register" }));
 
     await waitFor(() => {
