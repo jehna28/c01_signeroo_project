@@ -50,6 +50,17 @@ function App() {
     }
   };
 
+  {
+    /* protecting paths that only guests can access (login and register) */
+  }
+  const guestRoute = (page) => {
+    if (isLoggedIn) {
+      return <Navigate to="/translate" replace={true} />;
+    } else {
+      return page;
+    }
+  };
+
   return (
     <>
       {/* Unprotected paths (guests can access) */}
@@ -59,12 +70,14 @@ function App() {
         <Route
           path="/login"
           exact
-          element={<Login onLoginSuccess={handleLoginSuccess} />}
+          element={guestRoute(<Login onLoginSuccess={handleLoginSuccess} />)}
         />
         <Route
           path="/registration"
           exact
-          element={<Registration onRegistrationSuccess={handleLoginSuccess} />}
+          element={guestRoute(
+            <Registration onRegistrationSuccess={handleLoginSuccess} />,
+          )}
         />
         <Route path="/demo" exact element={<GuestUser />} />
         <Route path="/support" exact element={<Support />} />
@@ -101,8 +114,8 @@ function App() {
         />
         <Route path="/record" exact element={protectedRoute(<Record />)} />
 
-        {/* For any unset paths, if the user is logged in, go to translator, else show landing page*/}
-        <Route path="*" element={isLoggedIn ? <Dashboard /> : <Landing />} />
+        {/* For any unset paths, show the landing page*/}
+        <Route path="*" element={<Landing />} />
       </Routes>
       <Footer isLoggedIn={isLoggedIn} />
     </>
