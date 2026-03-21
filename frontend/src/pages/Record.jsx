@@ -175,9 +175,14 @@ function Record() {
         </p>
       )}
       {isRecording && (
-        <p className=" font-semibold text-[#083a66] text-xl p-2 max-w-80 mt-10">
-          Currently recording... {formatTime(recordingTime)}
-        </p>
+        <>
+          <p className="font-semibold text-[#083a66] text-xl p-2 max-w-80 mt-10">
+            Currently recording...
+          </p>
+          <p className="font-semibold text-[#083a66] text-4xl p-2 max-w-80">
+            {formatTime(recordingTime)}
+          </p>
+        </>
       )}
     </div>
   );
