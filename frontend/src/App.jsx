@@ -21,9 +21,15 @@ import Record from "./pages/Record";
 import Support from "./pages/Support";
 
 function App() {
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
-  const [user, setUser] = useState(null);
-  const [token, setToken] = useState("");
+  const [isLoggedIn, setIsLoggedIn] = useState(
+    () => !!localStorage.getItem("token"),
+  );
+  const [user, setUser] = useState(() => {
+    const storedUser = localStorage.getItem("user");
+    return storedUser ? JSON.parse(storedUser) : null;
+  });
+  const [token, setToken] = useState(() => localStorage.getItem("token") || "");
+
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -32,6 +38,7 @@ function App() {
     setUser(userData);
     setToken(authToken);
     localStorage.setItem("token", authToken);
+    localStorage.setItem("user", JSON.stringify(userData));
     navigate("/translate");
   };
 
@@ -39,26 +46,24 @@ function App() {
     setIsLoggedIn(false);
     setUser(null);
     setToken(null);
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
     navigate("/login", { replace: true });
   };
 
   const protectedRoute = (page) => {
     if (!isLoggedIn) {
       return <Navigate to="/landing" replace={true} />;
-    } else {
-      return page;
     }
+    return page;
   };
 
-  {
-    /* protecting paths that only guests can access (login and register) */
-  }
+  // protecting paths that only guests can access (login and register)
   const guestRoute = (page) => {
     if (isLoggedIn) {
       return <Navigate to="/translate" replace={true} />;
-    } else {
-      return page;
     }
+    return page;
   };
 
   return (
