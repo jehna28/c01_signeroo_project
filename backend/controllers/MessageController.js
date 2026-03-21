@@ -4,7 +4,7 @@ class MessageController {
   // Save a translated message
   static async saveMessage(req, res) {
     try {
-      const { original_text, gloss_sequence, emotion } = req.body;
+      const { original_text, gloss_sequence, emotion, video_url } = req.body;
       const userId = req.user.id; // from JWT middleware
 
       if (!original_text || !gloss_sequence) {
@@ -20,6 +20,7 @@ class MessageController {
             original_text,
             gloss_sequence,
             emotion: emotion ?? "",
+            video_url: video_url ?? null,  // Store the video URL
           },
         ])
         .select()

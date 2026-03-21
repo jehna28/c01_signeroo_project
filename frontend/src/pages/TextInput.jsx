@@ -31,9 +31,15 @@ function TextInput({ token, generatedMsg }) {
     e.preventDefault();
     setLoading(true);
     try {
+      // Get translation with video URL
       const translatedRes = await getTranslation(text, emotion);
       const gloss = translatedRes.gloss;
-      const savedRes = await saveMsg(text, gloss, emotion, token);
+      const videoUrl = translatedRes.videoUrl;  // Extract video URL from response
+      
+      // Save message with video URL
+      const savedRes = await saveMsg(text, gloss, emotion, videoUrl, token);
+      
+      // Clear text and navigate to translation page
       setText("");
 
       navigate("/translation", {
