@@ -125,7 +125,9 @@ function Record() {
     const transcript = await convertToText(audioBlob);
 
     if (!transcript || transcript.trim() === "") {
-      setErrorMessage("Translation to text failed. Please try recording again with clearer audio.");
+      setErrorMessage(
+        "Translation to text failed. Please try recording again with clearer audio.",
+      );
       return;
     }
     navigate("/input-text", { state: { transcript } });
@@ -158,6 +160,11 @@ function Record() {
           Cancel Recording
         </button>
       </div>
+      <div className="grid grid-cols-2 w-full max-w-3xl px-4">
+        <p className="italic text-[#083a66] text-md p-2 max-w-80">
+          {!isRecording && "Maximum 10 seconds"}
+        </p>
+      </div>
       {recordedURL && !isRecording && (
         <div className="flex flex-col  w-full max-w-3xl py-10">
           <label className="block italic font-medium text-[#083a66] mb-2 text-2xl">
@@ -184,8 +191,13 @@ function Record() {
           <p className="font-semibold text-[#083a66] text-xl p-2 max-w-80 mt-10">
             Currently recording...
           </p>
-          <p className="font-semibold text-[#083a66] text-4xl p-2 max-w-80">
+          <p
+            className={`font-semibold text-4xl p-2 max-w-80 ${recordingTime <= 6 ? "text-[#083a66]" : "text-[#db291d]"}`}
+          >
             {formatTime(recordingTime)}
+          </p>
+          <p className="italic text-[#083a66] text-md p-2 max-w-80">
+            Up to 10 seconds
           </p>
         </>
       )}
