@@ -40,12 +40,12 @@ describe("ProfileController", () => {
 
     describe("getProfileData", () => {
         test("returns 200 on fetching profile data", async () => {
-            const mockData = {
-                username: "anne",
-                firstname: "Anne",
-                lastname: "j",
-                region: "CapeTown",
-                email: "temp_24@example.com",
+            const mockData = { 
+                username: "anne", 
+                firstname: "Anne", 
+                lastname: "j", 
+                region: "CapeTown", 
+                email: "temp_24@example.com", 
                 profile_pic: "femaleProfile"
             }
             mockSupabase.single.mockResolvedValue({
@@ -72,7 +72,9 @@ describe("ProfileController", () => {
 
     describe("updateProfileInfo", () => {
         test("returns 201 on updating profile_pic", async () => {
-            req.body = { profile_pic : "defaultProfile" };
+            req.body = { 
+                profile_pic : "defaultProfile" 
+            };
             const updatedData = [{ id: 24, profile_pic: "defaultProfile" }];
             mockSupabase.select.mockResolvedValue({
                 data: updatedData,
@@ -87,7 +89,11 @@ describe("ProfileController", () => {
         });
 
         test("returns 201 on updating other profile details", async () => {
-            req.body = { firstname : "Ann", lastname: "Claire", region: "SA Region"};
+            req.body = { 
+                firstname : "Ann", 
+                lastname: "Claire", 
+                region: "SA Region"
+            };
             const updatedData = [{ id: 24, ...req.body }];
             mockSupabase.select.mockResolvedValue({
                 data: updatedData,

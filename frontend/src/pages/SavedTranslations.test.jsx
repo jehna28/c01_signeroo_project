@@ -2,7 +2,6 @@ import { describe, expect, test, vi, beforeEach } from "vitest";
 import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import SavedTranslations from "./SavedTranslations";
 import { BrowserRouter } from "react-router-dom";
-import SavedTranslationContainer from "../components/SavedTranslationContainer"; 
 import * as savedTransApi from "../api/saved-translations";
 
 vi.mock("../api/saved-translations", () => ({
@@ -29,8 +28,20 @@ describe("SavedTranslations Page", () => {
 
     test("should render Recent Translation heading and fetch recent translations", async () => {
         const recentData = [
-            { id: 1, original_text: "Hello", created_at: "2026-03-21T23:45:32.000000+00:00", is_saved: false, video_url: "https://translationVideo/video.mp4" },
-            { id: 2, original_text: "Goodnight", created_at: "2026-03-21T22:35:32.000000+00:00", is_saved: false, video_url: "https://translationVideo1/video.mp4" }
+            { 
+                id: 1, 
+                original_text: "Hello", 
+                created_at: "2026-03-21T23:45:32.000000+00:00", 
+                is_saved: false, 
+                video_url: "https://translationVideo/video.mp4"
+            },
+            { 
+                id: 2, 
+                original_text: "Goodnight", 
+                created_at: "2026-03-21T22:35:32.000000+00:00", 
+                is_saved: false, 
+                video_url: "https://translationVideo1/video.mp4" 
+            }
         ];
 
         savedTransApi.getRecentTranslations.mockResolvedValueOnce(recentData);
@@ -56,8 +67,20 @@ describe("SavedTranslations Page", () => {
 
     test("should render Saved Translation heading and fetch saved translations", async () => {
         const savedData = [
-            { id: 3, original_text: "GoodBye", created_at: "2026-03-13T22:20:06.044459+00:00", is_saved: true, video_url: "https://SavedtranslationVideo/video.mp4" },
-            { id: 4, original_text: "Good Afternoon", created_at: "2026-03-21T23:48:35.000000+00:00", is_saved: true, video_url: "https://SavedtranslationVideo1/video.mp4" },
+            { 
+                id: 3, 
+                original_text: "GoodBye", 
+                created_at: "2026-03-13T22:20:06.044459+00:00", 
+                is_saved: true, 
+                video_url: "https://SavedtranslationVideo/video.mp4" 
+            },
+            { 
+                id: 4, 
+                original_text: "Good Afternoon", 
+                created_at: "2026-03-21T23:48:35.000000+00:00", 
+                is_saved: true, 
+                video_url: "https://SavedtranslationVideo1/video.mp4" 
+            },
         ];
 
         savedTransApi.getRecentTranslations.mockResolvedValue([]);
@@ -83,8 +106,20 @@ describe("SavedTranslations Page", () => {
     });
 
     test("should call handleSave when save button is clicked", async () => {
-        const recentUnsavedData = { id: 1, original_text: "Hello", created_at: "2026-03-21T23:45:32.000000+00:00", is_saved: false, video_url: "https://translationVideo/video.mp4" };
-        const savedData = { id: 1, original_text: "Hello", created_at: "2026-03-21T23:45:32.000000+00:00", is_saved: true, video_url: "https://translationVideo/video.mp4" };
+        const recentUnsavedData = { 
+            id: 1, 
+            original_text: "Hello", 
+            created_at: "2026-03-21T23:45:32.000000+00:00", 
+            is_saved: false, 
+            video_url: "https://translationVideo/video.mp4" 
+        };
+        const savedData = { 
+            id: 1, 
+            original_text: "Hello", 
+            created_at: "2026-03-21T23:45:32.000000+00:00", 
+            is_saved: true, 
+            video_url: "https://translationVideo/video.mp4" 
+        };
         
         savedTransApi.getRecentTranslations.mockResolvedValue([recentUnsavedData]);
         savedTransApi.getSavedTranslations.mockResolvedValue([]);
@@ -102,7 +137,13 @@ describe("SavedTranslations Page", () => {
     });
 
     test("should handle error when marking translation as saved", async () => {
-        const recentUnsavedData = { id: 1, original_text: "Hello", created_at: "2026-03-21T23:45:32.000000+00:00", is_saved: false, video_url: "https://translationVideo/video.mp4" };
+        const recentUnsavedData = { 
+            id: 1, 
+            original_text: "Hello", 
+            created_at: "2026-03-21T23:45:32.000000+00:00", 
+            is_saved: false, 
+            video_url: "https://translationVideo/video.mp4" 
+        };
 
         savedTransApi.getRecentTranslations.mockResolvedValue([recentUnsavedData]);
         savedTransApi.getSavedTranslations.mockResolvedValue([]);
@@ -120,8 +161,20 @@ describe("SavedTranslations Page", () => {
     });
 
     test("should call handleDelete when save button is clicked again on saved messages", async () => {
-        const savedData = { id: 3, original_text: "GoodBye", created_at: "2026-03-13T22:20:06.044459+00:00", is_saved: true, video_url: "https://SavedtranslationVideo/video.mp4" };
-        const unsavedData = { id: 3, original_text: "GoodBye", created_at: "2026-03-13T22:20:06.044459+00:00", is_saved: false, video_url: "https://SavedtranslationVideo/video.mp4" };
+        const savedData = { 
+            id: 3, 
+            original_text: "GoodBye", 
+            created_at: "2026-03-13T22:20:06.044459+00:00", 
+            is_saved: true, 
+            video_url: "https://SavedtranslationVideo/video.mp4" 
+        };
+        const unsavedData = { 
+            id: 3, 
+            original_text: "GoodBye", 
+            created_at: "2026-03-13T22:20:06.044459+00:00", 
+            is_saved: false, 
+            video_url: "https://SavedtranslationVideo/video.mp4" 
+        };
         
         savedTransApi.getRecentTranslations.mockResolvedValue([]);
         savedTransApi.getSavedTranslations.mockResolvedValueOnce([savedData]);
@@ -139,7 +192,13 @@ describe("SavedTranslations Page", () => {
     });
 
     test("should handle error when unsaving translation", async () => {
-        const savedData = { id: 3, original_text: "GoodBye", created_at: "2026-03-13T22:20:06.044459+00:00", is_saved: true, video_url: "https://SavedtranslationVideo/video.mp4" };
+        const savedData = { 
+            id: 3, 
+            original_text: "GoodBye", 
+            created_at: "2026-03-13T22:20:06.044459+00:00", 
+            is_saved: true, 
+            video_url: "https://SavedtranslationVideo/video.mp4" 
+        };
 
         savedTransApi.getRecentTranslations.mockResolvedValue([]);
         savedTransApi.getSavedTranslations.mockResolvedValue([savedData]);
