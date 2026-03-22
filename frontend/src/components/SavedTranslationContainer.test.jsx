@@ -31,7 +31,7 @@ describe("SavedTranslationContainer", () => {
         const translation = {
             id: 1,
             original_text: "GoodBye",
-            created_at: "2026-02-13 05:37:17.672656+00",
+            created_at: "2026-03-13T21:20:06.044459+00:00",
             is_saved: false
         };
         render(
@@ -42,14 +42,14 @@ describe("SavedTranslationContainer", () => {
             />
         );
         expect(screen.getByText("GoodBye")).toBeInTheDocument();
-        expect(screen.getByText("2026-02-13")).toBeInTheDocument();
+        expect(screen.getByText("2026-03-13")).toBeInTheDocument();
     });
 
     test("should show unfilled Bookmark for unsaved Translations", () => {
         const translation = {
             id: 1,
             original_text: "GoodBye",
-            created_at: "2026-02-13 05:37:17.672656+00",
+            created_at: "2026-03-13T21:20:06.044459+00:00",
             is_saved: false
         };
         render(
@@ -67,7 +67,7 @@ describe("SavedTranslationContainer", () => {
         const translation = {
             id: 2,
             original_text: "Good Night",
-            created_at: "2026-02-14 06:49:17.672656+00",
+            created_at: "2026-02-14T21:20:06.044459+00:00",
             is_saved: true
         };
         render(
@@ -85,7 +85,7 @@ describe("SavedTranslationContainer", () => {
         const translation = {
             id: 1,
             original_text: "GoodBye",
-            created_at: "2026-02-13 05:37:17.672656+00",
+            created_at: "2026-03-13T21:20:06.044459+00:00",
             is_saved: false
         };
         render(
@@ -105,7 +105,7 @@ describe("SavedTranslationContainer", () => {
         const translation = {
             id: 2,
             original_text: "Good Night",
-            created_at: "2026-02-14 06:49:17.672656+00",
+            created_at: "2026-02-14T21:20:06.044459+00:00",
             is_saved: true
         };
         render(
@@ -125,7 +125,7 @@ describe("SavedTranslationContainer", () => {
         const translation = {
             id: 2,
             original_text: "Good Night",
-            created_at: "2026-02-14 06:49:17.672656+00",
+            created_at: "2026-02-14T21:20:06.044459+00:00",
             is_saved: true,
             video_url: "https://translationVideo/video.mp4"
         };
