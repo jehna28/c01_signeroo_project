@@ -28,8 +28,8 @@ function Translation({ isLoggedIn = false }) {
       </div>
       <div className="flex flex-col items-center gap-10">
         {error ? (
-          <div className="flex flex-col items-center">
-            <p className="text-lg">
+          <div className="flex flex-col items-center mt-3">
+            <p className="text-center text-lg w-4/5">
               You must submit text to generate a translation.
             </p>
           </div>
