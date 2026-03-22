@@ -17,7 +17,7 @@ class ProfileController {
                 .single();
 
             if (error) throw error;
-            res.json(data);
+            res.status(200).json(data);
         } catch (err) {
             console.error("Fetch Profile info error:", err);
             res.status(500).json({ error: "Failed to fetch profile" })
@@ -27,10 +27,6 @@ class ProfileController {
         try {
             const userId = req.user.id; // from JWT middleware
             let updateDataObj = {...req.body}
-            if (updateDataObj.password) {
-                const hashedPassword = await bcrypt.hash(updateDataObj.password, 10);
-                updateDataObj.password = hashedPassword;
-            }
             const { data, error } = await supabase
                 .schema('coredevs')
                 .from('users')
