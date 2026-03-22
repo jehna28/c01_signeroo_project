@@ -4,7 +4,6 @@ import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
 import supabase from "../supabase.js";
 
-// Mock dependencies
 vi.mock("bcrypt");
 vi.mock("jsonwebtoken");
 vi.mock("../supabase.js", () => ({
@@ -18,12 +17,10 @@ vi.mock("../supabase.js", () => ({
   }
 }));
 
-// Mock node-fetch
 vi.mock("node-fetch", () => ({
   default: vi.fn()
 }));
 
-// Helper to create mock response objects
 const createMockRes = () => {
   const res = {};
   res.status = vi.fn().mockReturnValue(res);
@@ -37,25 +34,15 @@ describe("AuthController", () => {
   let fetch;
 
   beforeEach(async () => {
-    // Clear all mocks
     vi.clearAllMocks();
-    
-    // Set environment variable for tests
     process.env.JWT_SECRET = "test-secret-key-123";
-    
-    // Store original env for cleanup
     originalEnv = process.env.JWT_SECRET;
-    
-    // Setup mock supabase chain
     mockSupabase = supabase;
-    
-    // Import fetch mock dynamically
     const fetchModule = await import("node-fetch");
     fetch = fetchModule.default;
   });
 
   afterEach(() => {
-    // Restore original env
     process.env.JWT_SECRET = originalEnv;
     vi.clearAllMocks();
   });
@@ -65,7 +52,6 @@ describe("AuthController", () => {
       const req = {
         body: {
           username: "testuser",
-          // missing password, email, etc.
         }
       };
       const res = createMockRes();
@@ -90,8 +76,6 @@ describe("AuthController", () => {
         }
       };
       const res = createMockRes();
-
-      // Mock username exists
       mockSupabase.from().select().eq().maybeSingle.mockResolvedValueOnce({
         data: { id: 1, username: "existinguser" }
       });
@@ -116,8 +100,6 @@ describe("AuthController", () => {
         }
       };
       const res = createMockRes();
-
-      // Mock username not exists, but email exists
       mockSupabase.from().select().eq().maybeSingle
         .mockResolvedValueOnce({ data: null }) // username check
         .mockResolvedValueOnce({ data: { id: 1, email: "existing@example.com" } }); // email check
@@ -153,21 +135,17 @@ describe("AuthController", () => {
       };
       const mockToken = "jwt-token-123";
 
-      // Mock username and email not exists
       mockSupabase.from().select().eq().maybeSingle
-        .mockResolvedValueOnce({ data: null }) // username check
-        .mockResolvedValueOnce({ data: null }); // email check
+        .mockResolvedValueOnce({ data: null })
+        .mockResolvedValueOnce({ data: null });
 
-      // Mock bcrypt hash
       bcrypt.hash.mockResolvedValueOnce(hashedPassword);
 
-      // Mock supabase insert
       mockSupabase.from().insert().select().single.mockResolvedValueOnce({
         data: mockUser,
         error: null
       });
 
-      // Mock JWT sign
       jwt.sign.mockReturnValueOnce(mockToken);
 
       await AuthController.register(req, res);
@@ -183,7 +161,6 @@ describe("AuthController", () => {
         auth_provider: "local"
       });
       
-      // Fix: Check that jwt.sign was called with the correct arguments
       expect(jwt.sign).toHaveBeenCalled();
       const signCallArgs = jwt.sign.mock.calls[0];
       expect(signCallArgs[0]).toEqual({ id: 1, username: "newuser" });
@@ -210,14 +187,12 @@ describe("AuthController", () => {
       };
       const res = createMockRes();
 
-      // Mock username and email not exists
       mockSupabase.from().select().eq().maybeSingle
         .mockResolvedValueOnce({ data: null })
         .mockResolvedValueOnce({ data: null });
 
       bcrypt.hash.mockResolvedValueOnce("hashedPassword");
-      
-      // Mock database error
+
       mockSupabase.from().insert().select().single.mockResolvedValueOnce({
         data: null,
         error: new Error("Database error")
@@ -237,7 +212,6 @@ describe("AuthController", () => {
       const req = {
         body: {
           username: "testuser"
-          // missing password
         }
       };
       const res = createMockRes();
@@ -361,8 +335,7 @@ describe("AuthController", () => {
       await AuthController.login(req, res);
 
       expect(bcrypt.compare).toHaveBeenCalledWith("correctpassword", "hashedPassword");
-      
-      // Fix: Check that jwt.sign was called with the correct arguments
+
       expect(jwt.sign).toHaveBeenCalled();
       const signCallArgs = jwt.sign.mock.calls[0];
       expect(signCallArgs[0]).toEqual({ id: 1, username: "testuser" });
@@ -438,17 +411,14 @@ describe("AuthController", () => {
       };
       const mockToken = "jwt-token-456";
 
-      // Mock Google token verification
       fetch.mockResolvedValueOnce({
         json: () => Promise.resolve(googleUser)
       });
 
-      // Mock user not found
       mockSupabase.from().select().eq().maybeSingle.mockResolvedValueOnce({
         data: null
       });
 
-      // Mock user creation
       mockSupabase.from().insert().select().single.mockResolvedValueOnce({
         data: mockNewUser,
         error: null

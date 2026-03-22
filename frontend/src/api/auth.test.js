@@ -1,7 +1,6 @@
 import { describe, expect, test, vi, beforeEach } from "vitest";
 import { registerUser, loginUser, loginWithGoogle } from "./auth";
 
-// Mock fetch globally
 const mockFetch = vi.fn();
 global.fetch = mockFetch;
 
