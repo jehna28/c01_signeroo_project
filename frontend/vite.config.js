@@ -16,12 +16,16 @@ export default defineConfig({
     css: true,
     coverage: {
       reporter: ['text', 'json', 'html'],
+      all: true,
+      include: ['src/**/*.{js,jsx}'],
       exclude: [
         'node_modules/',
         'src/test/',
         '**/*.test.jsx',
         '**/*.test.js',
         '**/*.config.js',
+        'assets/',
+        'styles/'
       ],
     },
   }
