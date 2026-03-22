@@ -7,7 +7,7 @@
   "type": "module",
   "main": "server.js",
   "scripts": {
-    "test": "vitest --config ./vitest.config.js",
+    "test": "vitest run --config ./vitest.config.js --coverage",
     "start": "node server.js",
     "dev": "nodemon server.js"
   },
