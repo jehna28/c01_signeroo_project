@@ -12,7 +12,6 @@ describe("TranslationChainFactory", () => {
   let mockStitchVideoService;
 
   beforeEach(() => {
-    // Create mock dependencies
     mockCommonPhraseRepository = {
       getCommonPhrase: vi.fn(),
       getVideoUrl: vi.fn(),
@@ -42,11 +41,8 @@ describe("TranslationChainFactory", () => {
         mockStitchVideoService
       );
 
-      // Verify the chain is the first handler
       expect(chain).toBeInstanceOf(CommonPhraseHandler);
       
-      // We can't easily test the internal chain linking without spying
-      // But we can verify that the chain is not null and has the expected methods
       expect(chain).toBeDefined();
       expect(chain.handle).toBeDefined();
     });
@@ -64,7 +60,6 @@ describe("TranslationChainFactory", () => {
     });
 
     test("should handle missing optional dependencies gracefully", () => {
-      // This should not throw even if stitch service is null
       expect(() => {
         TranslationChainFactory.createChain(
           mockCommonPhraseRepository,

@@ -9,7 +9,6 @@ const createMockRes = () => {
   return res;
 };
 
-// it mocks the supabase
 vi.mock('../supabase.js', () => ({
     default: {
         schema: vi.fn().mockReturnThis(),
@@ -23,7 +22,6 @@ vi.mock('../supabase.js', () => ({
     }
 }));
 
-// unit test cases for Controller
 describe("SavedTransController", () => {
     let mockSupabase, req, res;
 
@@ -45,7 +43,6 @@ describe("SavedTransController", () => {
             });
             await SavedTransController.markSavedTranslation(req, res);
 
-            // assertions
             expect(mockSupabase.schema).toHaveBeenCalledWith("coredevs");
             expect(mockSupabase.from).toHaveBeenCalledWith("messages");
             expect(mockSupabase.update).toHaveBeenCalledWith({ is_saved: true });
