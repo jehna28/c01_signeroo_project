@@ -2,7 +2,6 @@ import { describe, expect, test, vi, beforeEach } from "vitest";
 import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import SavedTranslations from "./SavedTranslations";
 import { BrowserRouter } from "react-router-dom";
-import SavedTranslationContainer from "../components/SavedTranslationContainer"; 
 import * as savedTransApi from "../api/saved-translations";
 
 vi.mock("../api/saved-translations", () => ({
