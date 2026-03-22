@@ -2,6 +2,8 @@ import {describe, test , expect, beforeEach, vi } from "vitest";
 import ProfileController from "./ProfileController";
 import supabase from '../supabase.js';
 import bcrypt from "bcrypt";
+import jwt from "jsonwebtoken";
+import nodemailer from "nodemailer";
 
 const createMockRes = () => {
   const res = {};
@@ -11,6 +13,8 @@ const createMockRes = () => {
 };
 
 vi.mock("bcrypt");
+vi.mock("jsonwebtoken")
+vi.mock("nodemailer")
 vi.mock('../supabase.js', () => ({
     default: {
         schema: vi.fn().mockReturnThis(),
@@ -128,4 +132,80 @@ describe("ProfileController", () => {
             expect(res.json).toHaveBeenCalledWith({ error: "Failed to save updated profile info" })
         });
     });
+
+    describe("requestPasswordReset", () => {
+        let mockSendMail;
+        beforeEach(() => {
+            mockSupabase.select.mockReturnThis();
+            mockSendMail = vi.fn().mockResolvedValue({});
+            nodemailer.createTransport.mockReturnValue({ sendMail: mockSendMail });
+            jwt.sign.mockReturnValue("mockedResetToken");
+        });
+
+        test("sends reset email and returns success message", async () => {
+
+            mockSupabase.single.mockResolvedValue({
+                data: { email: "temp_24@example.com", username: "temp_user" },
+                error: null
+            });
+            await ProfileController.requestPasswordReset(req, res);
+            expect(mockSupabase.select).toHaveBeenCalledWith('email, username');
+            expect(mockSupabase.eq).toHaveBeenCalledWith('id', 24);
+            expect(jwt.sign).toHaveBeenCalledWith(
+                { id: 24, purpose: "password_reset" },
+                expect.stringContaining("reset"),
+                { expiresIn: "15m" }
+            );
+            expect(mockSendMail).toHaveBeenCalledWith(
+                expect.objectContaining({
+                    to : "temp_24@example.com", 
+                    subject: "Password Reset Request for Signeroo",
+                })
+            )
+            expect(res.json).toHaveBeenCalledWith({ message: "Password reset email sent" })
+        });
+
+        test("returns 500 on failure to send reset email", async () => {
+            mockSupabase.single.mockResolvedValue({
+                data: { email: "temp_24@example.com", username: "temp_user" },
+                error: null
+            });
+            mockSendMail.mockRejectedValue(new Error("Failed to send email"));
+            await ProfileController.requestPasswordReset(req, res);
+            expect(res.status).toHaveBeenCalledWith(500); 
+            expect(res.json).toHaveBeenCalledWith({ error: "Failed to send reset email" });
+        });
+    });
+
+    describe("confirmPasswordReset", () => {
+        beforeEach(() => {
+            bcrypt.hash.mockResolvedValue("hashedNewPassword");
+            mockSupabase.select.mockResolvedValue({ error: null });
+        });
+
+        test("returns success message on successful password reset", async () => {
+
+            req.body = { token: "validToken", newPassword: "newPassword123" };
+            jwt.verify.mockReturnValue({ id: 24, purpose: "password_reset" });
+
+            await ProfileController.confirmPasswordReset(req, res);
+
+            expect(jwt.verify).toHaveBeenCalledWith("validToken", expect.stringContaining("reset"));
+            expect(bcrypt.hash).toHaveBeenCalledWith("newPassword123", 10);
+            expect(mockSupabase.update).toHaveBeenCalledWith({ password: "hashedNewPassword" });
+            expect(mockSupabase.eq).toHaveBeenCalledWith('id', 24);
+            expect(res.json).toHaveBeenCalledWith({ message: "Password updated successfully" });
+        });
+
+        test("returns 500 on failure to update password", async () => {
+            req.body = { token: "validToken", newPassword: "newPassword123" };
+            jwt.verify.mockReturnValue({ id: 24, purpose: "password_reset" });
+            bcrypt.hash.mockRejectedValue(new Error("Failed to hash password"));
+            await ProfileController.confirmPasswordReset(req, res);
+            expect(res.status).toHaveBeenCalledWith(500);
+            expect(res.json).toHaveBeenCalledWith({ error: "Failed to update password" });
+        });              
+        
+    });
+
 });
