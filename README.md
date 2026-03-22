@@ -9,7 +9,7 @@ Signeroo is a full-stack application developed in collaboration with Deaftouch t
 
 ### Prerequisites
 
-- Node.js (LTS recommended)
+- Node.js (LTS recommended, up to version 24)
 - npm (comes with Node.js)
 - Supabase (Project Dashboard can be viewed through browser)
 - OpenRouter Account (to obtain API Key for LLM)
