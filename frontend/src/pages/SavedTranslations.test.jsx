@@ -2,6 +2,7 @@ import { describe, expect, test, vi, beforeEach } from "vitest";
 import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import SavedTranslations from "./SavedTranslations";
 import { BrowserRouter } from "react-router-dom";
+import SavedTranslationContainer from "../components/SavedTranslationContainer"; 
 import * as savedTransApi from "../api/saved-translations";
 
 vi.mock("../api/saved-translations", () => ({
@@ -19,28 +20,6 @@ const renderWithRouter = (component) => {
   return render(<BrowserRouter>{component}</BrowserRouter>);
 };
 
-vi.mock("../components/SavedTranslationContainer", () => ({
-    default: ({ translation, handleSave, handleDelete }) => (
-        <div>
-            <p>{translation.original_text}</p>
-            <img
-                onClick={() => {
-                    if (translation.is_saved) {
-                        handleDelete(translation.id);
-                    } else {
-                        handleSave(translation.id);
-                    }
-                }}
-                alt="Bookmark icon"
-            />
-            <img
-                onClick={() => {}}
-                alt="Play icon"
-            />
-        </div>
-    )
-}));
-
 describe("SavedTranslations Page", () => {
     const mockToken = "jwt-token-123";
 
@@ -56,8 +35,8 @@ describe("SavedTranslations Page", () => {
 
         savedTransApi.getRecentTranslations.mockResolvedValueOnce(recentData);
         savedTransApi.getSavedTranslations.mockResolvedValue([]);
+        
         renderWithRouter(<SavedTranslations token={mockToken} />);
-
         await waitFor(() => {
             expect(screen.getByText("Past 24 hours:")).toBeInTheDocument();
             expect(screen.getByText("Hello")).toBeInTheDocument();
@@ -68,8 +47,8 @@ describe("SavedTranslations Page", () => {
     test("should handle error when fetching recent and saved translations", async () => {
         savedTransApi.getRecentTranslations.mockRejectedValueOnce(new Error("Error fetching recent translations"));
         savedTransApi.getSavedTranslations.mockRejectedValueOnce(new Error("Error fetching saved translations"));
+        
         renderWithRouter(<SavedTranslations token={mockToken} />);
-
         await waitFor(() => {
             expect(screen.getByText("Error fetching saved translations")).toBeInTheDocument();
         });
@@ -83,8 +62,8 @@ describe("SavedTranslations Page", () => {
 
         savedTransApi.getRecentTranslations.mockResolvedValue([]);
         savedTransApi.getSavedTranslations.mockResolvedValueOnce(savedData);
-        renderWithRouter(<SavedTranslations token={mockToken} />);
 
+        renderWithRouter(<SavedTranslations token={mockToken} />);
         await waitFor(() => {
             expect(screen.getByText("Saved Translations:")).toBeInTheDocument();
             expect(screen.getByText("Good Afternoon")).toBeInTheDocument();
@@ -92,12 +71,24 @@ describe("SavedTranslations Page", () => {
         });
     });
 
+    test("should handle empty data for recent and saved translations", async () => {
+        savedTransApi.getRecentTranslations.mockResolvedValueOnce([]);
+        savedTransApi.getSavedTranslations.mockResolvedValueOnce([]);
+    
+        renderWithRouter(<SavedTranslations token={mockToken} />);
+        await waitFor(() => {
+            expect(screen.getByText("Past 24 hours:")).toBeInTheDocument();
+            expect(screen.getByText("Saved Translations:")).toBeInTheDocument();
+        });
+    });
+
     test("should call handleSave when save button is clicked", async () => {
         const recentUnsavedData = { id: 1, original_text: "Hello", created_at: "2026-03-21T23:45:32.000000+00:00", is_saved: false, video_url: "https://translationVideo/video.mp4" };
-
+        const savedData = { id: 1, original_text: "Hello", created_at: "2026-03-21T23:45:32.000000+00:00", is_saved: true, video_url: "https://translationVideo/video.mp4" };
+        
         savedTransApi.getRecentTranslations.mockResolvedValue([recentUnsavedData]);
         savedTransApi.getSavedTranslations.mockResolvedValue([]);
-        savedTransApi.markSaved.mockResolvedValue({});
+        savedTransApi.markSaved.mockResolvedValue(savedData);
 
         renderWithRouter(<SavedTranslations token={mockToken} />);
         await waitFor(() => {
@@ -130,10 +121,11 @@ describe("SavedTranslations Page", () => {
 
     test("should call handleDelete when save button is clicked again on saved messages", async () => {
         const savedData = { id: 3, original_text: "GoodBye", created_at: "2026-03-13T22:20:06.044459+00:00", is_saved: true, video_url: "https://SavedtranslationVideo/video.mp4" };
-
+        const unsavedData = { id: 3, original_text: "GoodBye", created_at: "2026-03-13T22:20:06.044459+00:00", is_saved: false, video_url: "https://SavedtranslationVideo/video.mp4" };
+        
         savedTransApi.getRecentTranslations.mockResolvedValue([]);
         savedTransApi.getSavedTranslations.mockResolvedValueOnce([savedData]);
-        savedTransApi.deleteSavedTranslation.mockResolvedValue({});
+        savedTransApi.deleteSavedTranslation.mockResolvedValue(unsavedData);
 
         renderWithRouter(<SavedTranslations token={mockToken} />);
         await waitFor(() => {
