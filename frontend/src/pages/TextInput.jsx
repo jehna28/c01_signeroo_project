@@ -31,15 +31,20 @@ function TextInput({ token, generatedMsg }) {
     e.preventDefault();
     setLoading(true);
     try {
+      // Get translation with video URL
       const translatedRes = await getTranslation(text, emotion);
       const gloss = translatedRes.gloss;
-      const savedRes = await saveMsg(text, gloss, emotion, token);
+      const videoUrl = translatedRes.videoUrl;  // Extract video URL from response
+      
+      // Save message with video URL
+      const savedRes = await saveMsg(text, gloss, emotion, videoUrl, token);
+      
+      // Clear text and navigate to translation page
       setText("");
 
       navigate("/translation", {
-        state: { videoUrl: translatedRes.videoUrl, text: text }
+        state: { videoUrl: translatedRes.videoUrl, text: text },
       });
-
     } catch (err) {
       setStatus("Your message was unable to be translated.");
       setLoading(false);
@@ -56,7 +61,7 @@ function TextInput({ token, generatedMsg }) {
           subtitle="Type a message and convert it into sign language!"
           isLoggedIn={true}
         />
-        <div className="flex gap-10">
+        <div className="flex flex-col md:flex-row gap-10 w-full px-4">
           <div className="max-w-xl">
             <form onSubmit={handleSubmit}>
               <label
@@ -69,11 +74,12 @@ function TextInput({ token, generatedMsg }) {
                 value={text}
                 onChange={(e) => setText(e.target.value)}
                 rows={8}
-                className="w-full bg-white rounded-xl p-3 mb-4 shadow-md/30 shadow-gray"
+                className="w-full bg-white rounded-xl p-3 md:mb-4 shadow-md/30 shadow-gray"
                 placeholder="Type your message..."
                 required
               />
-              <div className="flex gap-4">
+              {/* button layout for desktop */}
+              <div className="hidden md:flex gap-4">
                 <button
                   type="submit"
                   className="cursor-pointer flex-1 rounded-xl bg-linear-to-r from-[#6e41b6] to-[#1a6db3] text-white text-lg font-bold py-2 px-4"
@@ -112,6 +118,24 @@ function TextInput({ token, generatedMsg }) {
                 </button>
               ))}
             </div>
+          </div>
+          {/* button layout for mobile */}
+          <div className="flex md:hidden flex-col gap-4 w-full px-4">
+            <button
+              type="submit"
+              onClick={handleSubmit}
+              className="w-full rounded-xl bg-linear-to-r from-[#6e41b6] to-[#1a6db3] text-white text-lg font-bold py-3 px-4"
+            >
+              Confirm Message and Convert to Sign Language!
+            </button>
+
+            <button
+              onClick={() => navigate(-1)}
+              type="button"
+              className="w-full rounded-xl bg-linear-to-r from-[#6e41b6] to-[#1a6db3] text-white text-lg font-bold py-3 px-4"
+            >
+              Cancel and Discard Message
+            </button>
           </div>
         </div>
       </div>

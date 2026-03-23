@@ -1,0 +1,20 @@
+summary {
+  list-style-type: none;
+  cursor: pointer;
+}
+
+summary .icon {
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  transition: transform 0.26s;
+  color: var(--collapse-icon-color);
+}
+
+details[open] summary .icon {
+  transform: rotate(180deg);
+}
+
+details {
+  border-radius: 8px;
+}

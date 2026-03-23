@@ -23,6 +23,7 @@ export const saveMsg = async (
   original_text,
   gloss_sequence,
   emotion,
+  video_url,  // Add video_url parameter
   token,
 ) => {
   try {
@@ -36,6 +37,7 @@ export const saveMsg = async (
         original_text,
         gloss_sequence,
         emotion: emotion ?? "",
+        video_url: video_url ?? null,  // Include video_url in request body
       }),
     });
     const data = await response.json();
