@@ -1,0 +1,125 @@
+# Release Plan
+
+Release Name: Release 3
+
+## Release Objectives
+
+### Smart Goal #1
+- **Specific:** Allow users to securely update their password on the profile page via an emailed password reset link
+- **Measurable:** When a user clicks on the edit password icon on their profile page, they should receive an email in their inbox with a password reset link. The link should redirect them to a page on the app, prompting them to enter their new password. Once updated, the user should be able to successfully login using their new password and this information should be securely updated in Supabase. 
+- **Achievable:** Achievable using the Nodemailer library
+- **Relevant:** Ensures profile edit functionality is complete and user data remains up to date while also secure. 
+- **Time Bound:** To be completed by the end of Sprint 3.
+
+### Smart Goal #2
+- **Specific:** Implement the support page which provides users with FAQs and some guidance on how to use the app. 
+- **Measurable:** Users should be able to navigate to the support page from the header (while on any page of the app). The support page should help users with their common questions and aid in their understanding of the app.
+- **Achievable:** Achievable by creating a static page and existing app templates. 
+- **Relevant:** Improves onboarding for new users and reduces confusion
+- **Time Bound:** To be completed by end of Sprint 3
+
+### Smart Goal #3
+- **Specific:** Enhance the recording experience by improving visual cues, adding a recording timer, and displaying maximum recording duration.
+- **Measurable:** Users should be able to clearly identify when recording is active, view the recording duration, and understand the time limit.
+- **Achievable:** Achievable by extending the existing recording UI with additional visual indicators and timers.
+- **Relevant:** Improves accessibility, usability, and user confidence during recording. 
+- **Time Bound:** To be completed by end of Sprint 3.
+
+### Smart Goal #4
+- **Specific:** Implement the functionality for users to replay saved translations through the saved translations page.
+- **Measurable:** Users should be able to click a play button and successfully replay a saved translation without errors
+- **Achievable:** Achievable by connecting saved translations with existing playback functionality. 
+- **Relevant:** Allows users to efficiently reuse previously generated translations
+- **Time Bound:** To be completed by end of Sprint 3
+
+### Smart Goal #5
+- **Specific:** Extend saved translation functionality to allow users to save translations beyond the default 24-hour period and unsave them when no longer needed.
+- **Measurable:** Users should be able to save and unsave translations by clicking on the appropriate item without data loss for saved items.
+- **Achievable:** Achievable by updating database flags.
+- **Relevant:** Gives users control over their data
+- **Time Bound:** To be completed by end of Sprint 3
+                                                                                        
+
+## Release Scope
+### Included Features
+
+1. **User Profile Update**
+    a. Description: In the previous sprints, we made it possible for the user to edit their basic information such as name, email, etc. through the profile page. We fully completed the edit profile feature in this sprint, by adding password change functionality. The user can now change their password via a password reset link that is sent to their email.                                                              
+    b. Purpose: This is to keep user data up to date while also maintaining password security and a secure authentication flow. 
+  
+2. **Support Page**
+     a. Description: Users can view a Support page with frequently asked questions and guidance on how to use the app. 
+     b. Purpose: Helps new users learn how to use the app and answers some FAQs they may have.
+
+3. **Visual Cues for Recording**                                                                                        
+     a. Description: In the previous sprint, we added a visual cue to inform the user that their microphone is actively recording. This sprint, we enhanced this feature by making it more visually clear as well as displaying the recording time. We also included a note to inform the user of the maximum recording limit time.  
+     b. Purpose: To improve user awareness during recording and to increase transparency around recording time, status, duration, etc. 
+
+
+4. **Play Saved Translations**
+   a. Description: The user should be able to replay a saved translation through the Saved Translations page by clicking on the play button
+   b. Purpose: Allows users to reuse their old or frequently used translations for a quicker response and less steps. 
+
+                                                                                        
+5. **Save and Unsave Translations for Longer** 
+    a. Description: Users should be able to save their automatically saved 24-hour translations for longer than 24 hours by clicking on the save button. They should also be able to unsave these translations.
+    b. Purpose: Allows users to save their frequently used translations for longer than 24 hours so they don’t lose it if they don’t want to. They should also be able to unsave these translations in the case that they don’t need it anymore.
+
+
+### Excluded Features
+                                                                                        
+1. An Avatar Display for Sign Language Translations
+Reason for exclusion: We’re still trying to determine how to make this possible and to what extent we will implement this feature (ie. if there will be a live avatar or a static one). This is also a “nice to have” feature which is why its left for the last sprint.  
+
+2. Download Translations
+Reason for exclusion: This is not a primary feature from the perspective of the user.
+
+3. Contacting Support Team and About Page
+Reason for exclusion: Would be more appropriate to complete in the last sprint as we would be more familiar with the finished features of our app (to be able to explain to user)
+
+
+### Bug Fixes
+This sprint we focussed on fixing multiple bugs carried forward from previous sprints.
+                                                                                                                                   
+Issue: Logged-in user gets logged out after a page re-load
+Fix: Logged-in Users are no longer logged-out after a page refresh but preserve their logged-in state.
+
+Issue: Guest users were able to access protected routes (only meant for logged in users) by typing URLs. For unset paths (like /product or /about pages), the user is always directed to /landing page, even though the logged-in user should be directed to /dashboard, since the logged-in user shouldn’t be redirected to /register or /login routes.
+Fix: Guest users can not access the protected routes anymore. Logged-in users are re-directed to /dashboard for unset paths and can no longer be re-directed to /register or /login paths again.
+
+Issue: when a user records a speech that cannot be processed (eg. gibberish), the app returns an empty string transcription instead of an error.
+Fix: Added error handling that displays a message telling the user to try again when speech cannot be processed.
+
+Issue: The dashboard header was showing the default profile image instead of the user's selected profile image and the username was missing from the header.
+Fix: Connected the dashboard header to fetch and display the user's saved profile image and username from the database. Users can now see their chosen profile image and username on the dashboard header, where any updates are reflected immediately.
+
+Issue: Some frontend component/page UI’s were not responsive(mobile-friendly)
+Fix: Refactored the frontend components to ensure UI is rendered properly on small screen devices. Users can easily navigate through the app on mobile.
+
+### Non-Functional Requirements
+- The API call to Deepgram for transcribing audio requests should be completed and returned within less than 5 seconds.
+- The App should enforce the 10-second recording limit, where the recording is automatically stopped after 10 seconds to prevent any server timeouts.
+- Users must be able to complete the main workflow (recording speech -> convert to editable text -> submit text -> see video translation, save translations -> replay or unsaved saved translations) with limited guidance.
+- The user interface should be intuitive, responsive(mobile-friendly) and accessible with proper navigation and layout structure (including readable fonts, high contrast, etc).
+- Password reset emails should be sent to the user’s email account within 2 minutes of the request being submitted.
+- Password reset links should expire within 15 minutes to maintain security and prevent any unauthorized access.
+- Test coverage for backend controllers and frontend components unit tests should be maintained between 70% and 90%.
+
+
+### Dependencies and Limitations
+- Supabase: Main database which stores users, messages, gloss, and cache.
+- Node / Express: Backend runtime and web framework
+- OAuth Google: Alternative login and registration
+- OpenRouter API: To access API for Text to Gloss conversion
+- Deepgram API: Transcribes the audio recordings to text
+- Ffmpeg: External library collection to create video translation
+- Wavesurfer.js: Audio playback library used for recording audio and displaying waveform.
+- Vitest: Unit testing framework for backend and frontend tests
+- JSDOM: simulates a browser environment for testing React components
+- React Testing Library: Provides utilities for testing React components
+- Nodemailer: Email service used for sending password reset emails
+
+**Limitations:**
+- Rate‑limit requests apply to the OpenRouter API, resulting in a 429: Too Many Requests error. This prevents the message along with its gloss from being stored in the database, even though the backend flow on our end is correct.
+- For this sprint, only words that already exist in the database (provided by the founder) have corresponding video sign language translations that can be displayed. Videos are not generated for the words missing from the database.
+- Password reset testing was done using a shared test email. Too many reset attempts from all the developers triggered "too many failed attempts" errors, thus we had to create separate email accounts for each of us to test the reset password functionality.
