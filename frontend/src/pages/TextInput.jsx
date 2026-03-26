@@ -31,17 +31,11 @@ function TextInput({ token, generatedMsg }) {
     e.preventDefault();
     setLoading(true);
     try {
-      // Get translation with video URL
       const translatedRes = await getTranslation(text, emotion);
       const gloss = translatedRes.gloss;
       const videoUrl = translatedRes.videoUrl;  // Extract video URL from response
-      
-      // Save message with video URL
       const savedRes = await saveMsg(text, gloss, emotion, videoUrl, token);
-      
-      // Clear text and navigate to translation page
       setText("");
-
       navigate("/translation", {
         state: { videoUrl: translatedRes.videoUrl, text: text },
       });
@@ -54,15 +48,15 @@ function TextInput({ token, generatedMsg }) {
   const navigate = useNavigate();
 
   return (
-    <div className="flex items-center justify-center min-h-screen bg-radial from-[#7ab9ea] to-[#cee2f2] py-10">
-      <div className="flex flex-col justify-center items-center">
+    <div className="flex items-start justify-center min-h-screen bg-radial from-[#7ab9ea] to-[#cee2f2] py-10">
+      <div className="flex flex-col justify-center items-center w-full px-4">
         <PageHeader
           title="Signeroo"
           subtitle="Type a message and convert it into sign language!"
           isLoggedIn={true}
         />
-        <div className="flex flex-col md:flex-row gap-10 w-full px-4">
-          <div className="max-w-xl">
+        <div className="flex flex-col md:flex-row gap-10 w-full max-w-6xl mx-auto px-4">
+          <div className="w-full max-w-xl">
             <form onSubmit={handleSubmit}>
               <label
                 htmlFor="message"
@@ -78,7 +72,6 @@ function TextInput({ token, generatedMsg }) {
                 placeholder="Type your message..."
                 required
               />
-              {/* button layout for desktop */}
               <div className="hidden md:flex gap-4">
                 <button
                   type="submit"
@@ -119,7 +112,6 @@ function TextInput({ token, generatedMsg }) {
               ))}
             </div>
           </div>
-          {/* button layout for mobile */}
           <div className="flex md:hidden flex-col gap-4 w-full px-4">
             <button
               type="submit"
