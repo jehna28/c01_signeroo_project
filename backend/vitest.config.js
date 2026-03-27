@@ -22,7 +22,8 @@ export default defineConfig({
         'node_modules/',
         'vitest.config.js',
         'vitest.setup.js',
-        '**/*.test.js'
+        '**/*.test.js',
+        'scripts/',
       ],
     },
     testTimeout: 10000,
