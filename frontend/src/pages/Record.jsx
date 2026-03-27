@@ -157,7 +157,7 @@ function Record() {
       <div className="flex gap-4 w-full mt-8">
         <button
           onClick={toggleRecording}
-          className={`flex-1 px-6 py-4 rounded-lg border border-gray-200 shadow-sm transition-all duration-200 text-white text-lg font-bold ${
+          className={`cursor-pointer flex-1 px-6 py-4 rounded-lg border border-gray-200 shadow-sm transition-all duration-200 text-white text-lg font-bold ${
             isRecording
               ? "bg-[#c7554d] animate-pulse hover:scale-[1.02]"
               : "bg-gradient-to-r from-[#1666af] to-[#532789] hover:shadow-md hover:scale-[1.02]"
@@ -167,7 +167,7 @@ function Record() {
         </button>
         <button
           onClick={cancelRecording}
-          className="flex-1 bg-white/80 backdrop-blur-sm px-6 py-4 rounded-lg border border-gray-200 shadow-sm hover:shadow-md hover:scale-[1.02] transition-all duration-200 text-[#1e3a5f] text-lg font-bold"
+          className="flex-1 cursor-pointer bg-white/80 backdrop-blur-sm px-6 py-4 rounded-lg border border-gray-200 shadow-sm hover:shadow-md hover:scale-[1.02] transition-all duration-200 text-[#1e3a5f] text-lg font-bold"
         >
           Cancel Recording
         </button>
