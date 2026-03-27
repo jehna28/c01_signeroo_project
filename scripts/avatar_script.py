@@ -1,0 +1,138 @@
+"""
+script to convert orignal sign language videos into skeleton avatars
+
+this script requires openCV and mediapipe to be installed/imported, and is
+developed and tested using python v3.11, openCV v4.13, and mediapipe v0.10.9
+
+to install openCV and mediapipe, run the following in your terminal:
+    py -3.11 -m pip install opencv-python mediapipe==0.10.9
+
+if you encounter issues, please ensure that you're using the versions above.
+
+guides/docs used for future reference:
+https://opencv.org/reading-and-writing-videos-using-opencv/
+https://docs.opencv.org/4.x/dd/d43/tutorial_py_video_display.html
+https://github.com/google-ai-edge/mediapipe/blob/master/docs/solutions/holistic.md
+https://github.com/google-ai-edge/mediapipe/blob/master/mediapipe/python/solutions/drawing_utils.py?ref=assemblyai.com
+
+to run script, make sure the input video is "input.mp4" then run the following:
+    py -3.11 avatar-script.py
+
+"""
+
+import cv2 # for video writing and drawing frames
+import mediapipe as mp # for pose/hand/face detection
+
+mp_drawing = mp.solutions.drawing_utils # drawing utilities
+mp_holistic = mp.solutions.holistic # holistic model utilities
+
+cap = cv2.VideoCapture("input.mp4") # create VideoCapture object to capture frames
+
+if not cap.isOpened():
+    print("error finding or opening the input video")
+    exit()
+
+width = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH))
+height = int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
+fps = cap.get(cv2.CAP_PROP_FPS)
+if fps == 0:
+    fps = 30
+
+out = cv2.VideoWriter( # create VideoWriter object to write frames
+    "output.mp4",
+    cv2.VideoWriter_fourcc(*'mp4v'),  # encode video as mp4
+    fps,
+    (width, height)
+)
+
+# variables used for fallback to draw last position if hand no longer detected
+last_left_hand = None
+last_right_hand = None
+last_pose = None
+last_face = None
+left_hand_missing = 0
+right_hand_missing = 0
+pose_missing = 0
+face_missing = 0
+MAX_MISSING = 3  # number of frames a part has to be missing to drop it
+
+# function to draw skeleton
+def draw(landmarks, connections):
+
+    # filter pose connections to remove basic face landmarks (0–10)
+    if connections == mp_holistic.POSE_CONNECTIONS:
+        connections = [
+            (a, b) for (a, b) in connections
+            if a > 10 and b > 10
+        ]
+
+    mp_drawing.draw_landmarks(
+        canvas,
+        landmarks,
+        connections,
+        landmark_drawing_spec=None,
+        connection_drawing_spec=mp_drawing.DrawingSpec(
+            color=(239, 212, 178),
+            thickness=4
+        )
+    )
+
+with mp_holistic.Holistic( # create a Holistic model
+    static_image_mode=False,
+    model_complexity=2,
+    min_detection_confidence=0.7,
+    min_tracking_confidence=0.7
+) as holistic:
+
+    while cap.isOpened():
+        ret, frame = cap.read() # read the next frame
+        if not ret:
+            break
+
+        image = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
+        results = holistic.process(image) # detect landmarks in the frame
+
+        # update previous positions for fallback
+        if results.left_hand_landmarks:
+            last_left_hand = results.left_hand_landmarks
+            left_hand_missing = 0
+        else:
+            left_hand_missing += 1
+
+        if results.right_hand_landmarks:
+            last_right_hand = results.right_hand_landmarks
+            right_hand_missing = 0
+        else:
+            right_hand_missing += 1
+
+        if results.pose_landmarks:
+            last_pose = results.pose_landmarks
+            pose_missing = 0
+        else:
+            pose_missing += 1
+
+        if results.face_landmarks:
+            last_face = results.face_landmarks
+            face_missing = 0
+        else:
+            face_missing += 1
+
+        canvas = frame.copy()
+        canvas[:] = (255, 255, 255) # make a blank canvas
+
+        if last_left_hand and left_hand_missing < MAX_MISSING:
+            draw(last_left_hand, mp_holistic.HAND_CONNECTIONS)
+
+        if last_right_hand and right_hand_missing < MAX_MISSING:
+            draw(last_right_hand, mp_holistic.HAND_CONNECTIONS)
+
+        if last_pose and pose_missing < MAX_MISSING:
+            draw(last_pose, mp_holistic.POSE_CONNECTIONS)
+
+        if last_face and face_missing < MAX_MISSING:
+            draw(last_face, mp_holistic.FACEMESH_CONTOURS)
+
+        out.write(canvas) # write the frame to the output vid
+
+cap.release()
+out.release()
