@@ -7,9 +7,9 @@ developed and tested using python v3.11, openCV v4.13, and mediapipe v0.10.9
 to install openCV and mediapipe, run the following in your terminal:
     py -3.11 -m pip install opencv-python mediapipe==0.10.9
 
-if you encounter issues, please ensure that you're using the versions above.
+if you encounter issues, please ensure that you're using the versions above
 
-guides/docs used for future reference:
+guides/docs used:
 https://opencv.org/reading-and-writing-videos-using-opencv/
 https://docs.opencv.org/4.x/dd/d43/tutorial_py_video_display.html
 https://github.com/google-ai-edge/mediapipe/blob/master/docs/solutions/holistic.md
