@@ -62,7 +62,7 @@ function AudioCard({ recordedURL }) {
 
   return (
     <>
-      <div className="w-full bg-[#5990bf] rounded-xl grid grid-cols-[auto_1fr] gap-2 px-10 py-4 ">
+      <div className="w-full bg-[#5B8CC9] rounded-xl grid grid-cols-[auto_1fr] gap-2 px-10 py-4 ">
         {/* play button */}
         <button
           className="row-span-2 flex items-center justify-center pr-4 hover:scale-105"
