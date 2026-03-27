@@ -6,7 +6,9 @@ import SavedTranslationContainer from '../components/SavedTranslationContainer';
 import { markSaved } from '../api/saved-translations';
 import { getSavedTranslations } from '../api/saved-translations';
 import { getRecentTranslations } from '../api/saved-translations';
+import pageHeader from '../components/PageHeader.jsx'
 import { deleteSavedTranslation } from '../api/saved-translations';
+import Tabs from '../components/Tabs.jsx'
 
 function SavedTranslations( { token }) {
     
@@ -64,9 +66,9 @@ function SavedTranslations( { token }) {
     }, [token]);
 
     return (
-        <div className='bg-radial from-[#68b0e9] to-[#e2ecf4] flex flex-col min-h-screen p-4 md:px-20'>
+        <div className='bg-[#c8e5ff] flex flex-col min-h-screen pt-8 p-4 md:px-20'>
             <div className='flex justify-between items-center'>
-                <h1 className='text-[25px] font-bold md:text-[35px] bg-gradient-to-r from-[#1469b1] to-[#532789] bg-clip-text text-transparent'>Saved Translations</h1>
+                <h1 className='text-[25px] font-bold md:text-[35px] bg-gradient-to-r from-[#1469b1] to-[#532789] bg-clip-text text-transparent'>History & Favourites</h1>
                 <Link to='/support' >
                     <img className='w-[50px]' src={help} alt="Help page icon link"/>
                 </Link>
@@ -76,18 +78,22 @@ function SavedTranslations( { token }) {
                     {error}
                 </div>
             )}
-            <div className='flex flex-col gap-4 py-12'>
-                <h1 className='italic text-left text-[#073965] text-[19px] md:text-[25px]'>Past 24 hours:</h1>
-                {recentTranslations.map((translation) => (
-                    <SavedTranslationContainer key={translation.id} translation={translation} handleSave={handleSave} handleDelete={handleDelete} />
-                ))}
-            </div>
-            <div className='flex flex-col gap-4 py-7'>
-                <h1 className='italic text-left text-[#073965] text-[19px] md:text-[25px]'>Saved Translations:</h1>
-                {savedTranslations.map((translation) => (
-                    <SavedTranslationContainer key={translation.id} translation={translation} handleSave={handleSave} handleDelete={handleDelete} />
-                ))}
-            </div>
+            <Tabs tabsItems={[
+                {
+                    label: "Recent",
+                    content: 
+                        (recentTranslations.map((translation) => (
+                            <SavedTranslationContainer key={translation.id} translation={translation} handleSave={handleSave} handleDelete={handleDelete} />
+                        )))
+                },
+                {
+                    label: "Saved",
+                    content:
+                        (savedTranslations.map((translation) => (
+                            <SavedTranslationContainer key={translation.id} translation={translation} handleSave={handleSave} handleDelete={handleDelete} />
+                        )))
+                }]}>   
+            </Tabs>
             
         </div>
     );
