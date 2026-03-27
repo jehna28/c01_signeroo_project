@@ -52,7 +52,7 @@ function TextInput({ token, generatedMsg }) {
       <div className="flex flex-col justify-center items-center w-full px-4">
         <PageHeader
           title="Signeroo"
-          subtitle="Type a short message to get converted into sign language!"
+          subtitle="Type a short message and we'll turn it into sign language!"
           isLoggedIn={true}
         />
         <div className="flex flex-col md:flex-row gap-10 w-full max-w-5xl mx-auto px-4 py-5">
