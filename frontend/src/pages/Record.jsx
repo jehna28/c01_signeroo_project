@@ -141,7 +141,7 @@ function Record() {
           subtitle="Record a short message. We'll convert it into sign language!"
           isLoggedIn={true} // recording feature is only for registered users
         />
-      <div className="w-full max-w-3xl mt-6 bg-white/80 backdrop-blur-sm rounded-2xl border border-gray-200 shadow-sm px-8 py-10 flex flex-col items-center">
+      <div className="w-full max-w-3xl mt-6 bg-white/80 backdrop-blur-sm rounded-lg border border-gray-200 shadow-sm px-8 py-10 flex flex-col items-center">
 
       {!isRecording && !recordedURL && (
         <>
@@ -178,7 +178,7 @@ function Record() {
           <AudioCard recordedURL={recordedURL} />{" "}
           <button
             onClick={handleConvert}
-            className="cursor-pointer flex-1 px-6 py-4 rounded-2xl border border-gray-200 shadow-sm bg-gradient-to-r from-[#1666af] to-[#532789] text-white text-lg font-bold mt-5 transition-all duration-200 hover:shadow-md hover:scale-[1.02]"
+            className="cursor-pointer flex-1 px-6 py-4 rounded-lg border border-gray-200 shadow-sm bg-gradient-to-r from-[#1666af] to-[#532789] text-white text-lg font-bold mt-5 transition-all duration-200 hover:shadow-md hover:scale-[1.02]"
           >
             Convert to Editable Text!
           </button>
