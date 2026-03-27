@@ -64,32 +64,37 @@ function SavedTranslations( { token }) {
     }, [token]);
 
     return (
-        <div className='bg-[#c8e5ff] flex flex-col min-h-screen pt-8 p-4 md:px-20'>
-            <PageHeader title={"History & Favourites"} subtitle={"View Recent translations and save them to replay them later"} isLoggedIn={true}/>
-            {error && (
-                <div className="mb-4 p-3 bg-red-100 border border-red-400 text-red-700 rounded">
-                    {error}
+        <div className="flex items-start justify-center min-h-screen bg-[#c8e5ff] py-10">
+            <div className="flex flex-col justify-center items-center w-full px-4">
+                <PageHeader 
+                    title="Signeroo"
+                    subtitle="View your recent translations and save your favourites to replay anytime!"
+                    isLoggedIn={true}
+                />
+                {error && (
+                    <div className="mb-4 p-3 bg-red-100 border border-red-400 text-red-700 rounded">
+                        {error}
+                    </div>
+                )}
+                <div className="max-w-5xl mx-auto w-full">
+                    <Tabs tabsItems={[
+                        {
+                            label: "Recent",
+                            content: 
+                                (recentTranslations.map((translation) => (
+                                    <SavedTranslationContainer key={translation.id} translation={translation} handleSave={handleSave} handleDelete={handleDelete} />
+                                )))
+                        },
+                        {
+                            label: "Saved",
+                            content:
+                                (savedTranslations.map((translation) => (
+                                    <SavedTranslationContainer key={translation.id} translation={translation} handleSave={handleSave} handleDelete={handleDelete} />
+                                )))
+                        }]}>   
+                    </Tabs>
                 </div>
-            )}
-            <div className='max-w-5xl mx-auto w-full'>
-                <Tabs tabsItems={[
-                    {
-                        label: "Recent",
-                        content: 
-                            (recentTranslations.map((translation) => (
-                                <SavedTranslationContainer key={translation.id} translation={translation} handleSave={handleSave} handleDelete={handleDelete} />
-                            )))
-                    },
-                    {
-                        label: "Saved",
-                        content:
-                            (savedTranslations.map((translation) => (
-                                <SavedTranslationContainer key={translation.id} translation={translation} handleSave={handleSave} handleDelete={handleDelete} />
-                            )))
-                    }]}>   
-                </Tabs>
             </div>
-            
         </div>
     );
 }
