@@ -55,7 +55,7 @@ function TextInput({ token, generatedMsg }) {
           subtitle="Type a short message to get converted into sign language!"
           isLoggedIn={true}
         />
-        <div className="flex flex-col md:flex-row gap-10 w-full max-w-6xl mx-auto px-4 py-5">
+        <div className="flex flex-col md:flex-row gap-10 w-full max-w-5xl mx-auto px-4 py-5">
           <div className="w-full max-w-xl">
             <form onSubmit={handleSubmit}>
               <label
