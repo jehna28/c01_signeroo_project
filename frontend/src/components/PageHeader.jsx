@@ -39,7 +39,7 @@ function PageHeader({ title, subtitle, isLoggedIn = false }) {
         <h1 className="font-bold text-5xl md:text-5xl bg-gradient-to-r from-[#1666af] to-[#532789] bg-clip-text text-transparent leading-tight">
           {title}
         </h1>
-        <h2 className="text-sm md:text-base text-[#083a66] mt-1">
+        <h2 className="text-sm md:text-base text-[#083a66] mt-2">
           {subtitle}
         </h2>
       </div>

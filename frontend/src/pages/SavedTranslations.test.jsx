@@ -26,7 +26,7 @@ describe("SavedTranslations Page", () => {
         vi.clearAllMocks();
     });
 
-    test("should render Recent Translation heading and fetch recent translations", async () => {
+    test("should fetch recent translations", async () => {
         const recentData = [
             { 
                 id: 1, 
@@ -49,7 +49,6 @@ describe("SavedTranslations Page", () => {
         
         renderWithRouter(<SavedTranslations token={mockToken} />);
         await waitFor(() => {
-            expect(screen.getByText("Past 24 hours:")).toBeInTheDocument();
             expect(screen.getByText("Hello")).toBeInTheDocument();
             expect(screen.getByText("Goodnight")).toBeInTheDocument();
         });
@@ -65,7 +64,7 @@ describe("SavedTranslations Page", () => {
         });
     });
 
-    test("should render Saved Translation heading and fetch saved translations", async () => {
+    test("should fetch saved translations", async () => {
         const savedData = [
             { 
                 id: 3, 
@@ -87,21 +86,29 @@ describe("SavedTranslations Page", () => {
         savedTransApi.getSavedTranslations.mockResolvedValueOnce(savedData);
 
         renderWithRouter(<SavedTranslations token={mockToken} />);
+        fireEvent.click(screen.getByRole("button", { name: "Saved" }));
         await waitFor(() => {
-            expect(screen.getByText("Saved Translations:")).toBeInTheDocument();
             expect(screen.getByText("Good Afternoon")).toBeInTheDocument();
             expect(screen.getByText("GoodBye")).toBeInTheDocument();
         });
     });
 
-    test("should handle empty data for recent and saved translations", async () => {
+    test("should handle empty data for recent translations", async () => {
         savedTransApi.getRecentTranslations.mockResolvedValueOnce([]);
-        savedTransApi.getSavedTranslations.mockResolvedValueOnce([]);
-    
+
         renderWithRouter(<SavedTranslations token={mockToken} />);
         await waitFor(() => {
-            expect(screen.getByText("Past 24 hours:")).toBeInTheDocument();
-            expect(screen.getByText("Saved Translations:")).toBeInTheDocument();
+            expect(screen.getByText("No Recent translations available")).toBeInTheDocument();
+        });
+    });
+
+    test("should handle empty data for saved translations", async () => {
+        savedTransApi.getSavedTranslations.mockResolvedValueOnce([]);
+
+        renderWithRouter(<SavedTranslations token={mockToken} />);
+        fireEvent.click(screen.getByRole("button", { name: "Saved" }));
+        await waitFor(() => {
+            expect(screen.getByText("No Saved translations available")).toBeInTheDocument();
         });
     });
 
@@ -181,6 +188,7 @@ describe("SavedTranslations Page", () => {
         savedTransApi.deleteSavedTranslation.mockResolvedValue(unsavedData);
 
         renderWithRouter(<SavedTranslations token={mockToken} />);
+        fireEvent.click(screen.getByRole("button", { name: "Saved" }));
         await waitFor(() => {
             expect(screen.getByText("GoodBye")).toBeInTheDocument();
         });
@@ -205,6 +213,7 @@ describe("SavedTranslations Page", () => {
         savedTransApi.deleteSavedTranslation.mockRejectedValueOnce(new Error("Error unsaving saved translation"));
 
         renderWithRouter(<SavedTranslations token={mockToken} />);
+        fireEvent.click(screen.getByRole("button", { name: "Saved" }));
         await waitFor(() => {
             expect(screen.getByText("GoodBye")).toBeInTheDocument();
         });
@@ -214,5 +223,4 @@ describe("SavedTranslations Page", () => {
             expect(screen.getByText("Error unsaving saved translation")).toBeInTheDocument();
         });
     });
-
 });
