@@ -77,7 +77,7 @@ function TextInput({ token, generatedMsg }) {
                   type="submit"
                   className="cursor-pointer flex-1 px-6 py-4 rounded-lg border border-gray-200 shadow-sm bg-gradient-to-r from-[#1666af] to-[#532789] text-white text-lg font-bold transition-all duration-200 hover:shadow-md hover:scale-[1.02]"
                 >
-                  Convert to Sign
+                  Convert to Sign Language
                 </button>
                 <button
                   onClick={() => {
@@ -119,7 +119,7 @@ function TextInput({ token, generatedMsg }) {
               onClick={handleSubmit}
               className="cursor-pointer flex-1 px-6 py-4 rounded-lg border border-gray-200 shadow-sm bg-gradient-to-r from-[#1666af] to-[#532789] text-white text-lg font-bold transition-all duration-200 hover:shadow-md hover:scale-[1.02]"
             >
-              Convert to Sign
+              Convert to Sign Language
             </button>
 
             <button
