@@ -7,9 +7,9 @@ developed and tested using python v3.11, openCV v4.13, and mediapipe v0.10.9
 to install openCV and mediapipe, run the following in your terminal:
     py -3.11 -m pip install opencv-python mediapipe==0.10.9
 
-if you encounter issues, please ensure that you're using the versions above
+if you encounter issues, please ensure that you're using the versions above.
 
-guides/docs used:
+guides/docs used for future reference:
 https://opencv.org/reading-and-writing-videos-using-opencv/
 https://docs.opencv.org/4.x/dd/d43/tutorial_py_video_display.html
 https://github.com/google-ai-edge/mediapipe/blob/master/docs/solutions/holistic.md
@@ -17,9 +17,7 @@ https://github.com/google-ai-edge/mediapipe/blob/master/mediapipe/python/solutio
 
 to run script, make sure all inputs are .mp4 files located in a folder
 named "inputs" at the same level of this script, then run the following:
-    py -3.11 avatar_script.py
-
-processed output videos will be placed in a "outputs" folder
+    py -3.11 avatar-script.py
 
 """
 
@@ -30,14 +28,26 @@ import os               # to handle bulk inputs
 mp_drawing = mp.solutions.drawing_utils # drawing utilities
 mp_holistic = mp.solutions.holistic # holistic model utilities
 
-# function to draw skeleton
-def draw(canvas, landmarks, connections):
+POSE_COLOUR=(239, 212, 178)
+RIGHT_HAND_COLOUR=(174, 101, 40)
+LEFT_HAND_COLOUR=(140, 47, 79)
+FRAME_COLOUR=(255, 255, 255)
 
-    # filter pose connections to remove basic face landmarks (0–10)
+# function to filter out unwanted pose landmarks
+def to_keep(landmark):
+    return (
+        landmark > 10 and            # remove face landmarks (0-10)
+        not (17 <= landmark <= 22)   # remove finger landmarks (17-22)
+    )
+
+# function to draw skeleton
+def draw(canvas, landmarks, connections, colour):
+
+    # filter pose connections
     if connections == mp_holistic.POSE_CONNECTIONS:
         connections = [
             (a, b) for (a, b) in connections
-            if a > 10 and b > 10
+            if to_keep(a) and to_keep(b)
         ]
 
     mp_drawing.draw_landmarks(
@@ -46,7 +56,7 @@ def draw(canvas, landmarks, connections):
         connections,
         landmark_drawing_spec=None,
         connection_drawing_spec=mp_drawing.DrawingSpec(
-            color=(239, 212, 178),
+            color=colour,
             thickness=4
         )
     )
@@ -133,19 +143,19 @@ for video in os.listdir("inputs"):
                 face_missing += 1
 
             canvas = frame.copy()
-            canvas[:] = (255, 255, 255) # make a blank canvas
-
-            if last_left_hand and left_hand_missing < MAX_MISSING:
-                draw(canvas, last_left_hand, mp_holistic.HAND_CONNECTIONS)
-
-            if last_right_hand and right_hand_missing < MAX_MISSING:
-                draw(canvas, last_right_hand, mp_holistic.HAND_CONNECTIONS)
+            canvas[:] = FRAME_COLOUR # make a blank canvas
 
             if last_pose and pose_missing < MAX_MISSING:
-                draw(canvas, last_pose, mp_holistic.POSE_CONNECTIONS)
+                draw(canvas, last_pose, mp_holistic.POSE_CONNECTIONS, POSE_COLOUR)
+
+            if last_left_hand and left_hand_missing < MAX_MISSING:
+                draw(canvas, last_left_hand, mp_holistic.HAND_CONNECTIONS, LEFT_HAND_COLOUR)
+
+            if last_right_hand and right_hand_missing < MAX_MISSING:
+                draw(canvas, last_right_hand, mp_holistic.HAND_CONNECTIONS, RIGHT_HAND_COLOUR)
 
             if last_face and face_missing < MAX_MISSING:
-                draw(canvas, last_face, mp_holistic.FACEMESH_CONTOURS)
+                draw(canvas, last_face, mp_holistic.FACEMESH_CONTOURS, POSE_COLOUR)
 
             out.write(canvas) # write the frame to the output vid
 
