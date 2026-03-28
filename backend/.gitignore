@@ -26,3 +26,11 @@ dist-ssr
 *.sln
 *.sw?
 coverage/
+
+# Scripts
+scripts/inputs/*
+scripts/outputs/*
+
+# venv
+.venv/
+venv/

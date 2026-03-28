@@ -1,11 +1,14 @@
 """
-script to convert orignal sign language videos into skeleton avatars
+script to convert original sign language videos into skeleton avatars
 
 this script requires openCV and mediapipe to be installed/imported, and is
 developed and tested using python v3.11, openCV v4.13, and mediapipe v0.10.9
 
 to install openCV and mediapipe, run the following in your terminal:
-    py -3.11 -m pip install opencv-python mediapipe==0.10.9
+Windows:
+    py -3.11 -m pip install -r requirements.txt
+Mac:
+    python3.11 -m pip install -r requirements.txt
 
 if you encounter issues, please ensure that you're using the versions above
 
@@ -17,7 +20,10 @@ https://github.com/google-ai-edge/mediapipe/blob/master/mediapipe/python/solutio
 
 to run script, make sure all inputs are .mp4 files located in a folder
 named "inputs" at the same level of this script, then run the following:
-   py -3.11 avatar_script.py
+Windows:
+    py -3.11 avatar_script.py
+Mac:
+    python3.11 avatar_script.py
 
 processed output videos will be placed in a "outputs" folder
 
@@ -66,7 +72,7 @@ def draw(canvas, landmarks, connections, colour):
 os.makedirs("outputs", exist_ok=True)
 
 for video in os.listdir("inputs"):
-    if not video.lower().endswith(".mp4"):
+    if not video.lower().endswith(".webm"):
         continue
 
     input_path = os.path.join("inputs", video)
@@ -88,7 +94,7 @@ for video in os.listdir("inputs"):
 
     out = cv2.VideoWriter( # create VideoWriter object to write frames
         output_path,
-        cv2.VideoWriter_fourcc(*'mp4v'),  # encode video as mp4
+        cv2.VideoWriter_fourcc(*'vp90'),  # encode video as webm
         fps,
         (width, height)
     )
