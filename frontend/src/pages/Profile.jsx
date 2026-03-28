@@ -1,8 +1,6 @@
 import { useState } from 'react';
 import { useEffect } from 'react';
 import { useNavigate } from "react-router-dom";
-import { Link } from 'react-router-dom';
-import help from '../assets/help.svg';
 import defaultProfile from '../assets/default-profile.svg';
 import femaleProfile from '../assets/profile-photo.svg';
 import edit from '../assets/Edit.svg';
@@ -10,6 +8,7 @@ import maleProfile from '../assets/male.PNG';
 import { getProfData } from '../api/profile-data';
 import { updateProfData } from '../api/profile-data';
 import { requestPasswordReset } from '../api/profile-data';
+import PageHeader from "../components/PageHeader";
 
 const profile_pic_map = {
   "defaultProfile": defaultProfile,
@@ -25,7 +24,8 @@ function Profile( { token }) {
     const [lastName, setLastName] = useState("");
     const [region, setRegion] = useState("");
     const [email, setEmail] = useState("");
-    const [password, setPassword] = useState("***");
+    const [userName, setUserName] = useState("");
+    const [password, setPassword] = useState("*********");
     const [editFirstName, setEditFirstName] = useState(false);
     const [editLastName, setEditLastName] = useState(false);
     const [editRegion, setEditRegion] = useState(false);
@@ -37,6 +37,7 @@ function Profile( { token }) {
         setRegion(data.region || "");
 
         setEmail(data.email || "not provided");
+        setUserName(data.username || "");
         setAvatar(profile_pic_map[data.profile_pic] || defaultProfile);
     }
 
@@ -53,7 +54,7 @@ function Profile( { token }) {
             alert("Check your email for password reset link!");
         } catch (err) {
             alert("Something went wrong. Please try again later.");
-            consoler.error(err);
+            console.error(err);
         }
     }
 
@@ -104,78 +105,107 @@ function Profile( { token }) {
     }
 
     return (
-        <div className='bg-radial from-[#68b0e9] to-[#e2ecf4]'>
-            <div className='flex justify-between items-center p-4 md:px-20'>
-                <h1 className='text-[25px] font-bold md:text-[35px] bg-gradient-to-r from-[#1469b1] to-[#532789] bg-clip-text text-transparent'>Profile Page</h1>
-                <Link to='/support' >
-                    <img className='w-[50px]' src={help} alt="Help page icon link"/>
-                </Link>
-            </div>
-            <div className='relative flex flex-col md:flex-row items-center md:items-start p-4 md:pl-25 gap-10 md:gap-55'>
-                <div className='flex flex-col justify-center items-center gap-6'>
-                    <img className='w-[150px]' src={avatar} alt="Profile photo"></img>
-                    <button onClick={() => setAvatarMenuOpen(true)} className='text-[12px] md:text-[14px] italic text-center flex justify-center px-7 py-3 rounded-[15px] bg-[#0e3f69] text-white hover:bg-gradient-to-r from-[#1469b1] to-[#532789] cursor-pointer'>
-                        <p><span className="inline-block scale-x-[-1]">✎</span> Change avatar</p>
-                    </button>
+        <div className="flex items-start justify-center min-h-screen bg-[#c8e5ff] py-10">
+            <div className="flex flex-col justify-center items-center w-full px-4">
+                <PageHeader
+                    title="Signeroo"
+                    subtitle="Manage your account settings and personal information!"
+                    isLoggedIn={true}
+                    profileAvatar={avatar}
+                />
+                <div className="w-full max-w-5xl bg-white/80 backdrop-blur-sm rounded-lg border border-gray-200 shadow-sm px-8 py-8">
+                    <div className='relative flex flex-col md:p-8 p-2'>
+                        <div className="flex md:flex-row flex-col justify-center items-center md:justify-start md:items-end md:gap-20 gap-5 mb-10">
+                            <img className='w-[150px]' src={avatar} alt="Profile photo"></img>
+                            <div className="flex flex-col gap-3 items-center md:items-start">
+                                <p className='md:text-4xl text-lg font-medium'>{ firstName } { lastName }</p>
+                                <p className='italic text-gray-500 text-[18px]'>SASL Community Member</p>
+                                <button onClick={() => setAvatarMenuOpen(true)} className='cursor-pointer text-[12px] md:text-[16px] italic text-center flex justify-center px-7 py-3 rounded-xl bg-[#5b8cc9] shadow-sm hover:shadow-md hover:scale-[1.02] transition-all duration-200 backdrop-blur-sm hover:bg-[#32619c] text-white font-medium'>
+                                    <p><span className="inline-block scale-x-[-1]">✎</span> Choose Avatar</p>
+                                </button>
+                            </div>
+                        </div>
+                        {avatarMenuOpen && (
+                            <div className='absolute inset-0 p-5 rounded-lg flex bg-blue-300 z-50 justify-center items-center' onClick={() => setAvatarMenuOpen(false)}>
+                                <div className='flex flex-col p-8 md:p-0 items-center md:flex-row rounded-lg gap-5' onClick={(e) => e.stopPropagation()}>
+                                    <img onClick={() => {updateData({ profile_pic : "defaultProfile"})}} className='cursor-pointer w-[90px] md:w-[180px]' src={defaultProfile} alt="Default Profile photo"></img>
+                                    <img onClick={() => {updateData({ profile_pic : "femaleProfile"})}} className='cursor-pointer w-[120px] md:w-[250px]' src={femaleProfile} alt="Profile photo of female"></img>
+                                    <img onClick={() => {updateData({ profile_pic : "maleProfile"})}} className='cursor-pointer w-[90px] md:w-[185px]' src={maleProfile} alt="Profile photo of male"></img>
+                                </div>
+                            </div>
+                        )}
+                        <div className='flex flex-col md:flex-row md:justify-between justify-center md:gap-15 gap-5 bg-[#d8e4f0]/50 p-8 rounded-lg mb-10'>
+                            <div className='flex flex-col gap-2'>
+                                <p className='text-lg font-medium'>Personal Information</p>
+                                <p className='text-gray-500'>Manage your basic personal details</p>
+                            </div>
+                            <div className='flex flex-col gap-6 w-full max-w-lg'>
+                                <div className='flex flex-col gap-1'>
+                                    <p className='px-1'>First Name</p>
+                                    <div className="bg-white rounded-lg shadow-md p-1">
+                                        {displayRows(editFirstName, setFirstName, setEditFirstName, firstName, "firstname")}
+                                    </div>
+                                </div>
+
+                                <div className='flex flex-col gap-1'>
+                                    <p className='px-1'>Last Name</p>
+                                    <div className="bg-white rounded-lg shadow-md p-1 w-full max-w-xl">
+                                        {displayRows(editLastName, setLastName, setEditLastName, lastName, "lastname")}
+                                    </div>
+                                </div>
+
+                                <div className='flex flex-col gap-1'>
+                                    <p className='px-1'>Region</p>
+                                    <div className="bg-white rounded-lg shadow-md p-1 w-full max-w-xl">
+                                        {displayRows(editRegion, setRegion, setEditRegion, region, "region")}
+                                    </div>
+                                </div>
+                                
+                                <div className='flex flex-col gap-1'>
+                                    <p className='px-1'>Email</p>
+                                    <div className="bg-white rounded-lg shadow-md p-1 w-full max-w-xl">
+                                        <div className='flex justify-between flex-wrap'>
+                                            <p className="text-sm md:text-base text-gray-400 px-3 py-1">{email}</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div className='flex flex-col md:flex-row md:justify-between justify-center md:gap-15 gap-5 bg-[#d8e4f0]/50 p-8 rounded-lg'>
+                            <div className='flex flex-col gap-2'>
+                                <p className='text-lg font-medium'>Account Details</p>
+                                <p className='text-gray-500'>View and manage your login details</p>
+                            </div>
+                            <div className='flex flex-col gap-6 w-full max-w-lg'>
+                                <div className='flex flex-col gap-1'>
+                                    <p className='px-1'>Username</p>
+                                    <div className="bg-white rounded-lg shadow-md p-1 w-full max-w-xl">
+                                        <div className='flex justify-between flex-wrap'>
+                                            <p className="text-sm md:text-base text-gray-400 px-3 py-1">{userName}</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div className='flex flex-col gap-1'>
+                                    <p className='px-1'>Password</p>
+                                    <div className="bg-white rounded-lg shadow-md p-1 w-full max-w-xl">
+                                        <div className='flex justify-between'>
+                                            <p className="text-sm md:text-base text-gray-400 px-3 py-1">{password}</p>
+                                            <img onClick={handlePasswordResetRequest} className='scale-85'src={edit}></img>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>    
+                        
+                        <div className='flex flex-col pt-10'>
+                            <button onClick={() => navigate("/saved-translations")} className='cursor-pointer flex-1 px-6 py-4 rounded-lg border border-gray-200 shadow-sm bg-gradient-to-r from-[#1666af] to-[#532789] text-white text-lg font-bold transition-all duration-200 hover:shadow-md hover:scale-[1.02]'>
+                                View Saved Translations
+                            </button>
+                        </div>
+                    </div>
                 </div>
-                {avatarMenuOpen && (
-                    <div className='absolute inset-0 p-5 rounded-lg flex bg-blue-300 z-50 justify-center items-center' onClick={() => setAvatarMenuOpen(false)}>
-                        <div className='flex flex-col p-8 md:p-0 items-center md:flex-row rounded-lg gap-5' onClick={(e) => e.stopPropagation()}>
-                            <img onClick={() => {updateData({ profile_pic : "defaultProfile"}); setAvatarMenuOpen(false)}} className='w-[90px] md:w-[180px]' src={defaultProfile} alt="Default Profile photo"></img>
-                            <img onClick={() => {updateData({ profile_pic : "femaleProfile"}); setAvatarMenuOpen(false)}} className='w-[120px] md:w-[250px]' src={femaleProfile} alt="Profile photo of female"></img>
-                            <img onClick={() => {updateData({ profile_pic : "maleProfile"}); setAvatarMenuOpen(false)}} className='w-[90px] md:w-[185px]' src={maleProfile} alt="Profile photo of female"></img>
-                        </div>
-                    </div>
-                )}
-                <div className='flex flex-col gap-6 w-full max-w-lg'>
-                    <div className='flex flex-col gap-1'>
-                        <p className='px-1'>First Name</p>
-                        <div className="bg-white rounded-lg shadow-md p-1 w-full max-w-xl">
-                            {displayRows(editFirstName, setFirstName, setEditFirstName, firstName, "firstname")}
-                        </div>
-                    </div>
-
-                    <div className='flex flex-col gap-1'>
-                        <p className='px-1'>Last Name</p>
-                        <div className="bg-white rounded-lg shadow-md p-1 w-full max-w-xl">
-                            {displayRows(editLastName, setLastName, setEditLastName, lastName, "lastname")}
-                        </div>
-                    </div>
-
-                    <div className='flex flex-col gap-1'>
-                        <p className='px-1'>Region</p>
-                        <div className="bg-white rounded-lg shadow-md p-1 w-full max-w-xl">
-                            {displayRows(editRegion, setRegion, setEditRegion, region, "region")}
-                        </div>
-                    </div>
-                    
-                    <div className='flex flex-col gap-1'>
-                        <p className='px-1'>Email</p>
-                        <div className="bg-white rounded-lg shadow-md p-1 w-full max-w-xl">
-                            <div className='flex justify-between'>
-                                <p className="text-sm md:text-base text-gray-400 px-3 py-1">{email}</p>
-                            </div>
-                        </div>
-                    </div>
-                    {/* ToDO: Implement password change functionality */}
-                    <div className='flex flex-col gap-1'>
-                        <p className='px-1'>Password</p>
-                        <div className="bg-white rounded-lg shadow-md p-1 w-full max-w-xl">
-                            <div className='flex justify-between'>
-                                <p className="text-sm md:text-base text-gray-400 px-3 py-1">{password}</p>
-                                <img onClick={handlePasswordResetRequest} className='scale-85'src={edit}></img>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <div className='flex flex-col pt-4 pb-8'>
-                        <button onClick={() => navigate("/saved-translations")} className='font-semibold bg-gradient-to-r from-[#7c31b5] to-[#1469b1] p-4 rounded-lg text-white hover:bg-linear-to-r hover:from-[#0e3f69] hover:to-[#58158a] hover:text-white'>
-                            View and Replay Saved Translations
-                        </button>
-                    </div>
-                </div>  
             </div>
-            
         </div>
     );
 }
