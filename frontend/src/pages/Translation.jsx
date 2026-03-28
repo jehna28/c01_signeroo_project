@@ -18,14 +18,12 @@ function Translation({ isLoggedIn = false }) {
     } else setError(true);
   }, [location]);
   return (
-    <div className="flex flex-col items-center min-h-screen bg-radial from-[#7ab9ea] to-[#cee2f2] py-10">
-      <div className="w-full mt-6">
+    <div className="flex flex-col items-center min-h-screen bg-[#c8e5ff] py-10">
         <PageHeader
           title="Signeroo"
           subtitle="Generate Sign Language Output!"
           isLoggedIn={isLoggedIn}
         />
-      </div>
       <div className="flex flex-col items-center gap-10">
         {error ? (
           <div className="flex flex-col items-center mt-3">
@@ -53,7 +51,11 @@ function Translation({ isLoggedIn = false }) {
             </div>
             <button
               onClick={() => navigate(-1)}
-              className="w-72 rounded-xl bg-blue-950 text-white text-lg py-3 px-4 hover:opacity-90 cursor-pointer"
+            className="cursor-pointer px-6 py-4 rounded-lg border border-gray-200 shadow-sm 
+                bg-gradient-to-r from-[#1666af] to-[#532789] 
+                text-white text-lg font-bold 
+                transition-all duration-200 
+                hover:shadow-md hover:scale-[1.02]"
             >
               {fromSaved ? "View More Saved Translations" : "Translate Another Message →" }
             </button>

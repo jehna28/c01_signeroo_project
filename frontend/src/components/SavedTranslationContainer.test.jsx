@@ -31,7 +31,7 @@ describe("SavedTranslationContainer", () => {
         const translation = {
             id: 1,
             original_text: "GoodBye",
-            created_at: "2026-03-13T21:20:06.044459+00:00",
+            created_at: "2026-03-25T21:20:06.044459+00:00",
             is_saved: false
         };
         render(
@@ -42,7 +42,8 @@ describe("SavedTranslationContainer", () => {
             />
         );
         expect(screen.getByText("GoodBye")).toBeInTheDocument();
-        expect(screen.getByText("2026-03-13")).toBeInTheDocument();
+        expect(screen.getByText("Mar 25, 2026")).toBeInTheDocument();
+        expect(screen.getByText(/\(\d+[dhm] ago\)/)).toBeInTheDocument();
     });
 
     test("should show unfilled Bookmark for unsaved Translations", () => {
