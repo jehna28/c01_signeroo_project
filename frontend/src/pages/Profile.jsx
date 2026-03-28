@@ -82,12 +82,12 @@ function Profile( { token }) {
     function displayRows(editField, setField, setEditField, field, fieldName) {
         if (editField) {
             return (
-                <div className='flex justify-between'> 
+                <div className='flex flex-wrap items-center gap-2 justify-between'> 
                     <input
                         type="text"
                         value={field}
                         onChange={(e) => setField(e.target.value)}
-                        className="text-sm outline-none md:text-base text-gray-800 px-3 py-1"
+                        className="flex-1 text-sm outline-none md:text-base text-gray-800 px-3 py-1"
                     />
                     <button onClick={() => handleConfirm(setEditField, field, fieldName)} className='text-sm md:text-base text-white bg-[#2778aa] px-4 py-1 hover:bg-sky-800 rounded-lg'>
                         Confirm
