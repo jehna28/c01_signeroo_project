@@ -131,7 +131,7 @@ describe("TextInput", () => {
       const textArea = screen.getByRole("textbox");
       await user.type(textArea, "hello there");
       const submitButton = screen.getAllByRole("button", {
-        name: "Confirm Message and Convert to Sign Language!",
+        name: "Convert to Sign Language",
       })[0];
       await user.click(submitButton);
       expect(translationService.getTranslation).toHaveBeenCalledTimes(1);
@@ -158,7 +158,7 @@ describe("TextInput", () => {
         </MemoryRouter>,
       );
       const submitButton = screen.getAllByRole("button", {
-        name: "Confirm Message and Convert to Sign Language!",
+        name: "Convert to Sign Language",
       })[0];
       await user.click(submitButton);
       expect(translationService.getTranslation).toHaveBeenCalledTimes(0);
