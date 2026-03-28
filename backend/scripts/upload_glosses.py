@@ -5,14 +5,14 @@ name = sasl-signs).
 To run this script:
 1. Enable virtual environment (recommended)
 	cd backend/scripts
-	python3.9 -m venv .venv
-	python3.9 source .venv/bin/activate
+	python3.11 -m venv .venv
+	source .venv/bin/activate
 2. Install required dependencies
-	python3.9 -m pip install -r requirements.txt
+	python3.11 -m pip install -r requirements.txt
 3. Run script
-	python3.9 upload_glosses.py
+	python3.11 upload_glosses.py
 
-Note: This script was tested with Python 3.9
+Note: This script was tested with Python 3.11
 """
 
 from __future__ import annotations

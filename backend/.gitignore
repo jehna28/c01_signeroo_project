@@ -30,3 +30,7 @@ coverage/
 # Scripts
 scripts/inputs/*
 scripts/outputs/*
+
+# venv
+.venv/
+venv/
