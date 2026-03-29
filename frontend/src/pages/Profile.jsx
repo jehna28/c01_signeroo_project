@@ -2,9 +2,11 @@ import { useState } from 'react';
 import { useEffect } from 'react';
 import { useNavigate } from "react-router-dom";
 import defaultProfile from '../assets/default-profile.svg';
-import femaleProfile from '../assets/profile-photo.svg';
+import femaleProfileLight from '../assets/female-profile.svg';
+import femaleProfileDark from '../assets/female-profile-dark.svg';
+import maleProfileLight from '../assets/male-profile.svg';
+import maleProfileDark from '../assets/male-profile-dark.svg';
 import edit from '../assets/Edit.svg';
-import maleProfile from '../assets/male.PNG';
 import { getProfData } from '../api/profile-data';
 import { updateProfData } from '../api/profile-data';
 import { requestPasswordReset } from '../api/profile-data';
@@ -12,9 +14,11 @@ import PageHeader from "../components/PageHeader";
 
 const profile_pic_map = {
   "defaultProfile": defaultProfile,
-  "femaleProfile": femaleProfile,
-  "maleProfile": maleProfile
-}
+  "femaleProfileLight": femaleProfileLight,
+  "femaleProfileDark": femaleProfileDark,
+  "maleProfileLight": maleProfileLight,
+  "maleProfileDark": maleProfileDark,
+};
 
 function Profile( { token }) {
     const navigate = useNavigate();
@@ -89,7 +93,7 @@ function Profile( { token }) {
                         onChange={(e) => setField(e.target.value)}
                         className="text-sm outline-none md:text-base text-gray-800 px-3 py-1"
                     />
-                    <button onClick={() => handleConfirm(setEditField, field, fieldName)} className='text-sm md:text-base text-white bg-[#2778aa] px-4 py-1 hover:bg-sky-800 rounded-lg'>
+                    <button onClick={() => handleConfirm(setEditField, field, fieldName)} className='cursor-pointer text-sm md:text-base text-white bg-[#2778aa] px-4 py-1 hover:bg-sky-800 rounded-lg'>
                         Confirm
                     </button>
                 </div>
@@ -98,7 +102,7 @@ function Profile( { token }) {
             return (
                 <div className='flex justify-between'>
                     <p className="text-sm md:text-base text-gray-400 px-3 py-1">{field}</p>
-                    <img onClick={() => setEditField(true)} className='scale-85'src={edit}></img>
+                    <img onClick={() => setEditField(true)} className='scale-85 cursor-pointer'src={edit}></img>
                 </div>
             );
         }
@@ -112,28 +116,28 @@ function Profile( { token }) {
                     subtitle="Manage your account settings and personal information!"
                     isLoggedIn={true}
                     profileAvatar={avatar}
+                    username={userName}
                 />
+                {avatarMenuOpen && (
+                    <div className='fixed inset-0 p-5 flex flex-wrap rounded-lg bg-blue-300 z-100 justify-center items-center overflow-y-auto overflow-x-hidden' onClick={() => setAvatarMenuOpen(false)}>
+                        <div className='flex md:flex-wrap flex-col p-8 md:p-0 items-center md:flex-row rounded-lg gap-5' onClick={(e) => e.stopPropagation()}>
+                            {Object.keys(profile_pic_map).map((key) => (
+                                <img onClick={() => {updateData({ profile_pic : key})}} className='cursor-pointer w-[90px] md:w-[180px]' src={profile_pic_map[key]} alt="key"></img>
+                            ))}
+                        </div>
+                    </div>
+                )}
                 <div className="w-full max-w-5xl bg-white/80 backdrop-blur-sm rounded-lg border border-gray-200 shadow-sm px-8 py-8">
-                    <div className='relative flex flex-col md:p-8 p-2'>
+                    <div className='flex flex-col md:p-8 p-2'>
                         <div className="flex md:flex-row flex-col justify-center items-center md:justify-start md:items-end md:gap-20 gap-5 mb-10">
                             <img className='w-[150px]' src={avatar} alt="Profile photo"></img>
-                            <div className="flex flex-col gap-3 items-center md:items-start">
+                            <div className="flex flex-col gap-6 items-center md:items-start">
                                 <p className='md:text-4xl text-lg font-medium'>{ firstName } { lastName }</p>
-                                <p className='italic text-gray-500 text-[18px]'>SASL Community Member</p>
                                 <button onClick={() => setAvatarMenuOpen(true)} className='cursor-pointer text-[12px] md:text-[16px] italic text-center flex justify-center px-7 py-3 rounded-xl bg-[#5b8cc9] shadow-sm hover:shadow-md hover:scale-[1.02] transition-all duration-200 backdrop-blur-sm hover:bg-[#32619c] text-white font-medium'>
                                     <p><span className="inline-block scale-x-[-1]">✎</span> Choose Avatar</p>
                                 </button>
                             </div>
                         </div>
-                        {avatarMenuOpen && (
-                            <div className='absolute inset-0 p-5 rounded-lg flex bg-blue-300 z-50 justify-center items-center' onClick={() => setAvatarMenuOpen(false)}>
-                                <div className='flex flex-col p-8 md:p-0 items-center md:flex-row rounded-lg gap-5' onClick={(e) => e.stopPropagation()}>
-                                    <img onClick={() => {updateData({ profile_pic : "defaultProfile"})}} className='cursor-pointer w-[90px] md:w-[180px]' src={defaultProfile} alt="Default Profile photo"></img>
-                                    <img onClick={() => {updateData({ profile_pic : "femaleProfile"})}} className='cursor-pointer w-[120px] md:w-[250px]' src={femaleProfile} alt="Profile photo of female"></img>
-                                    <img onClick={() => {updateData({ profile_pic : "maleProfile"})}} className='cursor-pointer w-[90px] md:w-[185px]' src={maleProfile} alt="Profile photo of male"></img>
-                                </div>
-                            </div>
-                        )}
                         <div className='flex flex-col md:flex-row md:justify-between justify-center md:gap-15 gap-5 bg-[#d8e4f0]/50 p-8 rounded-lg mb-10'>
                             <div className='flex flex-col gap-2'>
                                 <p className='text-lg font-medium'>Personal Information</p>
@@ -191,7 +195,7 @@ function Profile( { token }) {
                                     <div className="bg-white rounded-lg shadow-md p-1 w-full max-w-xl">
                                         <div className='flex justify-between'>
                                             <p className="text-sm md:text-base text-gray-400 px-3 py-1">{password}</p>
-                                            <img onClick={handlePasswordResetRequest} className='scale-85'src={edit}></img>
+                                            <img onClick={handlePasswordResetRequest} className='scale-85 cursor-pointer'src={edit}></img>
                                         </div>
                                     </div>
                                 </div>

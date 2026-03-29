@@ -5,9 +5,9 @@ function Tabs({ tabsItems }) {
 
     const setClassName = (isActive) => {
         if (isActive) {
-            return "rounded-full bg-[#5b8cc9] text-white font-semibold py-2 px-7"
+            return "rounded-full bg-[#5b8cc9] text-white font-semibold py-2 px-7 cursor-pointer"
         } else {
-            return "rounded-full bg-white/75 text-gray-800 font-semibold py-2 px-7"
+            return "rounded-full bg-white/75 text-gray-800 font-semibold py-2 px-7 cursor-pointer"
         }
     };
 

@@ -1,24 +1,29 @@
 import audioWaveImage from "../assets/audiowave.png";
 import defaultProfile from "../assets/default-profile.svg";
-import femaleProfile from "../assets/profile-photo.svg";
-import maleProfile from "../assets/male.PNG";
+import femaleProfileLight from '../assets/female-profile.svg';
+import femaleProfileDark from '../assets/female-profile-dark.svg';
+import maleProfileLight from '../assets/male-profile.svg';
+import maleProfileDark from '../assets/male-profile-dark.svg';
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { getProfData } from "../api/profile-data";
 import { useLocation } from "react-router-dom";
 
 const profile_pic_map = {
-  defaultProfile: defaultProfile,
-  femaleProfile: femaleProfile,
-  maleProfile: maleProfile,
+  "defaultProfile": defaultProfile,
+  "femaleProfileLight": femaleProfileLight,
+  "femaleProfileDark": femaleProfileDark,
+  "maleProfileLight": maleProfileLight,
+  "maleProfileDark": maleProfileDark,
 };
 
-function PageHeader({ title, subtitle, isLoggedIn = false, profileAvatar }) {
+function PageHeader({ title, subtitle, isLoggedIn = false, profileAvatar, username }) {
   const [userIcon, setUserIcon] = useState(defaultProfile);
   const [userName, setUserName] = useState("");
   const token = localStorage.getItem("token");
   const location = useLocation();
   const selectedAvatar = profileAvatar || userIcon;
+  const userNameToDisplay = username || userName;
 
   async function fetchProfileInfo() {
     try {
@@ -44,7 +49,7 @@ function PageHeader({ title, subtitle, isLoggedIn = false, profileAvatar }) {
   }
 
   useEffect(() => {
-    if (token) {
+    if (token && !profileAvatar) {
       fetchProfileInfo();
     }
   }, [token, profileAvatar]);
@@ -64,7 +69,7 @@ function PageHeader({ title, subtitle, isLoggedIn = false, profileAvatar }) {
           <div className="flex items-center gap-3 bg-white/80 backdrop-blur-sm px-4 py-2 rounded-full border border-gray-200 shadow-sm">
             <img src={selectedAvatar} alt="User" className="h-12 w-12 rounded-full object-cover flex-shrink-0" />
             <div className="flex flex-col leading-tight pr-2">
-              <p className="text-[#1e3a5f] text-sm font-semibold">{userName}</p>
+              <p className="text-[#1e3a5f] text-sm font-semibold">{userNameToDisplay}</p>
               {handleProfileCardText()}
             </div>
           </div>

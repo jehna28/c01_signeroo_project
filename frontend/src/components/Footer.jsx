@@ -8,7 +8,7 @@ import { useState } from "react";
 export function Footer({ isLoggedIn }) {
   const [active, setActive] = useState(window.location.pathname || "/");
   const quicklinks = [
-    { link: "/demo", label: "demo" },
+    { link: "/demo", label: "Demo" },
     { link: "/about", label: "About" },
     { link: "/support", label: "Support" },
     { link: "/contact", label: "Contact" },
