@@ -67,7 +67,7 @@ function CommonPhrases() {
                 <button
                   key={category.category}
                   onClick={() => setSelectedCategory(category.category)}
-                  className={`w-full text-left px-3 py-2 rounded-lg font-semibold text-sm ${
+                  className={`cursor-pointer w-full text-left px-3 py-2 rounded-lg font-semibold text-sm ${
                     selectedCategory === category.category  
                       ? 'bg-[#5B8CC9] text-white'
                       : 'bg-gray-100 text-gray-700 hover:bg-gray-200'

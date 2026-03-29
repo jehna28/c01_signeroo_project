@@ -1,8 +1,6 @@
 import { useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { confirmPasswordReset } from "../api/profile-data";
-import help from '../assets/help.svg';
-import { Link } from "react-router-dom";
 import PageHeader from "../components/PageHeader";
 
 function ResetPassword() {
@@ -32,7 +30,7 @@ function ResetPassword() {
 
     return (
 
-        <div className='bg-radial from-[#68b0e9] to-[#e2ecf4] min-h-screen flex flex-col items-center'>
+        <div className='bg-[#c8e5ff] min-h-screen flex flex-col items-center'>
 
 
         <div className="w-full mt-6">
@@ -65,7 +63,7 @@ function ResetPassword() {
                     <button
                         type="submit"
                         disabled={loading}
-                        className="cursor-pointer rounded-xl bg-linear-to-r from-[#6e41b6] to-[#1a6db3] text-white text-lg font-bold py-4 px-4 transition-all duration-300 disabled:opacity-50"
+                        className="cursor-pointer rounded-xl bg-gradient-to-r from-[#1666af] to-[#532789] text-white text-lg font-bold py-4 px-4 transition-all duration-300 disabled:opacity-50"
                     >
                         {loading ? "Saving..." : "Update Password"}
                     </button>

@@ -42,7 +42,7 @@ function Dashboard() {
             <button
               onClick={() => navigate("/saved-translations")}
               type="button"
-              className="flex items-center gap-4 bg-white/80 backdrop-blur-sm px-6 py-5 rounded-2xl border border-gray-200 shadow-sm hover:shadow-md hover:scale-[1.02] transition-all duration-200 w-full flex-1"
+              className="flex items-center cursor-pointer gap-4 bg-white/80 backdrop-blur-sm px-6 py-5 rounded-2xl border border-gray-200 shadow-sm hover:shadow-md hover:scale-[1.02] transition-all duration-200 w-full flex-1"
             >
               <span className="text-4xl">▶️</span>
               <div className="flex flex-col text-left">
