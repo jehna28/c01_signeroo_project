@@ -144,7 +144,7 @@ function Registration({ onRegistrationSuccess }) {
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded-lg transition duration-200 disabled:opacity-50"
+            className="cursor-pointer w-full px-6 py-4 rounded-lg border border-gray-200 shadow-sm bg-gradient-to-r from-[#1666af] to-[#532789] text-white text-lg font-bold mt-5 transition-all duration-200 hover:shadow-md hover:scale-[1.02]"
           >
             {loading ? "Registering..." : "Register"}
           </button>
