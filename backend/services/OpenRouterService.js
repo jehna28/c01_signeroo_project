@@ -147,7 +147,7 @@ class OpenRouterService {
   
     const completion = await this.client.chat.send({
       chatGenerationParams: {
-        model: 'openai/gpt-oss-120b:free',
+        model: 'stepfun/step-3.5-flash:free',
         messages: messages
       }});
     return completion.choices[0].message.content;
