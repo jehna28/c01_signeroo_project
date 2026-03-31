@@ -41,12 +41,12 @@ function About() {
             <h2 className="text-[30px] text-night-blue font-semibold text-center pb-10">How It Works</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-15">
                 {processSteps.map((step) => (
-                    <div key={step.step} className="flex flex-col items-start gap-4 bg-white/40 backdrop-blur-sm rounded-lg shadow-md p-6 border border-gray-300">
+                    <div key={step.step} className="flex flex-col items-start gap-4 bg-white/40 backdrop-blur-sm rounded-lg shadow-md p-6">
                         <div className="rounded-full bg-gradient-to-r to-[#1666af] from-[#532789] flex flex-col items-center gap-4 w-14 h-14">
                             <h3 className="text-[22px] text-white font-semibold m-auto justify-center items-center">{step.step}</h3>
                         </div>
-                        <h4 className="text-night-blue font-medium text-start text-[18px]">{step.title}</h4>
-                        <p className="text-indigo-950 text-[16px]">
+                        <h4 className="text-night-blue font-medium text-start text-[20px]">{step.title}</h4>
+                        <p className="text-indigo-950 text-[18px]">
                             {step.description}
                         </p>
                     </div>
