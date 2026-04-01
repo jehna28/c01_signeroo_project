@@ -1,5 +1,4 @@
-const API_BASE_URL = "http://localhost:3000";
-
+import { API_BASE_URL } from '../config';
 
 // Call API to save translated message
 export const markSaved = async (

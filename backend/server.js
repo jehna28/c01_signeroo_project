@@ -11,7 +11,14 @@ import speechRoute from "./routes/speech.js";
 const PORT = 3000;
 const app = express();
 
-app.use(cors());
+// Configure CORS to accept requests from frontend
+const corsOptions = {
+  origin: ['http://localhost:5173', 'http://frontend:5173'],
+  credentials: true,
+  optionsSuccessStatus: 200
+};
+
+app.use(cors(corsOptions));
 app.use(express.json());
 
 // Routes
