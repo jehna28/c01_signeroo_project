@@ -24,13 +24,34 @@ class ContactController {
         from: process.env.EMAIL_USER,
         to: process.env.EMAIL_USER,
         replyTo: email,
-        subject: `Feedback Received from ${name}`,
-        text: `
-Name: ${name}
-Email: ${email}
+        subject: `Signeroo: Message Received from ${name}`,
+        html: `
+    <div style="font-family: Arial, sans-serif; line-height: 1.6; color: #333;">
+      <h2 style="color: #23356f;">New Contact Form Message</h2>
 
-Message:
-${message}`,
+      <p>
+        This message was submitted through the contact form on <strong>Signeroo</strong>.
+      </p>
+
+      <hr />
+
+      <p><strong>Name:</strong> ${name}</p>
+      <p><strong>Email:</strong> ${email}</p>
+
+      <hr />
+
+      <p><strong>Message:</strong></p>
+      <p style="background: #f9f9f9; padding: 12px; border-radius: 8px;">
+        ${message}
+      </p>
+
+      <hr />
+
+      <p style="font-size: 12px; color: #777;">
+        You can reply directly to this email to respond to the sender.
+      </p>
+    </div>
+  `,
       });
 
       res.status(200).json({ message: "Email sent successfully" });
