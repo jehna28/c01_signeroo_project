@@ -11,8 +11,7 @@ function Contact() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!isValidEmail(email)) {
-      setStatus("Please enter a valid email address.");
+    if (!firstName || !lastName || !email || !message) {
       return;
     }
     try {
@@ -27,11 +26,6 @@ function Contact() {
       console.error(err);
       setStatus("Your message could not be sent. Please try again later.");
     }
-  };
-
-  const isValidEmail = (email) => {
-    const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    return regex.test(email);
   };
 
   return (
@@ -60,7 +54,7 @@ function Contact() {
         </div>
 
         <div className="bg-white/80 backdrop-blur-md p-8 rounded-2xl shadow-md">
-          <form className="space-y-4">
+          <form className="space-y-4" onSubmit={handleSubmit}>
             <div className="grid grid-cols-2 gap-4">
               <input
                 type="text"
@@ -103,7 +97,6 @@ function Contact() {
                 type="submit"
                 required
                 className="cursor-pointer px-6 py-2 bg-gradient-to-r from-navy-blue to-dark-purple text-white rounded-full"
-                onClick={handleSubmit}
               >
                 Send Message
               </button>
