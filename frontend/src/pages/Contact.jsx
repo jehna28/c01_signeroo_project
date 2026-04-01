@@ -1,4 +1,6 @@
 import { useState } from "react";
+import { sendEmail } from "../api/contact";
+import StatusDialog from "../components/StatusDialog";
 
 function Contact() {
   const [firstName, setFirstName] = useState("");
@@ -9,10 +11,27 @@ function Contact() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (!isValidEmail(email)) {
+      setStatus("Please enter a valid email address.");
+      return;
+    }
     try {
+      const fullName = `${firstName} ${lastName}`;
+      await sendEmail(fullName, email, message);
+      setStatus("Your message has been sent successfully!");
+      setFirstName("");
+      setLastName("");
+      setEmail("");
+      setMessage("");
     } catch (err) {
+      console.error(err);
       setStatus("Your message could not be sent. Please try again later.");
     }
+  };
+
+  const isValidEmail = (email) => {
+    const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return regex.test(email);
   };
 
   return (
