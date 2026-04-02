@@ -62,14 +62,18 @@ class StitchVideoService {
       const videoBuffer = await fs.readFile(mergedOutputPath);
 
       return [supabaseFileName, videoBuffer];
+      // eslint-disable-next-line no-useless-catch
     } catch (error) {
       throw error;
     } finally {
       // Clean up temporary files
       for (const file of downloadedFiles)
+        // eslint-disable-next-line no-empty
         try { await fs.unlink(file); } catch {}
+      /* eslint-disable no-empty */
       try { await fs.unlink(mergedOutputPath); } catch {}
       try { await fs.unlink(fileListPath); } catch {}
+      /* eslint-enable no-empty */
     }
   }
 }

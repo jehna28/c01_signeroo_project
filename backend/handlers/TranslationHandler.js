@@ -48,7 +48,7 @@ class TranslationHandler {
     // End of chain
     return result;
   }
-
+  // eslint-disable-next-line no-unused-vars
   async process(request) {
     throw new Error('process() method must be implemented by concrete handlers');
   }
