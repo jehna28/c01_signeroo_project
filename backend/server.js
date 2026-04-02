@@ -4,9 +4,10 @@ import authRoute from "./routes/auth.js";
 import commonPhraseRoute from "./routes/common-phrases.js";
 import messagesRoute from "./routes/messages.js";
 import translateRoute from "./routes/translate.js";
-import profileRoute from './routes/profile.js';
-import savedTranslationRoute from './routes/saved-translation.js';
+import profileRoute from "./routes/profile.js";
+import savedTranslationRoute from "./routes/saved-translation.js";
 import speechRoute from "./routes/speech.js";
+import contactRoute from "./routes/contact.js";
 
 const PORT = 3000;
 const app = express();
@@ -22,6 +23,7 @@ app.use("/translate", translateRoute);
 app.use("/profile", profileRoute);
 app.use("/saved-translation", savedTranslationRoute);
 app.use("/speech", speechRoute);
+app.use("/contact", contactRoute);
 
 // Health check
 app.get("/health", (req, res) => {
