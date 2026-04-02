@@ -47,9 +47,9 @@ function Contact() {
           </p>
 
           <div className="space-y-4 text-gray-700">
-            <div>📍 placeholder address </div>
+            <div>📍 1265 Military Trail, Toronto, ON, M1C 1A4 </div>
             <div>📞 123-456-789</div>
-            <div>✉️ placeholder@gmail.com</div>
+            <div>✉️ coredevs05@gmail.com</div>
           </div>
         </div>
 
