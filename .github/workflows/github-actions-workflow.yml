@@ -5,6 +5,7 @@ on:
     branches:
       - main
       - develop
+      - feat/ci-testing
   pull_request:
 
 jobs:
@@ -102,7 +103,7 @@ jobs:
 
   Security-Scan-Backend:
     name: Security-Scan-Backend
-    if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/develop')
+    if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/develop' || github.ref == 'refs/heads/feat/ci-testing')
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -125,7 +126,7 @@ jobs:
   Docker-Build-Backend:
     name: Docker-Build-Backend
     runs-on: ubuntu-latest
-    if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/develop')
+    if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/develop' || github.ref == 'refs/heads/feat/ci-testing')
     needs: [Test-Backend]
     steps:
       - name: Checkout repository
@@ -149,7 +150,7 @@ jobs:
   Docker-Build-Frontend:
     name: Docker-Build-Frontend
     runs-on: ubuntu-latest
-    if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/develop')
+    if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/develop' || github.ref == 'refs/heads/feat/ci-testing')
     needs: [Test-Frontend]
     steps:
       - name: Checkout repository
