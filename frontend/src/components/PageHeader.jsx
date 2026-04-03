@@ -1,4 +1,3 @@
-import audioWaveImage from "../assets/audiowave.png";
 import defaultProfile from "../assets/default-profile.svg";
 import femaleProfileLight from '../assets/female-profile.svg';
 import femaleProfileDark from '../assets/female-profile-dark.svg';
@@ -25,17 +24,6 @@ function PageHeader({ title, subtitle, isLoggedIn = false, profileAvatar, userna
   const selectedAvatar = profileAvatar || userIcon;
   const userNameToDisplay = username || userName;
 
-  async function fetchProfileInfo() {
-    try {
-      const data = await getProfData(token);
-      setUserName(data.username);
-      if (!profileAvatar) {
-        setUserIcon(profile_pic_map[data.profile_pic] || defaultProfile);
-      }
-    } catch (err) {
-      console.error("Error fetching profile info:", err);
-    }
-  }
   const handleProfileCardText = () => {
     if (location.pathname === '/profile') {
       return (
@@ -46,12 +34,22 @@ function PageHeader({ title, subtitle, isLoggedIn = false, profileAvatar, userna
         <Link to="/profile" className="text-[#538dbf] text-xs underline">Your Profile</Link>
       );
     }
-  }
-
+  };
   useEffect(() => {
-    if (token && !profileAvatar) {
-      fetchProfileInfo();
+    async function fetchProfileInfo() {
+      if (token && !profileAvatar) {
+        try {
+          const data = await getProfData(token);
+          setUserName(data.username);
+          if (!profileAvatar) {
+            setUserIcon(profile_pic_map[data.profile_pic] || defaultProfile);
+          }
+        } catch (err) {
+          console.error("Error fetching profile info:", err);
+        }
+      }
     }
+    fetchProfileInfo();
   }, [token, profileAvatar]);
 
   return (
