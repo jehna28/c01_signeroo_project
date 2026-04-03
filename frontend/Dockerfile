@@ -1,4 +1,3 @@
-# Multi-stage build for optimization
 FROM node:20-alpine AS builder
 
 ARG VITE_API_URL
@@ -6,11 +5,11 @@ ENV VITE_API_URL=$VITE_API_URL
 
 WORKDIR /app
 
-# Copy package files first for better caching
+# Copy package files
 COPY package*.json ./
 
-# Install dependencies
-RUN npm ci --only=production
+# Install ALL dependencies (including dev) for building
+RUN npm ci
 
 # Copy source code
 COPY . .
