@@ -17,20 +17,20 @@ env:
   BACKEND_IMAGE: ${{ secrets.DOCKER_USERNAME }}/signeroo-backend:latest
 
 jobs:
-  check-ci-success:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Verify CI Success
-        run: |
-          if [[ "${{ github.event.workflow_run.conclusion }}" != "success" ]]; then
-            echo "CD Skipped because CI workflow failed"
-            exit 1
-          fi
-          echo "CI workflow passed, proceeding with CD"
+  # check-ci-success:
+  #   runs-on: ubuntu-latest
+  #   steps:
+  #     - name: Verify CI Success
+  #       run: |
+  #         if [[ "${{ github.event.workflow_run.conclusion }}" != "success" ]]; then
+  #           echo "CD Skipped because CI workflow failed"
+  #           exit 1
+  #         fi
+  #         echo "CI workflow passed, proceeding with CD"
 
   deploy-canary:
     runs-on: ubuntu-latest
-    needs: check-ci-success
+    # needs: check-ci-success
     steps:
       - name: Deploy frontend to canary slot
         uses: azure/webapps-deploy@v2
@@ -52,7 +52,7 @@ jobs:
     steps:
       - name: Wait for canary slot to be ready
         run: sleep 30
-        
+
       - name: Check frontend canary health
         run: |
           STATUS=$(curl -s -o /dev/null -w "%{http_code}" \

@@ -169,6 +169,6 @@ jobs:
           push: true
           tags: ${{ secrets.DOCKER_USERNAME }}/signeroo-frontend:latest
           build-args: |
-            VITE_API_URL= ${{ secrets.BACKEND_BASE_URL }}
+            VITE_API_URL= ${{ vars.AZURE_BACKEND_PROD_URL }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
