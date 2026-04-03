@@ -4,7 +4,7 @@ on:
   push:
     branches:
       - main
-      - develop
+      - feat/ci-testing
   pull_request:
 
 jobs:
@@ -14,18 +14,15 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-
       - name: Use Node.js
         uses: actions/setup-node@v4
         with:
           node-version: '20.x'
-
       - name: Cache dependencies
         uses: actions/cache@v4
         with:
           path: frontend/node_modules
           key: ${{ runner.os }}-frontend-${{ hashFiles('frontend/package-lock.json') }}
-
       - name: Install dependencies & run lint
         run: |
           cd frontend
@@ -38,18 +35,15 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-
       - name: Use Node.js
         uses: actions/setup-node@v4
         with:
           node-version: '20.x'
-
       - name: Cache dependencies
         uses: actions/cache@v4
         with:
           path: backend/node_modules
           key: ${{ runner.os }}-backend-${{ hashFiles('backend/package-lock.json') }}
-
       - name: Install dependencies & run lint
         run: |
           cd backend
@@ -62,18 +56,15 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-      
       - name: Use Node.js
         uses: actions/setup-node@v4
         with:
           node-version: '20.x'
-      
       - name: Cache dependencies
         uses: actions/cache@v4
         with:
           path: frontend/node_modules
           key: ${{ runner.os }}-frontend-${{ hashFiles('frontend/package-lock.json') }}
-      
       - name: Install dependencies & run tests
         run: |
           cd frontend
@@ -86,18 +77,15 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-      
       - name: Use Node.js
         uses: actions/setup-node@v4
         with:
           node-version: '20.x'
-      
       - name: Cache dependencies
         uses: actions/cache@v4
         with:
           path: backend/node_modules
           key: ${{ runner.os }}-backend-${{ hashFiles('backend/package-lock.json') }}
-      
       - name: Install dependencies & run tests
         run: |
           cd backend
@@ -114,23 +102,20 @@ jobs:
 
   Security-Scan-Backend:
     name: Security-Scan-Backend
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/feat/ci-testing')
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-      
       - name: Use Node.js
         uses: actions/setup-node@v4
         with:
           node-version: '20.x'
-
       - name: Cache dependencies
         uses: actions/cache@v4
         with:
           path: backend/node_modules
           key: ${{ runner.os }}-backend-${{ hashFiles('backend/package-lock.json') }}
-
       - name: install dependencies & run security scan
         run: |
           cd backend
@@ -140,21 +125,18 @@ jobs:
   Docker-Build-Backend:
     name: Docker-Build-Backend
     runs-on: ubuntu-latest
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/feat/ci-testing')
     needs: [Test-Backend]
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-      
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
-      
       - name: Log in to Docker Hub
         uses: docker/login-action@v3
         with:
           username: ${{ secrets.DOCKER_USERNAME }}
           password: ${{ secrets.DOCKER_PASSWORD }}
-      
       - name: Build and push Backend Docker image
         uses: docker/build-push-action@v5
         with:
@@ -167,21 +149,18 @@ jobs:
   Docker-Build-Frontend:
     name: Docker-Build-Frontend
     runs-on: ubuntu-latest
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/feat/ci-testing')
     needs: [Test-Frontend]
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-      
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
-      
       - name: Log in to Docker Hub
         uses: docker/login-action@v3
         with:
           username: ${{ secrets.DOCKER_USERNAME }}
           password: ${{ secrets.DOCKER_PASSWORD }}
-      
       - name: Build and push Frontend Docker image
         uses: docker/build-push-action@v5
         with:
