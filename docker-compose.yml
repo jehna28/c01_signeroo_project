@@ -8,25 +8,11 @@ services:
       - "3000:3000"
     env_file:
       - ./backend/.env
-    networks:
-      - signeroo-network
 
   frontend:
     build:
       context: ./frontend
       dockerfile: Dockerfile
-      args:
-        VITE_API_URL: http://backend:3000
     container_name: signeroo-frontend
     ports:
       - "5173:5173"
-    environment:
-      - VITE_API_URL=http://backend:3000
-    depends_on:
-      - backend
-    networks:
-      - signeroo-network
-
-networks:
-  signeroo-network:
-    driver: bridge
