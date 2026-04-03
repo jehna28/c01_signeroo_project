@@ -2,13 +2,19 @@ name: CD Workflow
 run-name: CD
 
 on:
-  workflow_run:
-    workflows: ["CI Workflow"]
-    types:
-      - completed
+  # workflow_run:
+  #   workflows: ["CI Workflow"]
+  #   types:
+  #     - completed
+  #   branches:
+  #     - main
+  push:
     branches:
-      - main
-      - develop # temporarily to check workflow
+      - feat/yolanda/prod-deployment # temporarily to check workflow
+
+env:
+  FRONTEND_IMAGE: ${{ secrets.DOCKER_USERNAME }}/signeroo-frontend:latest
+  BACKEND_IMAGE: ${{ secrets.DOCKER_USERNAME }}/signeroo-backend:latest
 
 jobs:
   check-ci-success:
@@ -22,55 +28,88 @@ jobs:
           fi
           echo "CI workflow passed, proceeding with CD"
 
-  pull-images:
+  deploy-canary:
     runs-on: ubuntu-latest
     needs: check-ci-success
     steps:
-      - name: Placeholder
-        run: echo "Pull frontend + backend images"
+      - name: Deploy frontend to canary slot
+        uses: azure/webapps-deploy@v2
+        with:
+          app-name: ${{ secrets.AZURE_FRONTEND_APP_NAME }}
+          publish-profile: ${{ secrets.AZURE_FRONTEND_CANARY_PUBLISH_PROFILE }}
+          images: ${{ env.FRONTEND_IMAGE }}
 
-  deploy-canary:
-    runs-on: ubuntu-latest
-    needs: pull-images
-    steps:
-      # Consider splitting this into separate steps for frontend and backend
-      - name: Placeholder
-        run: echo "Deploy canary for frontend and backend"
-  
+      - name: Deploy backend to canary slot
+        uses: azure/webapps-deploy@v2
+        with:
+          app-name: ${{ secrets.AZURE_BACKEND_APP_NAME }}
+          publish-profile: ${{ secrets.AZURE_BACKEND_CANARY_PUBLISH_PROFILE }}
+          images: ${{ env.BACKEND_IMAGE }}
+
   canary-analysis-frontend:
     runs-on: ubuntu-latest
     needs: deploy-canary
     steps:
-      - name: Placeholder
-        run: echo "Analyze canary for frontend"
+      - name: Wait for canary slot to be ready
+        run: sleep 30
+        
+      - name: Check frontend canary health
+        run: |
+          STATUS=$(curl -s -o /dev/null -w "%{http_code}" \
+            ${{ vars.AZURE_FRONTEND_CANARY_URL }}/health.json)
+          if [[ "$STATUS" != "200" ]]; then
+            echo "Frontend canary health check failed with status $STATUS"
+            exit 1
+          fi
+          echo "Frontend canary healthy"
 
   canary-analysis-backend:
     runs-on: ubuntu-latest
     needs: deploy-canary
     steps:
-      - name: Placeholder
-        run: echo "Analyze canary for backend"
+      - name: Wait for canary slot to be ready
+        run: sleep 30
+
+      - name: Check backend canary health
+        run: |
+          STATUS=$(curl -s -o /dev/null -w "%{http_code}" \
+            ${{ vars.AZURE_BACKEND_CANARY_URL }}/health)
+          if [[ "$STATUS" != "200" ]]; then
+            echo "Backend canary health check failed with status $STATUS"
+            exit 1
+          fi
+          echo "Backend canary healthy"
 
   deploy-frontend:
     runs-on: ubuntu-latest
     needs: canary-analysis-frontend
     steps:
-      - name: Promote frontend
+      - name: Promote frontend to production
         if: needs.canary-analysis-frontend.result == 'success'
-        run: echo "Promote frontend"
+        uses: azure/webapps-deploy@v2
+        with:
+          app-name: ${{ secrets.AZURE_FRONTEND_APP_NAME }}
+          publish-profile: ${{ secrets.AZURE_FRONTEND_PUBLISH_PROFILE }}
+          images: ${{ env.FRONTEND_IMAGE }}
 
-      - name: Reject frontend
+      - name: Reject frontend — production slot untouched
         if: needs.canary-analysis-frontend.result == 'failure'
-        run: echo "Reject frontend"
+        run: |
+          echo "Frontend canary health check failed — production slot is unchanged"
 
   deploy-backend:
     runs-on: ubuntu-latest
     needs: canary-analysis-backend
     steps:
-      - name: Promote backend
+      - name: Promote backend to production
         if: needs.canary-analysis-backend.result == 'success'
-        run: echo "Promote backend"
+        uses: azure/webapps-deploy@v2
+        with:
+          app-name: ${{ secrets.AZURE_BACKEND_APP_NAME }}
+          publish-profile: ${{ secrets.AZURE_BACKEND_PUBLISH_PROFILE }}
+          images: ${{ env.BACKEND_IMAGE }}
 
-      - name: Reject backend
+      - name: Reject backend — production slot untouched
         if: needs.canary-analysis-backend.result == 'failure'
-        run: echo "Reject backend"
+        run: |
+          echo "Backend canary health check failed — production slot is unchanged"
