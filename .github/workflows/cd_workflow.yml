@@ -35,14 +35,14 @@ jobs:
       - name: Deploy frontend to canary slot
         uses: azure/webapps-deploy@v2
         with:
-          app-name: ${{ secrets.AZURE_FRONTEND_APP_NAME }}
+          app-name: ${{ vars.AZURE_FRONTEND_APP_NAME }}
           publish-profile: ${{ secrets.AZURE_FRONTEND_CANARY_PUBLISH_PROFILE }}
           images: ${{ env.FRONTEND_IMAGE }}
 
       - name: Deploy backend to canary slot
         uses: azure/webapps-deploy@v2
         with:
-          app-name: ${{ secrets.AZURE_BACKEND_APP_NAME }}
+          app-name: ${{ vars.AZURE_BACKEND_APP_NAME }}
           publish-profile: ${{ secrets.AZURE_BACKEND_CANARY_PUBLISH_PROFILE }}
           images: ${{ env.BACKEND_IMAGE }}
 
@@ -88,7 +88,7 @@ jobs:
         if: needs.canary-analysis-frontend.result == 'success'
         uses: azure/webapps-deploy@v2
         with:
-          app-name: ${{ secrets.AZURE_FRONTEND_APP_NAME }}
+          app-name: ${{ vars.AZURE_FRONTEND_APP_NAME }}
           publish-profile: ${{ secrets.AZURE_FRONTEND_PUBLISH_PROFILE }}
           images: ${{ env.FRONTEND_IMAGE }}
 
@@ -105,7 +105,7 @@ jobs:
         if: needs.canary-analysis-backend.result == 'success'
         uses: azure/webapps-deploy@v2
         with:
-          app-name: ${{ secrets.AZURE_BACKEND_APP_NAME }}
+          app-name: ${{ vars.AZURE_BACKEND_APP_NAME }}
           publish-profile: ${{ secrets.AZURE_BACKEND_PUBLISH_PROFILE }}
           images: ${{ env.BACKEND_IMAGE }}
 
