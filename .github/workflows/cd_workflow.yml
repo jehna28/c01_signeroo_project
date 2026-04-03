@@ -14,13 +14,13 @@ jobs:
   check-ci-success:
     runs-on: ubuntu-latest
     steps:
-        - name: Verify CI Success
-          run: |
-            if [[ "${{ github.event.workflow_run.conclusion }}" != "success" ]]; then
-              echo "CD Skipped because CI workflow failed"
-              exit 1
-            fi
-            echo "CI workflow passed, proceeding with CD"
+      - name: Verify CI Success
+        run: |
+          if [[ "${{ github.event.workflow_run.conclusion }}" != "success" ]]; then
+            echo "CD Skipped because CI workflow failed"
+            exit 1
+          fi
+          echo "CI workflow passed, proceeding with CD"
 
   pull-images:
     runs-on: ubuntu-latest
