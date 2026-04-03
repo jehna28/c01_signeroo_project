@@ -59,8 +59,12 @@ function SavedTranslations( { token }) {
     };
 
     useEffect(() => {
-        fetchRecentTranslations();
-        fetchSavedTranslations();
+        async function fetchData() {
+            await fetchRecentTranslations();
+            await fetchSavedTranslations();
+        }
+        fetchData();
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [token]);
 
     return (

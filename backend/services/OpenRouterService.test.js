@@ -32,7 +32,6 @@ describe("OpenRouterService", () => {
 	});
 
 	test("creates SDK client with API key", () => {
-		// eslint-disable-next-line no-new
 		new OpenRouterService();
 
 		expect(OpenRouter).toHaveBeenCalledWith({ apiKey: "test-api-key" });

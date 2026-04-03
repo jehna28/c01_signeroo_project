@@ -1,4 +1,4 @@
-import { describe, expect, test, vi, beforeEach } from "vitest";
+import { describe, expect, test, beforeEach } from "vitest";
 import TranslationHandler from "./TranslationHandler.js";
 
 // Create a concrete implementation for testing

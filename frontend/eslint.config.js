@@ -10,7 +10,16 @@ export default [
     ...js.configs.recommended,
     languageOptions: {
       ecmaVersion: 2020,
-      globals: globals.browser,
+      globals: {
+        ...globals.browser,
+        ...globals.node,
+        vi: "readonly",
+        describe: "readonly",
+        it: "readonly",
+        expect: "readonly",
+        beforeEach: "readonly",
+        afterEach: "readonly",
+      },
       parserOptions: {
         ecmaVersion: "latest",
         ecmaFeatures: { jsx: true },
@@ -28,6 +37,7 @@ export default [
         { allowConstantExport: true },
       ],
       "no-unused-vars": ["error", { varsIgnorePattern: "^[A-Z_]" }],
+      "no-undef": "error",
     },
   },
 ];
