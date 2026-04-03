@@ -29,7 +29,7 @@ function Profile( { token }) {
     const [region, setRegion] = useState("");
     const [email, setEmail] = useState("");
     const [userName, setUserName] = useState("");
-    const [password, setPassword] = useState("*********");
+    const password = "*********";
     const [editFirstName, setEditFirstName] = useState(false);
     const [editLastName, setEditLastName] = useState(false);
     const [editRegion, setEditRegion] = useState(false);
@@ -44,12 +44,14 @@ function Profile( { token }) {
         setUserName(data.username || "");
         setAvatar(profile_pic_map[data.profile_pic] || defaultProfile);
     }
-
+     
     useEffect(() => {
         if (token) {
             fetchDetails();
         }
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [token]);
+     
 
     async function handlePasswordResetRequest() {
         if (!token) return;

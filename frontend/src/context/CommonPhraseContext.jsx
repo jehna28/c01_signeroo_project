@@ -1,6 +1,6 @@
 import { createContext, useEffect, useState } from 'react';
 import { fetchCategories, fetchPhrasesByCategory } from '../api/common-phrases.js';
-
+// eslint-disable-next-line react-refresh/only-export-components
 export const CommonPhraseContext = createContext();
 
 export function CommonPhraseProvider({ children }) {

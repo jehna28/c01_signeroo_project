@@ -1,11 +1,11 @@
 import { describe, expect, test, vi, beforeEach } from "vitest";
 import { registerUser, loginUser, loginWithGoogle } from "./auth";
+import { API_BASE_URL } from '../config';
 
 const mockFetch = vi.fn();
 global.fetch = mockFetch;
 
 describe("Auth API", () => {
-  const API_BASE_URL = "http://localhost:3000";
 
   beforeEach(() => {
     vi.clearAllMocks();

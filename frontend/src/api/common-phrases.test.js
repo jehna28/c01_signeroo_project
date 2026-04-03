@@ -1,11 +1,11 @@
 import { describe, expect, test, vi, beforeEach } from "vitest";
 import { fetchCategories, fetchPhrasesByCategory } from "./common-phrases";
+import { API_BASE_URL } from '../config';
 
 const mockFetch = vi.fn();
 global.fetch = mockFetch;
 
 describe("Common Phrases API", () => {
-	const API_BASE_URL = "http://localhost:3000";
 
 	beforeEach(() => {
 		vi.clearAllMocks();

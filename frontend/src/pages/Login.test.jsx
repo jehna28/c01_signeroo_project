@@ -10,6 +10,7 @@ vi.mock("../api/auth", () => ({
 }));
 
 vi.mock("@react-oauth/google", () => ({
+  // eslint-disable-next-line no-unused-vars
   GoogleLogin: ({ onSuccess, onError }) => (
     <button
       data-testid="google-login"

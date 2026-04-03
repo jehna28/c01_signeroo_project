@@ -17,10 +17,13 @@ function CommonPhrases() {
 
 
   useEffect(() => {
-    if (categories.length > 0 && !selectedCategory) {
-      setSelectedCategory(categories[0].category);
+    async function fetchCategories() {
+      if (categories.length > 0 && !selectedCategory) {
+        setSelectedCategory(categories[0].category);
+      }
     }
-  }, [categories]);
+    fetchCategories();
+  }, [categories, selectedCategory]);
 
   useEffect(() => {
     if (phraseContainerRef.current) {
@@ -40,6 +43,7 @@ function CommonPhrases() {
         state: { videoUrl: translatedRes.videoUrl, text: phrase.phrase }
       });
     } catch (err) {
+      console.error('Error translating phrase:', err);
       setStatus('Your message was unable to be translated.');
       setLoading(false);
     }

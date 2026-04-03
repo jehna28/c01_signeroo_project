@@ -22,6 +22,7 @@ function ResetPassword() {
                 navigate("/login");
             }, 3000);
         } catch (err) {
+            console.error("Error resetting password:", err);
             setStatus("Error: Failed to update password");
         } finally {
             setLoading(false);

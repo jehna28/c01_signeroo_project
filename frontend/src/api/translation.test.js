@@ -1,11 +1,11 @@
 import { describe, expect, test, vi, beforeEach } from "vitest";
 import { translateMsg, saveMsg } from "./translation";
+import { API_BASE_URL } from '../config';
 
 const mockFetch = vi.fn();
 global.fetch = mockFetch;
 
 describe("Translation API", () => {
-	const API_BASE_URL = "http://localhost:3000";
 	const mockToken = "jwt-token-123";
 
 	beforeEach(() => {

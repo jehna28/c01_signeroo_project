@@ -9,6 +9,16 @@ function AudioCard({ recordedURL }) {
   const waveSurferRef = useRef(null);
   const waveformRef = useRef(null);
 
+  const formatTime = (duration) => {
+    // format seconds into mm:ss form
+    if (!duration || isNaN(duration)) return "00:00";
+
+    const minutes = Math.floor(duration / 60);
+    const seconds = Math.floor(duration % 60);
+
+    return `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
+  };
+
   useEffect(() => {
     // upon mounting, set up wavesurfer
     if (!recordedURL) return;
@@ -48,16 +58,6 @@ function AudioCard({ recordedURL }) {
       waveSurferRef.current.play();
       setIsPlaying(true);
     }
-  };
-
-  const formatTime = (duration) => {
-    // format seconds into mm:ss form
-    if (!duration || isNaN(duration)) return "00:00";
-
-    const minutes = Math.floor(duration / 60);
-    const seconds = Math.floor(duration % 60);
-
-    return `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
   };
 
   return (

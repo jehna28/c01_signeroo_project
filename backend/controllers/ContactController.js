@@ -19,7 +19,7 @@ class ContactController {
           pass: process.env.EMAIL_PASS,
         },
       });
-
+      // eslint-disable-next-line no-unused-vars
       const info = await transporter.sendMail({
         from: process.env.EMAIL_USER,
         to: process.env.EMAIL_USER,

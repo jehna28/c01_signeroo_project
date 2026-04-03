@@ -1,7 +1,7 @@
 import PageHeader from "../components/PageHeader";
 import AudioCard from "../components/AudioCard";
 import { useNavigate } from "react-router-dom";
-import { useState, useEffect, useRef } from "react";
+import { useState, useRef } from "react";
 import { convertToText } from "../api/speech";
 
 function Record() {
