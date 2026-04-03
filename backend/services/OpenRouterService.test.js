@@ -54,7 +54,7 @@ describe("OpenRouterService", () => {
 		expect(mockSend).toHaveBeenCalledTimes(1);
 		const payload = mockSend.mock.calls[0][0];
 
-		expect(payload.chatGenerationParams.model).toBe("openai/gpt-oss-120b:free");
+		expect(payload.chatGenerationParams.model).toBe("stepfun/step-3.5-flash:free");
 		expect(payload.chatGenerationParams.messages[0].role).toBe("system");
 		expect(payload.chatGenerationParams.messages[1]).toEqual({
 			role: "user",
