@@ -1,4 +1,4 @@
-const API_BASE_URL = "http://localhost:3000";
+import { API_BASE_URL } from '../config';
 
 // Call API to convert audio blob to text
 export const convertToText = async (audioBlob) => {

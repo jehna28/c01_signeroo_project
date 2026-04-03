@@ -19,12 +19,15 @@ import SavedTranslations from "./pages/SavedTranslations";
 import Translation from "./pages/Translation";
 import Record from "./pages/Record";
 import Support from "./pages/Support";
+import About from "./pages/About";
 import ResetPassword from "./pages/ResetPassword";
+import Contact from "./pages/Contact";
 
 function App() {
   const [isLoggedIn, setIsLoggedIn] = useState(
     () => !!localStorage.getItem("token"),
   );
+  // eslint-disable-next-line no-unused-vars
   const [user, setUser] = useState(() => {
     const storedUser = localStorage.getItem("user");
     return storedUser ? JSON.parse(storedUser) : null;
@@ -87,11 +90,12 @@ function App() {
         />
         <Route path="/demo" exact element={<GuestUser />} />
         <Route path="/support" exact element={<Support />} />
+        <Route path="/about" exact element={<About />} />
         <Route
           path="/translation"
           element={<Translation isLoggedIn={isLoggedIn} />}
         />
-
+        <Route path="/contact" exact element={<Contact />} />
         {/* Protected paths (only accessible if logged in) */}
         <Route
           path="/translate"
@@ -103,7 +107,7 @@ function App() {
           exact
           element={protectedRoute(<SavedTranslations token={token} />)}
         />
-        <Route 
+        <Route
           path="/reset-password"
           exact
           element={protectedRoute(<ResetPassword token={token} />)}

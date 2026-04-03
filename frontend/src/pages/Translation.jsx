@@ -12,11 +12,15 @@ function Translation({ isLoggedIn = false }) {
   const fromSaved = location.state?.from_saved;
 
   useEffect(() => {
-    if (location.state?.videoUrl) {
-      setSigning(location.state.videoUrl);
-      setText(location.state.text);
-    } else setError(true);
+    async function fetchTranslationData() {
+      if (location.state?.videoUrl) {
+        setSigning(location.state.videoUrl);
+        setText(location.state.text);
+      } else setError(true);
+    }
+    fetchTranslationData();
   }, [location]);
+  
   return (
     <div className="flex flex-col items-center min-h-screen bg-[#c8e5ff] py-10">
         <PageHeader

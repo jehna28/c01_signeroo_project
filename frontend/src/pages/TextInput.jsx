@@ -13,9 +13,12 @@ function TextInput({ token, generatedMsg }) {
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    if (generatedMsg) {
-      setText(generatedMsg);
+    async function fetchGeneratedMsg() {
+      if (generatedMsg) {
+        setText(generatedMsg);
+      }
     }
+    fetchGeneratedMsg();
   }, [generatedMsg]);
 
   const emotions = [
@@ -34,12 +37,14 @@ function TextInput({ token, generatedMsg }) {
       const translatedRes = await getTranslation(text, emotion);
       const gloss = translatedRes.gloss;
       const videoUrl = translatedRes.videoUrl;
+      // eslint-disable-next-line no-unused-vars
       const savedRes = await saveMsg(text, gloss, emotion, videoUrl, token);
       setText("");
       navigate("/translation", {
         state: { videoUrl: translatedRes.videoUrl, text: text },
       });
     } catch (err) {
+      console.error("Error translating message:", err);
       setStatus("Your message was unable to be translated.");
       setLoading(false);
     }

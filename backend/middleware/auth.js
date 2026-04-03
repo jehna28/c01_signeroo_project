@@ -23,6 +23,7 @@ const authMiddleware = (req, res, next) => {
 
     next();
   } catch (err) {
+    console.error("Authentication failed:", err);
     return res.status(401).json({ error: "Invalid or expired token" });
   }
 };

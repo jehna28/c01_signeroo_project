@@ -1,9 +1,6 @@
 import { describe, expect, test, vi, beforeEach } from "vitest";
 import TranslationChainFactory from "./TranslationChainFactory.js";
 import CommonPhraseHandler from "../handlers/CommonPhraseHandler.js";
-import GlossGenerationHandler from "../handlers/GlossGenerationHandler.js";
-import VideoFetchHandler from "../handlers/VideoFetchHandler.js";
-import VideoStitchHandler from "../handlers/VideoStitchHandler.js";
 
 describe("TranslationChainFactory", () => {
   let mockCommonPhraseRepository;
