@@ -25,30 +25,37 @@ jobs:
   pull-images:
     runs-on: ubuntu-latest
     needs: check-ci-success
-    # TODO
-    # Pull frontend + backend images
+    steps:
+      - name: Placeholder
+        run: echo "Pull frontend + backend images"
 
 
   deploy-canary:
     runs-on: ubuntu-latest
     needs: pull-images
-    # TODO
-    # Need to deploy for frontend and backend, so maybe split into two jobs
+    steps:
+      # Consider splitting this into separate steps for frontend and backend
+      - name: Placeholder
+        run: echo "Deploy canary for frontend and backend"
   
   canary-analysis:
     runs-on: ubuntu-latest
     needs: deploy-canary
-    # TODO
-    # Need to analyze frontend and backend, so maybe split into two jobs
+    steps:
+      # Consider splitting this into separate steps for frontend and backend
+      - name: Placeholder
+        run: echo "Analyze canary for frontend and backend"
 
   promote-deployment:
     runs-on: ubuntu-latest
     needs: canary-analysis
-    # TODO
-    # Need to promote for frontend and backend, so maybe split into two jobs
+    steps:
+      - name: Placeholder
+        run: echo "Promote deployment for frontend and/or backend"
   
   reject-deployment:
     runs-on: ubuntu-latest
     needs: canary-analysis
-    # TODO
-    # Need to reject for frontend and backend, so maybe split into two jobs
+    steps:
+      - name: Placeholder
+        run: echo "Reject deployment for frontend and/or backend"
