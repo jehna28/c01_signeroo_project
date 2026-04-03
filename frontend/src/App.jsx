@@ -19,6 +19,7 @@ import SavedTranslations from "./pages/SavedTranslations";
 import Translation from "./pages/Translation";
 import Record from "./pages/Record";
 import Support from "./pages/Support";
+import About from "./pages/About";
 import ResetPassword from "./pages/ResetPassword";
 import Contact from "./pages/Contact";
 
@@ -88,6 +89,7 @@ function App() {
         />
         <Route path="/demo" exact element={<GuestUser />} />
         <Route path="/support" exact element={<Support />} />
+        <Route path="/about" exact element={<About />} />
         <Route
           path="/translation"
           element={<Translation isLoggedIn={isLoggedIn} />}
