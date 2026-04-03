@@ -14,7 +14,10 @@ const app = express();
 
 // Configure CORS to accept requests from frontend
 const corsOptions = {
-  origin: ['http://localhost:5173', 'http://frontend:5173'],
+  origin: [
+    'http://localhost:5173',
+    'http://frontend:5173',
+    process.env.FRONTEND_URL],
   credentials: true,
   optionsSuccessStatus: 200
 };
