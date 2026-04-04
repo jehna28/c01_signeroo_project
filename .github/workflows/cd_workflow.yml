@@ -150,6 +150,31 @@ jobs:
           fi
           echo "Backend API test passed (HTTP $STATUS)"
 
+      - name: Run backend API test (missing field)
+        run: |
+          RESPONSE=$(curl -s -w "\n%{http_code}" \
+            -X POST \
+            -H "Content-Type: application/json" \
+            -d '{
+              "email": "test@example.com",
+              "message": "this is a canary api test"
+            }' \
+            ${{ vars.AZURE_BACKEND_CANARY_URL }}/contact)
+
+          BODY=$(echo "$RESPONSE" | sed '$d')
+          STATUS=$(echo "$RESPONSE" | tail -n 1)
+
+          if [[ "$STATUS" == "000" ]]; then
+            echo "ERROR: No response from server (HTTP 000)"
+            exit 1
+          fi
+
+          if [[ "$STATUS" != "400" ]]; then
+            echo "::error::Backend API test (failure) failed — expected HTTP 400 but got HTTP $STATUS"
+            exit 1
+          fi
+          echo "Backend API test (failure) passed (HTTP $STATUS)"
+
   deploy-frontend:
     runs-on: ubuntu-latest
     needs: canary-analysis-frontend
