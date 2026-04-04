@@ -137,7 +137,7 @@ jobs:
             -d '{
               "name": "canary test",
               "email": "test@example.com",
-              "message": "this is a canary smoke test"
+              "message": "this is a canary api test"
             }' \
             ${{ vars.AZURE_BACKEND_CANARY_URL }}/contact)
 
