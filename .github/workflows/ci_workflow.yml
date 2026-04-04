@@ -5,7 +5,6 @@ on:
   push:
     branches:
       - main
-      - develop
   pull_request:
 
 jobs:
@@ -103,7 +102,7 @@ jobs:
 
   Security-Scan-Backend:
     name: Security-Scan-Backend
-    if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/develop')
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -126,7 +125,7 @@ jobs:
   Docker-Build-Backend:
     name: Docker-Build-Backend
     runs-on: ubuntu-latest
-    if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/develop')
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     needs: [Test-Backend]
     steps:
       - name: Checkout repository
@@ -150,7 +149,7 @@ jobs:
   Docker-Build-Frontend:
     name: Docker-Build-Frontend
     runs-on: ubuntu-latest
-    if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/develop')
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     needs: [Test-Frontend]
     steps:
       - name: Checkout repository
@@ -169,6 +168,6 @@ jobs:
           push: true
           tags: ${{ secrets.DOCKER_USERNAME }}/signeroo-frontend:latest
           build-args: |
-            VITE_API_URL= ${{ vars.AZURE_BACKEND_PROD_URL }}
+            VITE_API_URL=${{ vars.AZURE_BACKEND_PROD_URL }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
