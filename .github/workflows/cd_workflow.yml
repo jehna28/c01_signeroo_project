@@ -128,7 +128,7 @@ jobs:
         run: |
           for i in {1..12}; do
             STATUS=$(curl -s -o /dev/null -w "%{http_code}" \
-              ${{ vars.AZURE_FRONTEND_CANARY_URL }}/health.json)
+              ${{ vars.AZURE_BACKEND_CANARY_URL }}/health)
             if [[ "$STATUS" == "200" ]]; then
               echo "Canary is ready"
               exit 0
