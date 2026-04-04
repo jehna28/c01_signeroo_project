@@ -94,19 +94,19 @@ jobs:
               echo "::error::Frontend canary health check failed — got HTTP $STATUS from ${{ vars.AZURE_FRONTEND_CANARY_URL }}/health.json. Deployment will be rejected and traffic reverted to production."
               exit 1
             fi
-            echo "Frontend health stability check $i passed (HTTP $STATUS)"
+            echo "Frontend canary health stability check $i passed (HTTP $STATUS)"
             sleep 5
           done
           echo "Frontend canary passed health stability checks"
 
-      - name: Run frontend smoke test
+      - name: Run frontend canary smoke test
         run: |
           RESPONSE=$(curl -s ${{ vars.AZURE_FRONTEND_CANARY_URL }})
           if [[ -z "$RESPONSE" || "$RESPONSE" != *"<title>Signeroo</title>"* ]]; then
             echo "::error::Frontend canary smoke test failed — unexpected or empty response"
             exit 1
           fi
-          echo "Frontend smoke test passed"
+          echo "Frontend canary smoke test passed"
 
   canary-analysis-backend:
     runs-on: ubuntu-latest
@@ -124,12 +124,12 @@ jobs:
               echo "::error::Backend canary health check failed — got HTTP $STATUS from ${{ vars.AZURE_BACKEND_CANARY_URL }}/health. Deployment will be rejected and traffic reverted to production."
               exit 1
             fi
-            echo "Backend health stability check $i passed (HTTP $STATUS)"
+            echo "Backend canary health stability check $i passed (HTTP $STATUS)"
             sleep 5
           done
           echo "Backend canary passed health stability checks"
 
-      - name: Run backend API test
+      - name: Run backend canary API test
         run: |
           RESPONSE=$(curl -s -w "\n%{http_code}" \
             -X POST \
@@ -145,12 +145,12 @@ jobs:
           STATUS=$(echo "$RESPONSE" | tail -n 1)
 
           if [[ "$STATUS" != "200" ]]; then
-            echo "::error::Backend API test failed — got HTTP $STATUS"
+            echo "::error::Backend canary API test failed — got HTTP $STATUS"
             exit 1
           fi
-          echo "Backend API test passed (HTTP $STATUS)"
+          echo "Backend canary API test passed (HTTP $STATUS)"
 
-      - name: Run backend API test (missing field)
+      - name: Run backend canary API test (missing field)
         run: |
           RESPONSE=$(curl -s -w "\n%{http_code}" \
             -X POST \
@@ -170,10 +170,10 @@ jobs:
           fi
 
           if [[ "$STATUS" != "400" ]]; then
-            echo "::error::Backend API test (failure) failed — expected HTTP 400 but got HTTP $STATUS"
+            echo "::error::Backend canary API test (failure) failed — expected HTTP 400 but got HTTP $STATUS"
             exit 1
           fi
-          echo "Backend API test (failure) passed (HTTP $STATUS)"
+          echo "Backend canary API test (failure) passed (HTTP $STATUS)"
 
   deploy-frontend:
     runs-on: ubuntu-latest
