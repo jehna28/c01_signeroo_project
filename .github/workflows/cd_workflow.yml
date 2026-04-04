@@ -102,8 +102,8 @@ jobs:
       - name: Run frontend smoke test
         run: |
           RESPONSE=$(curl -s ${{ vars.AZURE_FRONTEND_CANARY_URL }})
-          if [[ -z "$RESPONSE" ]]; then
-            echo "::error::Frontend canary smoke test failed — frontend returned empty response"
+          if [[ -z "$RESPONSE" || "$RESPONSE" != *"<title>Signeroo</title>"* ]]; then
+            echo "::error::Frontend canary smoke test failed — unexpected or empty response"
             exit 1
           fi
           echo "Frontend smoke test passed"
