@@ -6,8 +6,8 @@ on:
   #   workflows: ["CI Workflow"]
   #   types:
   #     - completed
-    # branches:
-    #   - main
+  #   branches:
+  #     - main
   push:
     branches:
       - feat/yolanda/prod-deployment
@@ -23,7 +23,7 @@ jobs:
   #     - name: Verify CI Success
   #       run: |
   #         if [[ "${{ github.event.workflow_run.conclusion }}" != "success" ]]; then
-  #           echo "CD Skipped because CI workflow failed"
+  #           echo "::error::CD skipped — CI workflow failed or was cancelled"
   #           exit 1
   #         fi
   #         echo "CI workflow passed, proceeding with CD"
@@ -43,7 +43,8 @@ jobs:
             --name ${{ vars.AZURE_FRONTEND_APP_NAME }} \
             --resource-group ${{ vars.AZURE_RESOURCE_GROUP }} \
             --slot canary \
-            --container-image-name ${{ env.FRONTEND_IMAGE }}
+            --container-image-name ${{ env.FRONTEND_IMAGE }} \
+          || { echo "::error::Failed to deploy frontend image to canary slot"; exit 1; }
 
       - name: Deploy backend to canary slot
         run: |
@@ -51,18 +52,22 @@ jobs:
             --name ${{ vars.AZURE_BACKEND_APP_NAME }} \
             --resource-group ${{ vars.AZURE_RESOURCE_GROUP }} \
             --slot canary \
-            --container-image-name ${{ env.BACKEND_IMAGE }}
+            --container-image-name ${{ env.BACKEND_IMAGE }} \
+          || { echo "::error::Failed to deploy backend image to canary slot"; exit 1; }
 
       - name: Route 10% traffic to canary
         run: |
           az webapp traffic-routing set \
             --name ${{ vars.AZURE_FRONTEND_APP_NAME }} \
             --resource-group ${{ vars.AZURE_RESOURCE_GROUP }} \
-            --distribution canary=10
+            --distribution canary=10 \
+          || { echo "::error::Failed to route traffic to frontend canary slot"; exit 1; }
+
           az webapp traffic-routing set \
             --name ${{ vars.AZURE_BACKEND_APP_NAME }} \
             --resource-group ${{ vars.AZURE_RESOURCE_GROUP }} \
-            --distribution canary=10
+            --distribution canary=10 \
+          || { echo "::error::Failed to route traffic to backend canary slot"; exit 1; }
 
   canary-analysis-frontend:
     runs-on: ubuntu-latest
@@ -76,10 +81,10 @@ jobs:
           STATUS=$(curl -s -o /dev/null -w "%{http_code}" \
             ${{ vars.AZURE_FRONTEND_CANARY_URL }}/health.json)
           if [[ "$STATUS" != "200" ]]; then
-            echo "Frontend canary health check failed with status $STATUS"
+            echo "::error::Frontend canary health check failed — got HTTP $STATUS from ${{ vars.AZURE_FRONTEND_CANARY_URL }}/health.json. Deployment will be rejected and traffic reverted to production."
             exit 1
           fi
-          echo "Frontend canary healthy"
+          echo "Frontend canary healthy (HTTP $STATUS)"
 
   canary-analysis-backend:
     runs-on: ubuntu-latest
@@ -93,10 +98,10 @@ jobs:
           STATUS=$(curl -s -o /dev/null -w "%{http_code}" \
             ${{ vars.AZURE_BACKEND_CANARY_URL }}/health)
           if [[ "$STATUS" != "200" ]]; then
-            echo "Backend canary health check failed with status $STATUS"
+            echo "::error::Backend canary health check failed — got HTTP $STATUS from ${{ vars.AZURE_BACKEND_CANARY_URL }}/health. Deployment will be rejected and traffic reverted to production."
             exit 1
           fi
-          echo "Backend canary healthy"
+          echo "Backend canary healthy (HTTP $STATUS)"
 
   deploy-frontend:
     runs-on: ubuntu-latest
@@ -115,22 +120,26 @@ jobs:
             --name ${{ vars.AZURE_FRONTEND_APP_NAME }} \
             --resource-group ${{ vars.AZURE_RESOURCE_GROUP }} \
             --slot canary \
-            --target-slot production
+            --target-slot production \
+          || { echo "::error::Frontend slot swap failed — production slot may be unchanged"; exit 1; }
 
       - name: Reset frontend traffic routing
         if: needs.canary-analysis-frontend.result == 'success'
         run: |
           az webapp traffic-routing clear \
             --name ${{ vars.AZURE_FRONTEND_APP_NAME }} \
-            --resource-group ${{ vars.AZURE_RESOURCE_GROUP }}
+            --resource-group ${{ vars.AZURE_RESOURCE_GROUP }} \
+          || { echo "::warning::Frontend traffic routing could not be cleared — verify routing in Azure Portal"; exit 1; }
+          echo "::notice::Frontend deployment promoted to production successfully"
 
       - name: Reject frontend — revert traffic to production
         if: needs.canary-analysis-frontend.result == 'failure'
         run: |
-          echo "Frontend canary failed — reverting all traffic to production"
           az webapp traffic-routing clear \
             --name ${{ vars.AZURE_FRONTEND_APP_NAME }} \
-            --resource-group ${{ vars.AZURE_RESOURCE_GROUP }}
+            --resource-group ${{ vars.AZURE_RESOURCE_GROUP }} \
+          || { echo "::error::Failed to revert frontend traffic routing — manually clear routing in Azure Portal immediately"; exit 1; }
+          echo "::error::Frontend canary rejected — all traffic reverted to production"
 
   deploy-backend:
     runs-on: ubuntu-latest
@@ -149,19 +158,23 @@ jobs:
             --name ${{ vars.AZURE_BACKEND_APP_NAME }} \
             --resource-group ${{ vars.AZURE_RESOURCE_GROUP }} \
             --slot canary \
-            --target-slot production
+            --target-slot production \
+          || { echo "::error::Backend slot swap failed — production slot may be unchanged"; exit 1; }
 
       - name: Reset backend traffic routing
         if: needs.canary-analysis-backend.result == 'success'
         run: |
           az webapp traffic-routing clear \
             --name ${{ vars.AZURE_BACKEND_APP_NAME }} \
-            --resource-group ${{ vars.AZURE_RESOURCE_GROUP }}
+            --resource-group ${{ vars.AZURE_RESOURCE_GROUP }} \
+          || { echo "::warning::Backend traffic routing could not be cleared — verify routing in Azure Portal"; exit 1; }
+          echo "::notice::Backend deployment promoted to production successfully"
 
       - name: Reject backend — revert traffic to production
         if: needs.canary-analysis-backend.result == 'failure'
         run: |
-          echo "Backend canary failed — reverting all traffic to production"
           az webapp traffic-routing clear \
             --name ${{ vars.AZURE_BACKEND_APP_NAME }} \
-            --resource-group ${{ vars.AZURE_RESOURCE_GROUP }}
+            --resource-group ${{ vars.AZURE_RESOURCE_GROUP }} \
+          || { echo "::error::Failed to revert backend traffic routing — manually clear routing in Azure Portal immediately"; exit 1; }
+          echo "::error::Backend canary rejected — all traffic reverted to production"
