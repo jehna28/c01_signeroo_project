@@ -27,23 +27,39 @@ jobs:
 
   deploy-canary:
     runs-on: ubuntu-latest
-    # needs: check-ci-success
+    needs: check-ci-success
     steps:
-      - name: Deploy frontend to canary slot
-        uses: azure/webapps-deploy@v3
+      - name: Log in to Azure
+        uses: azure/login@v2
         with:
-          app-name: ${{ vars.AZURE_FRONTEND_APP_NAME }}
-          slot-name: canary
-          publish-profile: ${{ secrets.AZURE_FRONTEND_CANARY_PUBLISH_PROFILE }}
-          images: ${{ env.FRONTEND_IMAGE }}
+          creds: ${{ secrets.AZURE_CREDENTIALS }}
+
+      - name: Deploy frontend to canary slot
+        run: |
+          az webapp config container set \
+            --name ${{ vars.AZURE_FRONTEND_APP_NAME }} \
+            --resource-group ${{ vars.AZURE_RESOURCE_GROUP }} \
+            --slot canary \
+            --container-image-name ${{ env.FRONTEND_IMAGE }}
 
       - name: Deploy backend to canary slot
-        uses: azure/webapps-deploy@v3
-        with:
-          app-name: ${{ vars.AZURE_BACKEND_APP_NAME }}
-          slot-name: canary
-          publish-profile: ${{ secrets.AZURE_BACKEND_CANARY_PUBLISH_PROFILE }}
-          images: ${{ env.BACKEND_IMAGE }}
+        run: |
+          az webapp config container set \
+            --name ${{ vars.AZURE_BACKEND_APP_NAME }} \
+            --resource-group ${{ vars.AZURE_RESOURCE_GROUP }} \
+            --slot canary \
+            --container-image-name ${{ env.BACKEND_IMAGE }}
+
+      - name: Route 10% traffic to canary
+        run: |
+          az webapp traffic-routing set \
+            --name ${{ vars.AZURE_FRONTEND_APP_NAME }} \
+            --resource-group ${{ vars.AZURE_RESOURCE_GROUP }} \
+            --distribution canary=10
+          az webapp traffic-routing set \
+            --name ${{ vars.AZURE_BACKEND_APP_NAME }} \
+            --resource-group ${{ vars.AZURE_RESOURCE_GROUP }} \
+            --distribution canary=10
 
   canary-analysis-frontend:
     runs-on: ubuntu-latest
@@ -83,34 +99,64 @@ jobs:
     runs-on: ubuntu-latest
     needs: canary-analysis-frontend
     steps:
-      - name: Promote frontend to production
-        if: needs.canary-analysis-frontend.result == 'success'
-        uses: azure/webapps-deploy@v3
+      - name: Log in to Azure
+        uses: azure/login@v2
         with:
-          app-name: ${{ vars.AZURE_FRONTEND_APP_NAME }}
-          slot-name: production
-          publish-profile: ${{ secrets.AZURE_FRONTEND_PUBLISH_PROFILE }}
-          images: ${{ env.FRONTEND_IMAGE }}
+          creds: ${{ secrets.AZURE_CREDENTIALS }}
 
-      - name: Reject frontend — production slot untouched
+      - name: Promote frontend — swap canary to production
+        if: needs.canary-analysis-frontend.result == 'success'
+        run: |
+          az webapp deployment slot swap \
+            --name ${{ vars.AZURE_FRONTEND_APP_NAME }} \
+            --resource-group ${{ vars.AZURE_RESOURCE_GROUP }} \
+            --slot canary \
+            --target-slot production
+
+      - name: Reset frontend traffic routing
+        if: needs.canary-analysis-frontend.result == 'success'
+        run: |
+          az webapp traffic-routing clear \
+            --name ${{ vars.AZURE_FRONTEND_APP_NAME }} \
+            --resource-group ${{ vars.AZURE_RESOURCE_GROUP }}
+
+      - name: Reject frontend — revert traffic to production
         if: needs.canary-analysis-frontend.result == 'failure'
         run: |
-          echo "Frontend canary health check failed — production slot is unchanged"
+          echo "Frontend canary failed — reverting all traffic to production"
+          az webapp traffic-routing clear \
+            --name ${{ vars.AZURE_FRONTEND_APP_NAME }} \
+            --resource-group ${{ vars.AZURE_RESOURCE_GROUP }}
 
   deploy-backend:
     runs-on: ubuntu-latest
     needs: canary-analysis-backend
     steps:
-      - name: Promote backend to production
-        if: needs.canary-analysis-backend.result == 'success'
-        uses: azure/webapps-deploy@v3
+      - name: Log in to Azure
+        uses: azure/login@v2
         with:
-          app-name: ${{ vars.AZURE_BACKEND_APP_NAME }}
-          slot-name: production
-          publish-profile: ${{ secrets.AZURE_BACKEND_PUBLISH_PROFILE }}
-          images: ${{ env.BACKEND_IMAGE }}
+          creds: ${{ secrets.AZURE_CREDENTIALS }}
 
-      - name: Reject backend — production slot untouched
+      - name: Promote backend — swap canary to production
+        if: needs.canary-analysis-backend.result == 'success'
+        run: |
+          az webapp deployment slot swap \
+            --name ${{ vars.AZURE_BACKEND_APP_NAME }} \
+            --resource-group ${{ vars.AZURE_RESOURCE_GROUP }} \
+            --slot canary \
+            --target-slot production
+
+      - name: Reset backend traffic routing
+        if: needs.canary-analysis-backend.result == 'success'
+        run: |
+          az webapp traffic-routing clear \
+            --name ${{ vars.AZURE_BACKEND_APP_NAME }} \
+            --resource-group ${{ vars.AZURE_RESOURCE_GROUP }}
+
+      - name: Reject backend — revert traffic to production
         if: needs.canary-analysis-backend.result == 'failure'
         run: |
-          echo "Backend canary health check failed — production slot is unchanged"
+          echo "Backend canary failed — reverting all traffic to production"
+          az webapp traffic-routing clear \
+            --name ${{ vars.AZURE_BACKEND_APP_NAME }} \
+            --resource-group ${{ vars.AZURE_RESOURCE_GROUP }}
