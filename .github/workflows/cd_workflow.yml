@@ -83,7 +83,19 @@ jobs:
     needs: deploy-canary-frontend
     steps:
       - name: Wait for canary slot to be ready
-        run: sleep 30
+        run: |
+          for i in {1..12}; do
+            STATUS=$(curl -s -o /dev/null -w "%{http_code}" \
+              ${{ vars.AZURE_FRONTEND_CANARY_URL }}/health.json)
+            if [[ "$STATUS" == "200" ]]; then
+              echo "Canary is ready"
+              exit 0
+            fi
+            echo "Canary not ready yet (HTTP $STATUS). Checking again in 5s..."
+            sleep 5
+          done
+          echo "::error::Canary did not become ready in time"
+          exit 1
 
       - name: Check frontend canary health stability over time
         run: |
@@ -113,7 +125,19 @@ jobs:
     needs: deploy-canary-backend
     steps:
       - name: Wait for canary slot to be ready
-        run: sleep 30
+        run: |
+          for i in {1..12}; do
+            STATUS=$(curl -s -o /dev/null -w "%{http_code}" \
+              ${{ vars.AZURE_FRONTEND_CANARY_URL }}/health.json)
+            if [[ "$STATUS" == "200" ]]; then
+              echo "Canary is ready"
+              exit 0
+            fi
+            echo "Canary not ready yet (HTTP $STATUS). Checking again in 5s..."
+            sleep 5
+          done
+          echo "::error::Canary did not become ready in time"
+          exit 1
 
       - name: Check backend canary health
         run: |
