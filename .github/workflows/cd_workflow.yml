@@ -8,6 +8,7 @@ on:
       - completed
     branches:
       - main
+      - develop # temporary
 
 env:
   FRONTEND_IMAGE: ${{ secrets.DOCKER_USERNAME }}/signeroo-frontend:latest
