@@ -1,8 +1,9 @@
 import PageHeader from "../components/PageHeader";
 import AudioCard from "../components/AudioCard";
 import { useNavigate } from "react-router-dom";
-import { useState, useEffect, useRef } from "react";
+import { useState, useRef } from "react";
 import { convertToText } from "../api/speech";
+import BackButton from '../components/BackButton';
 
 function Record() {
   const [isRecording, setIsRecording] = useState(false);
@@ -134,46 +135,52 @@ function Record() {
   };
 
   return (
-    <div className="flex flex-col items-center min-h-screen bg-radial from-[#7ab9ea] to-[#cee2f2] pb-10">
-      <div className="w-full mt-10 mb-2">
+    <div className="flex items-start justify-center min-h-screen bg-[#c8e5ff] py-10">
+      <BackButton fallbackPath="/translate" />
+      <div className="flex flex-col justify-center items-center w-full px-4">
         <PageHeader
           title="Signeroo"
-          subtitle="Record or type a short message and convert it into sign language!"
+          subtitle="Record a short message. We'll convert it into sign language!"
           isLoggedIn={true} // recording feature is only for registered users
         />
-      </div>
-      <div className="grid grid-cols-2 gap-6 w-full max-w-3xl px-4">
+      <div className="w-full max-w-3xl mt-6 bg-white/80 backdrop-blur-sm rounded-2xl border border-gray-200 shadow-sm px-8 py-10 flex flex-col items-center">
+
+      {!isRecording && !recordedURL && (
+        <>
+          <span className="text-[#1e3a5f] text-lg font-bold">
+            Tap Start Recording to begin
+          </span>
+          <span className="text-[#538dbf] text-sm mt-2 italic">
+            Maximum 10 seconds
+          </span>
+        </>
+      )}
+
+      <div className="flex gap-4 w-full mt-8">
         <button
           onClick={toggleRecording}
-          className={`cursor-pointer flex-1 rounded-xl text-white text-lg font-bold py-5 px-4 transition-all duration-300 ${
+          className={`cursor-pointer flex-1 px-6 py-4 rounded-lg border border-gray-200 shadow-sm transition-all duration-200 text-white text-lg font-bold ${
             isRecording
-              ? "bg-[#c7554d] animate-bounce"
-              : "bg-linear-to-r from-[#6e41b6] to-[#1a6db3]"
+              ? "bg-[#c7554d] animate-pulse hover:scale-[1.02]"
+              : "bg-gradient-to-r from-[#1666af] to-[#532789] hover:shadow-md hover:scale-[1.02]"
           }`}
         >
           {isRecording ? "Stop" : recordedURL ? "Redo" : "Start"} Recording
         </button>
         <button
           onClick={cancelRecording}
-          className="cursor-pointer flex-1 rounded-xl bg-linear-to-r from-[#6e41b6] to-[#1a6db3] text-white text-lg font-bold py-5 px-4"
+          className="flex-1 cursor-pointer bg-white/80 backdrop-blur-sm px-6 py-4 rounded-lg border border-gray-200 shadow-sm hover:shadow-md hover:scale-[1.02] transition-all duration-200 text-[#1e3a5f] text-lg font-bold"
         >
           Cancel Recording
         </button>
       </div>
-      <div className="grid grid-cols-2 w-full max-w-3xl px-4">
-        <p className="italic text-[#083a66] text-xs md:text-base p-2 max-w-80">
-          {!isRecording && "Maximum 10 seconds"}
-        </p>
-      </div>
       {recordedURL && !isRecording && (
         <div className="flex flex-col  w-full max-w-3xl py-10 px-4">
-          <label className="block italic font-medium text-[#083a66] mb-2 text-2xl">
-            Your audio is recorded!
-          </label>
+          <span className="text-[#1e3a5f] text-lg font-bold mb-2">Your audio is recorded!</span>
           <AudioCard recordedURL={recordedURL} />{" "}
           <button
             onClick={handleConvert}
-            className="cursor-pointer flex-1 rounded-xl bg-linear-to-r from-[#6e41b6] to-[#1a6db3] text-white text-lg font-bold mt-5 py-5 px-4"
+            className="cursor-pointer flex-1 px-6 py-4 rounded-lg border border-gray-200 shadow-sm bg-gradient-to-r from-[#1666af] to-[#532789] text-white text-lg font-bold mt-5 transition-all duration-200 hover:shadow-md hover:scale-[1.02]"
           >
             Convert to Editable Text!
           </button>
@@ -201,6 +208,8 @@ function Record() {
           </p>
         </>
       )}
+        </div>
+      </div>
     </div>
   );
 }

@@ -8,4 +8,11 @@ services:
       - "3000:3000"
     env_file:
       - ./backend/.env
-    restart: always
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: signeroo-frontend
+    ports:
+      - "5173:5173"

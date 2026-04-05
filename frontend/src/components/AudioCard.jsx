@@ -9,6 +9,16 @@ function AudioCard({ recordedURL }) {
   const waveSurferRef = useRef(null);
   const waveformRef = useRef(null);
 
+  const formatTime = (duration) => {
+    // format seconds into mm:ss form
+    if (!duration || isNaN(duration)) return "00:00";
+
+    const minutes = Math.floor(duration / 60);
+    const seconds = Math.floor(duration % 60);
+
+    return `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
+  };
+
   useEffect(() => {
     // upon mounting, set up wavesurfer
     if (!recordedURL) return;
@@ -50,22 +60,12 @@ function AudioCard({ recordedURL }) {
     }
   };
 
-  const formatTime = (duration) => {
-    // format seconds into mm:ss form
-    if (!duration || isNaN(duration)) return "00:00";
-
-    const minutes = Math.floor(duration / 60);
-    const seconds = Math.floor(duration % 60);
-
-    return `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
-  };
-
   return (
     <>
-      <div className="w-full bg-[#5990bf] rounded-xl grid grid-cols-[auto_1fr] gap-2 px-10 py-4 ">
+      <div className="w-full bg-[#5B8CC9] rounded-xl grid grid-cols-[auto_1fr] items-center gap-2 px-10 py-4 ">
         {/* play button */}
         <button
-          className="row-span-2 flex items-center justify-center pr-4 hover:scale-105"
+          className="flex items-center justify-center pr-4 hover:scale-105"
           onClick={togglePlay}
         >
           <div className="w-24 h-24 rounded-full border-4 border-white flex items-center justify-center">

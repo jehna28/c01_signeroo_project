@@ -56,7 +56,8 @@ describe('CommonPhrases', () => {
 	it('renders heading and all categories', () => {
 		renderCommonPhrases();
 
-		expect(screen.getByText('Select a Common Phrase for Quick Translation')).toBeInTheDocument();
+		expect(screen.getByText('Quick Phrases')).toBeInTheDocument();
+		expect(screen.getByText('Tap a phrase to instantly translate')).toBeInTheDocument();
 		expect(screen.getByRole('button', { name: 'Emergency' })).toBeInTheDocument();
 		expect(screen.getByRole('button', { name: 'Travel' })).toBeInTheDocument();
 		expect(screen.getByRole('button', { name: 'Food' })).toBeInTheDocument();
@@ -130,7 +131,8 @@ describe('CommonPhrases', () => {
 	it('renders safely when categories are empty', () => {
 		renderCommonPhrases({ categories: [], commonPhrases: {} });
 
-		expect(screen.getByText('Select a Common Phrase for Quick Translation')).toBeInTheDocument();
+		expect(screen.getByText('Quick Phrases')).toBeInTheDocument();
+		expect(screen.getByText('Tap a phrase to instantly translate')).toBeInTheDocument();
 		expect(screen.queryByRole('button', { name: 'Emergency' })).not.toBeInTheDocument();
 	});
 });
