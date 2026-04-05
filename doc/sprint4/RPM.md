@@ -30,24 +30,36 @@ Release Name: Release 4
 ### Included Features
 
 1. **Contact Us Page**
-  a. Description: A dedicated page which allows users to contact the developers of the app via an email or built-in form. 
-  b. Purpose: To enable users to report issues, ask questions, or provide feedback easily in order to improve communication between the user and the team.
+   
+    a. Description: A dedicated page which allows users to contact the developers of the app via an email or built-in form. 
+
+    b. Purpose: To enable users to report issues, ask questions, or provide feedback easily in order to improve communication between the user and the team.
 
 2. **Avatar Display of Sign Language**
-   a. Description: A visual avatar that performs sign language gestures based on user input. In previous sprints, the sign language output was a video composed of individual clips from the provided dataset, stitched together. This sprint, we improved the feature by generating a smoother, more continuous skeleton-based video output and making it more consistent with the rest of the UI.
-   b. Purpose: In order to give a more smooth and visually consistent sign language output. Additionally, we are not permitted to display the original dataset clips in the final product, according to instructions given by the organization.
+
+     a. Description: A visual avatar that performs sign language gestures based on user input. In previous sprints, the sign language output was a video composed of individual clips from the provided dataset, stitched together. This sprint, we improved the feature by generating a smoother, more continuous skeleton-based video output and making it more consistent with the rest of the UI.
+
+     b. Purpose: In order to give a more smooth and visually consistent sign language output. Additionally, we are not permitted to display the original dataset clips in the final product, according to instructions given by the organization.
 
 3. **About Page**
-  a. Description: A page that provides information about the project and its mission, as well as an overview of how to use the app.
-  b. Purpose: To give users context about the application, its purpose, and to teach new users on how to use the app.
+
+    a. Description: A page that provides information about the project and its mission, as well as an overview of how to use the app.
+  
+    b. Purpose: To give users context about the application, its purpose, and to teach new users on how to use the app.
 
 4. **Better UI**
-  a. Description: Improvements to layout, colors, spacing, and overall design across multiple pages for a more polished interface.
-  b. Purpose: To enhance user experience by making the app more visually appealing, intuitive, and easier to use.
+   
+    a. Description: Improvements to layout, colors, spacing, and overall design across multiple pages for a more polished interface.
+  
+    b. Purpose: To enhance user experience by making the app more visually appealing, intuitive, and easier to use.
 
 5. **Navigation (back buttons)**
-  a. Description: Back buttons added across relevant pages to allow users to return to previous screens easily.
-  b. Purpose: To improve usability and navigation flow, ensuring users don’t get stuck and can move through the app smoothly.
+
+    a. Description: Back buttons added across relevant pages to allow users to return to previous screens easily.
+  
+    b. Purpose: To improve usability and navigation flow, ensuring users don’t get stuck and can move through the app smoothly.
+
+
 
 
 ### Excluded Features
