@@ -23,6 +23,10 @@ vi.mock('../components/PageHeader.jsx', () => ({
 	}
 }));
 
+vi.mock('../components/BackButton.jsx', () => ({
+	default: () => <div data-testid="back-button">Back Button</div>
+}));
+
 function setLocationState(state) {
 	mockUseLocation.mockReturnValue({ state });
 }
@@ -39,8 +43,9 @@ describe('Translation', () => {
 
 		expect(await screen.findByText('You must submit text to generate a translation.')).toBeInTheDocument();
 		expect(screen.queryByText('Message:')).not.toBeInTheDocument();
-		expect(screen.queryByRole('button')).not.toBeInTheDocument();
+		expect(screen.queryByRole('button', { name: 'Translate Another Message →' })).not.toBeInTheDocument();
 		expect(screen.queryByRole('video')).not.toBeInTheDocument();
+		expect(screen.getByTestId('back-button')).toBeInTheDocument();
 	});
 
 	it('renders header with logged-out defaults', () => {

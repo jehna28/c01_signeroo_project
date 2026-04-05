@@ -3,6 +3,7 @@ import AudioCard from "../components/AudioCard";
 import { useNavigate } from "react-router-dom";
 import { useState, useRef } from "react";
 import { convertToText } from "../api/speech";
+import BackButton from '../components/BackButton';
 
 function Record() {
   const [isRecording, setIsRecording] = useState(false);
@@ -135,6 +136,7 @@ function Record() {
 
   return (
     <div className="flex items-start justify-center min-h-screen bg-[#c8e5ff] py-10">
+      <BackButton fallbackPath="/translate" />
       <div className="flex flex-col justify-center items-center w-full px-4">
         <PageHeader
           title="Signeroo"
