@@ -34,25 +34,15 @@ cd backend
 # Setup environment variables
 # See .env.example for more instructions
 cp .env.example .env
+```
 
-# Run backend server for development
-# Hosted on http://localhost:3000
+3. Run frontend and backend
+```bash
+# Backend hosted on http://localhost:3000
+# Frontend hosted on http://localhost:5173
 # Remove --build to avoid rebuilding image
 # Use docker-compose down to stop + remove container
 docker-compose up --build
-```
-
-3. Setup frontend:
-```bash
-# Change to frontend directory
-cd frontend
-
-# Install dependencies
-npm install
-
-# Run frontend dev server
-# Hosted on http://localhost:5173
-npm run dev
 ```
 
 ## Branching Strategy
