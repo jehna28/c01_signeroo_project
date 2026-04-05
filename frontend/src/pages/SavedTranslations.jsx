@@ -7,6 +7,7 @@ import { getRecentTranslations } from '../api/saved-translations';
 import { deleteSavedTranslation } from '../api/saved-translations';
 import Tabs from '../components/Tabs.jsx'
 import PageHeader from '../components/PageHeader.jsx';
+import BackButton from '../components/BackButton';
 
 function SavedTranslations( { token }) {
     
@@ -69,6 +70,7 @@ function SavedTranslations( { token }) {
 
     return (
         <div className="flex items-start justify-center min-h-screen bg-[#c8e5ff] py-10">
+            <BackButton fallbackPath="/translate" />
             <div className="flex flex-col justify-center items-center w-full px-4">
                 <PageHeader 
                     title="Signeroo"
