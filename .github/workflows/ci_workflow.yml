@@ -126,7 +126,7 @@ jobs:
     name: Docker-Build-Backend
     runs-on: ubuntu-latest
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    needs: [Test-Backend]
+    needs: [Lint-Backend, Test-Backend, Security-Scan-Backend]
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -150,7 +150,7 @@ jobs:
     name: Docker-Build-Frontend
     runs-on: ubuntu-latest
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    needs: [Test-Frontend]
+    needs: [Lint-Frontend, Test-Frontend]
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4

@@ -5,6 +5,7 @@ import LoadingDialog from "../components/LoadingDialog";
 import StatusDialog from "../components/StatusDialog";
 import { saveMsg } from "../api/translation";
 import { getTranslation } from "../services/translation.service";
+import BackButton from '../components/BackButton';
 
 function TextInput({ token, generatedMsg }) {
   const [text, setText] = useState(generatedMsg || "");
@@ -54,6 +55,7 @@ function TextInput({ token, generatedMsg }) {
 
   return (
     <div className="flex items-start justify-center min-h-screen bg-[#c8e5ff] py-10">
+      <BackButton fallbackPath="/translate" />
       <div className="flex flex-col justify-center items-center w-full px-4">
         <PageHeader
           title="Signeroo"
