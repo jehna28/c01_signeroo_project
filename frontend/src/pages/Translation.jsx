@@ -1,6 +1,7 @@
 import { useNavigate, useLocation } from "react-router-dom";
 import { useState, useEffect } from "react";
 import PageHeader from "../components/PageHeader.jsx";
+import BackButton from '../components/BackButton';
 
 function Translation({ isLoggedIn = false }) {
   const navigate = useNavigate();
@@ -23,6 +24,7 @@ function Translation({ isLoggedIn = false }) {
   
   return (
     <div className="flex flex-col items-center min-h-screen bg-[#c8e5ff] py-10">
+        <BackButton fallbackPath="/translate" />
         <PageHeader
           title="Signeroo"
           subtitle="Generate Sign Language Output!"

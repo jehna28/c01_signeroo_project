@@ -11,6 +11,7 @@ import { getProfData } from '../api/profile-data';
 import { updateProfData } from '../api/profile-data';
 import { requestPasswordReset } from '../api/profile-data';
 import PageHeader from "../components/PageHeader";
+import BackButton from '../components/BackButton';
 
 const profile_pic_map = {
   "defaultProfile": defaultProfile,
@@ -112,6 +113,7 @@ function Profile( { token }) {
 
     return (
         <div className="flex items-start justify-center min-h-screen bg-[#c8e5ff] py-10">
+            <BackButton fallbackPath="/translate" />
             <div className="flex flex-col justify-center items-center w-full px-4">
                 <PageHeader
                     title="Signeroo"
