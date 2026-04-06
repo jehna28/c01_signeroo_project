@@ -47,7 +47,7 @@ function ResetPassword() {
                 </h2>
 
                 {status && (
-                    <p className="text-center font-medium bg-[#c04848] text-white rounded-lg p-2 mb-4">
+                    <p className="text-center font-medium bg-[#2778aa] text-white rounded-lg p-2 mb-4">
                     {status}
                     </p>
                 )}

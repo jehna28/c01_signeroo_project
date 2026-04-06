@@ -49,7 +49,7 @@ function Contact() {
           <div className="space-y-4 text-gray-700">
             <div>📍 1265 Military Trail, Toronto, ON, M1C 1A4 </div>
             <div>📞 123-456-789</div>
-            <div>✉️ coredevs05@gmail.com</div>
+            <div>✉️ contactcoredevs@gmail.com</div>
           </div>
         </div>
 
