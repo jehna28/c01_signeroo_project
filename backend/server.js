@@ -8,16 +8,14 @@ import profileRoute from "./routes/profile.js";
 import savedTranslationRoute from "./routes/saved-translation.js";
 import speechRoute from "./routes/speech.js";
 import contactRoute from "./routes/contact.js";
+import { FRONTEND_URL } from "./config.js";
 
 const PORT = 3000;
 const app = express();
 
 // Configure CORS to accept requests from frontend
 const corsOptions = {
-  origin: [
-    'http://localhost:5173',
-    'http://frontend:5173',
-    process.env.FRONTEND_URL],
+  origin: [FRONTEND_URL],
   credentials: true,
   optionsSuccessStatus: 200
 };

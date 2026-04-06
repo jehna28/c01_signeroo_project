@@ -2,8 +2,7 @@ import supabase from "../supabase.js";
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
 import nodemailer from "nodemailer";
-
-const FRONTEND_URL = "http://localhost:5173";
+import { FRONTEND_URL } from "../config.js";
 
 class ProfileController {
     static async getProfileData(req, res) {
@@ -75,7 +74,7 @@ class ProfileController {
                 subject: "Password Reset Request for Signeroo",
                 html: `<p>Hi ${user.username},</p>
                     </p>
-                    <p>Your Signeroo password can be reset by clicking the button below within 15 minutes of recieving this email.</p>
+                    <p>Your Signeroo password can be reset by clicking the button below within 15 minutes of receiving this email.</p>
                     <p>If you did not request a password reset, please ignore this email.</p>
                     <a href="${resetLink}"
                         style="display: inline-block; padding: 10px 20px; font-size: 16px; color: white; background-color: #2778aa; text-decoration: none; border-radius: 5px;">
